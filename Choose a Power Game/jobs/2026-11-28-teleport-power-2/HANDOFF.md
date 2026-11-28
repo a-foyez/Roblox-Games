@@ -1,0 +1,82 @@
+﻿# Hand-off: Teleportation power (part 2)
+
+## Goal
+this is a gemini prompt. take it as a guide but do what you think is best
+
+The power is "Teleportation". Please implement the Luau module for this power using our Rojo/Luau architecture.
+
+Here are the specific requirements:
+
+1. Targeting & Raycasting:
+- The teleport destination should be based on a raycast originating from the center of the player's screen (Camera).
+- Normal Surface Teleport: Teleport the player's character to the surface the raycast hits within the arena.
+- Barrier Edge-Case: If the raycast hits the arena boundary/barrier (e.g., tagged or named "Barrier" or "ArenaWall"), the player must NOT teleport outside or inside the wall. Instead, calculate a safe drop-down offset so they teleport onto the ground immediately next to the barrier.
+
+2. Visuals & Animation (The Spatial Fold):
+- I want a highly polished "spatial fold" effect. When initiating the teleport, the space (and character) should visually fold and warp into a tiny dot.
+- Upon arrival, space should fold/warp back out, accompanied by an arrival animation for the character.
+- VFX Asset Instruction: I want the highest quality result. Please write the necessary Luau code for the VFX playback (Tweens, ParticleEmitters, etc.), and explicitly tell me the best way to get the visual assets. Tell me whether I should use a specific Roblox VFX Studio plugin or Blender to create this "spatial warp" mesh/particle, and give me the exact steps or prompts to generate those assets if they need to be imported.
+
+3. Nerf Architecture (Strictly PREP ONLY):
+- Build the power modularly so it is ready to receive nerfs, but DO NOT implement the nerfs yet.
+- Create an empty hook, state, or function (e.g., `applyNerfs(nerfType)`) inside the module.
+- Leave a comment in the hook for a future "Random Reattachment" nerf (where the player's body parts are attached randomly, making them look mangled). Keep the logic completely empty for now.
+
+Please provide the Luau code for the client-side targeting/input, the server-side validation/teleportation execution, and the VFX handling, along with the asset creation instructions.
+Source: user message, 2026-11-28 20:09
+
+## Done when
+Please provide the Luau code for the client-side targeting/input, the server-side validation/teleportation execution, and the VFX handling, along with the asset creation instructions.
+Source: user message, 2026-11-28 20:09
+
+## Don'ts
+DO NOT implement the nerfs yet. Keep the logic completely empty for now.
+Source: user message, 2026-11-28 20:09
+
+## Status
+All code is built in Studio (B1-B4) and the place is saved (v112). Not yet working in a playtest: first test did not move the player (L1). Asset instructions not yet written for the user.
+
+## Route so far
+1. Previous job jobs/2026-11-28-teleport-power/ read the power system and designed D1-D5 (see findings: F1-F7, D1-D5).
+2. Built Registry entry + Draft skip (B1), server Actions.Teleport + applyNerfs hook (B2), TeleportFx module (B3), DraftClient F key + handler (B4).
+3. First playtest: Loadout equips, no errors, but no move (L1).
+
+## Next action
+Re-check L1: start_stop_play(true); on Client fire TestTeleport(true), wait until the character is in Workspace.TestArena, TestLoadout({"Teleport"},{}), raycast down from a point 30 studs ahead excluding the character to get a real floor point, FireServer("F", point), read root position after 0.8 s. If it still does not move, add a temporary print in AbilityService Actions.Teleport / teleportTarget to see which check rejects, fix, re-test, remove the print. Then run methods.md steps 4-6 (barrier, bad input), save, and reply to the user with the code summary and the asset instructions (Blender for FoldMesh shell, Roblox particle texture + Moon Animator/Animation Editor for ArriveAnim).
+
+## Read first
+1. jobs/2026-11-28-teleport-power-2/findings.md
+2. jobs/2026-11-28-teleport-power-2/methods.md
+
+## Leads to re-check
+- L1: test teleport did not move the player (findings L1).
+
+## Results to reuse
+- Studio: ReplicatedStorage.TeleportFx (new), edits in AbilityRegistry, Draft, AbilityService, DraftClient (B1-B4).
+
+## Waiting on me
+None
+
+## Don't redo
+Reading the power system (F1-F7); writing B1-B4 (already in Studio, saved v112).
+
+## Gotchas
+- Arena "Barrier_*" parts are invisible (Transparency 1) but still hit by raycasts; do not filter out transparent parts.
+- Client owns its physics: the owner's client moves its own root in the "Teleport" handler (F3).
+- Never set Health to 0 in AbilityService (MatchInstance handles knock-outs).
+- script_read with a line range errors in this MCP; read whole scripts.
+- Bash hook blocks some multi-line commands as "outside the project"; use Write/Edit/PowerShell for job files.
+- A rejected server teleport still spends the 8 s cooldown (lastUsed set before the action); the client only sends in-range hits.
+
+## Studio/Blender state
+- Place saved in Studio: yes, 2026-11-28 20:24 (version 112), playtest stopped
+- Rojo in sync: not used
+- .blend files: None
+- Only in Studio (not in this folder): all game scripts, including the new ReplicatedStorage.TeleportFx
+
+## Queue
+None
+
+## Chain so far
+- Started by session 2d64ca2f-7d46-4356-895e-91304cb5dd66 at 2026-11-28 20:25 (continues jobs/2026-11-28-teleport-power/)
+- Hand-off #1 saved 2026-11-28 20:27 by session 2d64ca2f-7d46-4356-895e-91304cb5dd66

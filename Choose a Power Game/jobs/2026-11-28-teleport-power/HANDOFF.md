@@ -34,7 +34,7 @@ DO NOT implement the nerfs yet. Keep the logic completely empty for now.
 Source: user message, 2026-11-28 20:09
 
 ## Status
-Design done (D1-D5) and both leads settled (F5, F6). Nothing edited in Studio yet. The place has no Rojo (CLAUDE.md); code goes into the live place via the Studio MCP.
+Closed at hand-off #3, continued in jobs/2026-11-28-teleport-power-2/
 
 ## Route so far
 1. Read the power system: registry, server actions, client input/Blink (see findings: F1, F2, F3, F4, F7).
@@ -82,3 +82,5 @@ None
 - Hand-off #1 saved 2026-11-28 20:15 by session 2612cb3d-bce2-4019-95f7-37007b92ad90
 - Resumed by session 4301e62b-3b89-43be-94ad-813bce33cc0c at 2026-11-28 20:14
 - Hand-off #2 saved 2026-11-28 20:15 by session 4301e62b-3b89-43be-94ad-813bce33cc0c
+- Resumed by session 2d64ca2f-7d46-4356-895e-91304cb5dd66 at 2026-11-28 20:17
+- Closed, continued in jobs/2026-11-28-teleport-power-2/

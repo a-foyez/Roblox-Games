@@ -14,41 +14,45 @@ Source: user message, 2026-11-28 21:05
 Source: user message, 2026-11-28 21:05; CLAUDE.md
 
 ## Status
-Investigated and designed (D1-D6). Nothing edited in Studio yet.
+Server side built and playtested (D1, D2, D6, D7, D8; F8). Client side (DraftClient E input + camera lock) and ReplicatedStorage.LaserFx VFX not built yet. Place saved v118.
 
 ## Route so far
-1. Read AbilityRegistry and AbilityService, grepped Teleport across scripts (see findings: F1-F6).
-2. Wrote design D1-D6 in findings.md. Open lead F7 (how damage is dealt).
+1. Read AbilityRegistry, AbilityService, Teleport client path (F1-F6); design D1-D6.
+2. Resumed: settled F7 (damage paths); added Hit callback D7 and Hold/cooldown D8.
+3. Built the server side and playtested it (F8).
 
 ## Next action
-Re-check F7: script_grep "TakeDamage" and read how melee hurts players/dummies. Then build in order: AbilityRegistry LaserEyes entry (D1) + AuctionPowers entry; AbilityService beam state + Heartbeat damage loop + nerf hooks (D2, D6), extending the remote handler for "start"/"stop"/aim; ReplicatedStorage.LaserFx (D3, D5); DraftClient E input + camera lock + "Laser" OnClientEvent (D2, D4). Then playtest (methods.md).
+Build the client: (a) ReplicatedStorage.LaserFx ModuleScript (D3 startup + D5 beams/impact) with Start(char), Update(char, endPos, hitSurface), Stop(char); (b) DraftClient: E InputBegan -> FireServer("E","start"); while held send the screen-centre aim ~10x/s (raycast like the F handler, exclude characters, max 160 studs); InputEnded -> "stop"; camera lock D4 (AutoRotate off + AlignOrientation in RenderStepped, restore on stop/death); OnClientEvent "Laser" branch calls LaserFx. Then the methods.md playtest with screen_capture, save, and write the instance list for the user (Done when).
 
 ## Read first
-1. jobs/2026-11-28-laser-eyes/findings.md
+1. jobs/2026-11-28-laser-eyes/findings.md (D3-D5 and D8 are the client spec)
 2. jobs/2026-11-28-laser-eyes/methods.md
-3. In Studio: ServerScriptService.AbilityService, StarterPlayer.StarterPlayerScripts.DraftClient lines 330-400, ReplicatedStorage.TeleportFx (for VFX style)
+3. In Studio: StarterPlayer.StarterPlayerScripts.DraftClient lines 336-385 (input + OnClientEvent), ReplicatedStorage.TeleportFx (VFX style)
 
 ## Leads to re-check
-- F7: damage path for players and TestArena dummies.
+None
 
 ## Results to reuse
-None
+- F8 playtest numbers: the server works; do not re-test it alone.
+- methods.md playtest steps 1-6.
 
 ## Waiting on me
 None
 
 ## Don't redo
-Reading AbilityRegistry and AbilityService in full (F1, F2 cover them).
+Reading AbilityService, MatchInstance, TestArena, AbilityRegistry (F1, F2, F7, D7, D8 cover them). The server-side build (done, v118).
 
 ## Gotchas
-- The remote handler spends the cooldown on every accepted press (AbilityService line 139-140); a held beam's "aim"/"stop" messages must bypass the cooldown check or the beam breaks (F3).
-- User wording "blender or the vfx studio plugin": beams + particles need no meshes; Blender only if a mesh is wanted later.
+- The server sends no per-tick "Laser" messages during the 0.45 s charge; the client plays the startup on "start".
+- The server auto-stops the beam after 0.45 + 4 s; the client must handle a "stop" it did not ask for (release the camera lock).
+- Client aim is only a direction hint; the server casts from Head * EYE_OFFSET, so the client beam origin should use the same offset.
+- User wording "blender or the vfx studio plugin": beams + particles need no meshes.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, nothing changed this job (last v117)
+- Place saved in Studio: yes, v118 (server-side laser edits)
 - Rojo in sync: not used
 - .blend files: None
-- Only in Studio (not in this folder): None for this job
+- Only in Studio (not in this folder): edited AbilityRegistry, AuctionPowers, AbilityService, MatchInstance (Equip hit callback), TestArena (Equip hit callback)
 
 ## Queue
 None
@@ -56,3 +60,5 @@ None
 ## Chain so far
 - Started by session 59d95c07-d321-489f-873b-0145fedaba88 at 2026-11-28 21:07
 - Hand-off #1 saved 2026-11-28 21:12 by session 59d95c07-d321-489f-873b-0145fedaba88
+- Resumed by session 44b8897d-6ede-4699-954a-3268a02c1bed at 2026-11-28 21:09
+- Hand-off #2 saved 2026-11-28 21:13 by session 44b8897d-6ede-4699-954a-3268a02c1bed

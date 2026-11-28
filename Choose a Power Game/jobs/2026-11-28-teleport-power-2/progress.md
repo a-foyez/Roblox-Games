@@ -12,3 +12,4 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-11-28 20:32 — Hand-off #2 saved
 - 2026-11-28 20:34 — Final reply sent; job closed (VFX look left for the user to check by eye)
 - 2026-11-28 20:40 — User asked: Teleport cooldown 8 -> 0 (stamina system later). AbilityRegistry line 55 edited, place saved v113.
+- 2026-11-28 20:45 — User asked: Teleport range 120 -> 250 (AbilityService line 20, DraftClient line 15). Place saved v114.

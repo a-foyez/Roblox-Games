@@ -14,14 +14,14 @@ Source: user message, 2026-11-28 21:05
 Source: user message, 2026-11-28 21:05; CLAUDE.md
 
 ## Status
-Server side built and playtested (F8, v118). VFX module ReplicatedStorage.LaserFx built and edit-checked (F9, v119). DraftClient (E input, camera lock, "Laser" messages) not built yet. Place saved v119.
+Closed 2026-11-28 21:26: Done when met. Server (F8), LaserFx (F9) and DraftClient (F10) built and playtested end to end. Place saved v120.
 
 ## Route so far
 1. Previous job jobs/2026-11-28-laser-eyes/: read the code (F1-F7), designed D1-D8, built and playtested the server side (F8).
 2. Built ReplicatedStorage.LaserFx (D3 visuals, D5) and checked it on Dummy4 in edit mode (F9).
 
 ## Next action
-Edit StarterPlayer.StarterPlayerScripts.DraftClient (Powers section, lines 336-385): require LaserFx; E InputBegan -> FireServer("E","start"), start camera lock (D4: hum.AutoRotate=false + AlignOrientation OneAttachment on root, CFrame from camera flat look in RenderStepped) and a 10 Hz loop sending the screen-centre aim (raycast like the F handler, exclude characters, 160 studs, else ray end point); InputEnded E -> FireServer("E","stop"). OnClientEvent "Laser": (player, "start") -> LaserFx.Start(char); (player, Vector3, boolean) -> LaserFx.Update; (player, "stop") -> LaserFx.Stop and, if it is me, end the aim loop + camera lock. Also release on death/respawn. Then methods.md playtest (screen_capture during the beam), save, and give the user the instance list + script summary (Done when).
+None (job closed). Was: Edit StarterPlayer.StarterPlayerScripts.DraftClient (Powers section, lines 336-385): require LaserFx; E InputBegan -> FireServer("E","start"), start camera lock (D4: hum.AutoRotate=false + AlignOrientation OneAttachment on root, CFrame from camera flat look in RenderStepped) and a 10 Hz loop sending the screen-centre aim (raycast like the F handler, exclude characters, 160 studs, else ray end point); InputEnded E -> FireServer("E","stop"). OnClientEvent "Laser": (player, "start") -> LaserFx.Start(char); (player, Vector3, boolean) -> LaserFx.Update; (player, "stop") -> LaserFx.Stop and, if it is me, end the aim loop + camera lock. Also release on death/respawn. Then methods.md playtest (screen_capture during the beam), save, and give the user the instance list + script summary (Done when).
 
 ## Read first
 1. jobs/2026-11-28-laser-eyes-2/findings.md (D4, D8, F9)
@@ -49,7 +49,7 @@ Reading AbilityService, MatchInstance, TestArena, AbilityRegistry, TeleportFx (F
 - The project hook blocks Bash commands containing backslashes; write files with Write/Edit instead.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v119
+- Place saved in Studio: yes, v120
 - Rojo in sync: not used
 - .blend files: None
 - Only in Studio (not in this folder): AbilityRegistry, AuctionPowers, AbilityService, MatchInstance, TestArena (server side) and the new ReplicatedStorage.LaserFx
@@ -60,3 +60,4 @@ None
 ## Chain so far
 - Started by session f6d07ada-5494-44a6-b78b-aa35d9a31bfa at 2026-11-28 21:15 (continues jobs/2026-11-28-laser-eyes/, closed at hand-off #3)
 - Hand-off #1 saved 2026-11-28 21:16 by session f6d07ada-5494-44a6-b78b-aa35d9a31bfa
+- Resumed by session 4bc71c43-718a-44bf-9af1-6fdf8b7afc7c at 2026-11-28 21:17

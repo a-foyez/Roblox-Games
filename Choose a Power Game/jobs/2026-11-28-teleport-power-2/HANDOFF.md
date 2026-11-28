@@ -65,7 +65,7 @@ Reading the power system (F1-F7); writing B1-B4 (already in Studio, saved v112);
 - Never set Health to 0 in AbilityService (MatchInstance handles knock-outs).
 - script_read with a line range errors in this MCP; read whole scripts.
 - Bash hook blocks some multi-line commands as "outside the project"; use Write/Edit/PowerShell for job files.
-- A rejected server teleport still spends the 8 s cooldown (lastUsed set before the action); the client only sends in-range hits.
+- Cooldown is 0 (user, 20:40) until a stamina system exists; nothing rate-limits F presses yet.
 
 ## Studio/Blender state
 - Place saved in Studio: yes, 2026-11-28 20:24 (version 112); no edits since (save_place said NotNeeded 20:31), playtest stopped
@@ -82,4 +82,5 @@ None
 - Resumed by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1 at 2026-11-28 20:28
 - Hand-off #2 saved 2026-11-28 20:32 by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1
 - Resumed by session 96eb6c4a-ecab-47a2-a3e7-03cfdca34519 at 2026-11-28 20:32
+
 

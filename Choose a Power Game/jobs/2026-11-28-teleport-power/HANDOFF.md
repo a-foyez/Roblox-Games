@@ -34,23 +34,23 @@ DO NOT implement the nerfs yet. Keep the logic completely empty for now.
 Source: user message, 2026-11-28 20:09
 
 ## Status
-Design done (D1-D5), nothing edited in Studio. Note: the place has no Rojo (CLAUDE.md); code goes into the live place via the Studio MCP.
+Design done (D1-D5) and both leads settled (F5, F6). Nothing edited in Studio yet. The place has no Rojo (CLAUDE.md); code goes into the live place via the Studio MCP.
 
 ## Route so far
 1. Read the power system: registry, server actions, client input/Blink (see findings: F1, F2, F3, F4, F7).
 2. Chose key, remote shape, server validation, VFX module and nerf hook (see findings: D1-D5).
+3. Settled F5 (Draft offers every Registry power, so D5 also edits Draft line 193) and F6 (barrier = name starts "Barrier" or contains "Wall"; no tags in the place).
 
 ## Next action
-Re-check F5 and F6, then edit in Studio: add Teleport to ReplicatedStorage.AbilityRegistry (D1, D5), add Actions.Teleport + aim arg + applyNerfs hook to ServerScriptService.AbilityService (D2, D3, D5), create ReplicatedStorage.TeleportFx (D4), add F key + "Teleport"/"TeleportFx" handlers to StarterPlayer.StarterPlayerScripts.DraftClient. Then playtest with methods.md, then write the asset instructions (Blender vs Roblox plugin) in the reply.
+Edit in Studio: add Teleport (NerfPool {}, NerfsPending true) to ReplicatedStorage.AbilityRegistry and let its self-check skip NerfsPending (D1, D5); skip NerfsPending in ServerScriptService.Draft line 193 (F5); in ServerScriptService.AbilityService widen the remote handler to (player, key, aim: unknown) and pass aim to Actions, add Actions.Teleport with the F6 barrier rule and an empty applyNerfs hook (D2, D3, D5); create ReplicatedStorage.TeleportFx (D4); add F key (camera-centre raycast) + "Teleport"/"TeleportFx" handlers in StarterPlayer.StarterPlayerScripts.DraftClient after line 349 / inside the OnClientEvent at line 357. Then playtest with methods.md, then write the asset instructions (Blender vs Roblox plugin) in the reply.
 
 ## Read first
 1. jobs/2026-11-28-teleport-power/findings.md
 2. jobs/2026-11-28-teleport-power/methods.md
-3. Studio: ReplicatedStorage.AbilityRegistry, ServerScriptService.AbilityService, DraftClient lines 341-383
+3. Studio: ServerScriptService.AbilityService lines 124-161, DraftClient lines 341-382, AbilityRegistry lines 28-76, Draft lines 185-200
 
 ## Leads to re-check
-- F5: does the draft read AuctionPowers only, or Registry.Powers too?
-- F6: real names/tags of arena wall parts.
+None
 
 ## Results to reuse
 None (design only, in findings.md).
@@ -59,10 +59,12 @@ None (design only, in findings.md).
 None
 
 ## Don't redo
-Reading AbilityRegistry, AbilityService, DraftClient (summarised in F1-F4, F7).
+Reading AbilityRegistry, AbilityService, DraftClient (F1-F4, F7); the AuctionPowers/Registry.Powers grep (F5); the wall/barrier scan (F6).
 
 ## Gotchas
 - AbilityRegistry self-check asserts 3 nerfs per power: a power with no nerfs breaks the require unless the check is changed (D5).
+- Draft offers every Registry power and its vote needs nerfs: skip NerfsPending there (F5).
+- Arena "Barrier_*" parts are invisible (Transparency 1) but still hit by raycasts; do not filter out transparent parts.
 - Client owns its physics: move the character on the client after the server approves (F3).
 - Never set Health to 0 in AbilityService (MatchInstance handles knock-outs).
 
@@ -78,3 +80,5 @@ None
 ## Chain so far
 - Started by session 2612cb3d-bce2-4019-95f7-37007b92ad90 at 2026-11-28 20:09
 - Hand-off #1 saved 2026-11-28 20:15 by session 2612cb3d-bce2-4019-95f7-37007b92ad90
+- Resumed by session 4301e62b-3b89-43be-94ad-813bce33cc0c at 2026-11-28 20:14
+- Hand-off #2 saved 2026-11-28 20:15 by session 4301e62b-3b89-43be-94ad-813bce33cc0c

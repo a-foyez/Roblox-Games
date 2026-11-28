@@ -17,8 +17,13 @@ Current state only, under 8 KB. Each fact has a source and is SETTLED or LEAD.
 - B3 SETTLED: ReplicatedStorage.TeleportFx: Play(character, from, to, move?) - glass warp shell + neon core collapse (0.25 s, Back In, twist), inward particles, LocalTransparencyModifier fade, owner FOV punch; then move(), expand + ground ring + outward particles + Highlight flash + optional ArriveAnim. Optional assets: ReplicatedStorage.TeleportAssets.FoldMesh / FoldParticles / ArriveAnim.
 - B4 SETTLED: DraftClient: F = camera ViewportPointToRay at screen centre, ignores all characters, sends only if hit is within 120 of root. OnClientEvent handles "Teleport" first (before the own-root check) so other players' fx play.
 
+## Tested (2026-11-28 20:30, session b1603b67, playtest via MCP)
+- F8 SETTLED: L1 was a bad test, not a bug. Spawn (-3000, 2.7, -100) faces -Z; TestArena Floor is 240x240 centred (-3000,-1,0), so 30 ahead (z=-130) is off the floor. Aim (-3000,0,-50) -> root moved to (-3000, 2.68, -50).
+- F9 SETTLED: Barrier: aimed at WallE face (-2880, 6.9, -50) -> landed (-2883, 2.68, -50), on the floor 3 studs inside. Aim at WallN near spawn is rejected because the step-back point is inside SafeZone (z -119..-89) - correct per D3.
+- F10 SETTLED: Bad input FireServer("F","x"), a point 500 studs away, Vector3 NaN: no move. No console errors all test.
+
 ## Leads
-- L1 LEAD: First MCP playtest (client exec: TestTeleport(true), TestLoadout({"Teleport"},{}) -> Loadout "F Teleportation" OK, then Ability:FireServer("F", point)) did not move the player; no console errors. Root at (-3000, 2.68, -100); my client down-ray 30 studs ahead found no floor, so the aim was likely bad (or the server rejected it), not yet a proven code bug.
+None
 
 ## Decisions (built, see B1-B4)
 - D1: Power Id "Teleport", Name "Teleportation", Key "F", Cooldown 8, range 120 studs. Why: R/E/Q taken (F4). Rejected: T (far from WASD).

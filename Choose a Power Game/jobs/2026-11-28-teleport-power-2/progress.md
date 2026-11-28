@@ -6,3 +6,7 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-11-28 20:25 — Carried over: code built in Studio (B1-B4), place saved v112, lead L1 open
 - 2026-11-28 20:26 — Hand-off #1 started (60% checkpoint)
 - 2026-11-28 20:27 — Hand-off #1 saved
+- 2026-11-28 20:28 — Resumed by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1
+- 2026-11-28 20:30 — L1 settled (F8): old test aimed off the floor; real floor aim teleports. Barrier (WallE), SafeZone reject, bad input (string, 500 studs, NaN) all pass; no console errors. Playtest stopped, place already saved (no edits).
+- 2026-11-28 20:31 — Hand-off #2 started (50% checkpoint)
+- 2026-11-28 20:32 — Hand-off #2 saved

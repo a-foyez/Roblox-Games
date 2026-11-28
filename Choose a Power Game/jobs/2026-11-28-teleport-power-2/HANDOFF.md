@@ -34,22 +34,21 @@ DO NOT implement the nerfs yet. Keep the logic completely empty for now.
 Source: user message, 2026-11-28 20:09
 
 ## Status
-All code is built in Studio (B1-B4) and the place is saved (v112). Not yet working in a playtest: first test did not move the player (L1). Asset instructions not yet written for the user.
+All code is built in Studio (B1-B4), place saved (v112), and server/teleport logic passes the playtest (F8-F10). Left: the final reply to the user (code summary + asset instructions). VFX look itself was not checked by eye (MCP tests are headless reads).
 
 ## Route so far
 1. Previous job jobs/2026-11-28-teleport-power/ read the power system and designed D1-D5 (see findings: F1-F7, D1-D5).
 2. Built Registry entry + Draft skip (B1), server Actions.Teleport + applyNerfs hook (B2), TeleportFx module (B3), DraftClient F key + handler (B4).
-3. First playtest: Loadout equips, no errors, but no move (L1).
+3. Playtest: L1 was a bad aim off the floor (F8); floor teleport, barrier step-back, SafeZone reject and bad input all pass (F8-F10).
 
 ## Next action
-Re-check L1: start_stop_play(true); on Client fire TestTeleport(true), wait until the character is in Workspace.TestArena, TestLoadout({"Teleport"},{}), raycast down from a point 30 studs ahead excluding the character to get a real floor point, FireServer("F", point), read root position after 0.8 s. If it still does not move, add a temporary print in AbilityService Actions.Teleport / teleportTarget to see which check rejects, fix, re-test, remove the print. Then run methods.md steps 4-6 (barrier, bad input), save, and reply to the user with the code summary and the asset instructions (Blender for FoldMesh shell, Roblox particle texture + Moon Animator/Animation Editor for ArriveAnim).
+Write the final reply to the user (Done when): plain-English summary of the code per part (client F-key targeting in DraftClient, server validation in AbilityService Actions.Teleport/teleportTarget/applyNerfs, VFX in ReplicatedStorage.TeleportFx, Registry/Draft NerfsPending), where each lives in Studio, and asset instructions: Blender for the FoldMesh (warped glass shell, import as MeshPart into ReplicatedStorage.TeleportAssets.FoldMesh), a particle texture for FoldParticles (ParticleEmitter in TeleportAssets), and Animation Editor / Moon Animator for ArriveAnim (Animation in TeleportAssets). Read TeleportFx with script_read first to quote exact asset names. Ask the user to press F in the test arena to judge the look. Then close the job.
 
 ## Read first
 1. jobs/2026-11-28-teleport-power-2/findings.md
-2. jobs/2026-11-28-teleport-power-2/methods.md
 
 ## Leads to re-check
-- L1: test teleport did not move the player (findings L1).
+None
 
 ## Results to reuse
 - Studio: ReplicatedStorage.TeleportFx (new), edits in AbilityRegistry, Draft, AbilityService, DraftClient (B1-B4).
@@ -58,7 +57,7 @@ Re-check L1: start_stop_play(true); on Client fire TestTeleport(true), wait unti
 None
 
 ## Don't redo
-Reading the power system (F1-F7); writing B1-B4 (already in Studio, saved v112).
+Reading the power system (F1-F7); writing B1-B4 (already in Studio, saved v112); the playtest (F8-F10 all pass).
 
 ## Gotchas
 - Arena "Barrier_*" parts are invisible (Transparency 1) but still hit by raycasts; do not filter out transparent parts.
@@ -69,7 +68,7 @@ Reading the power system (F1-F7); writing B1-B4 (already in Studio, saved v112).
 - A rejected server teleport still spends the 8 s cooldown (lastUsed set before the action); the client only sends in-range hits.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, 2026-11-28 20:24 (version 112), playtest stopped
+- Place saved in Studio: yes, 2026-11-28 20:24 (version 112); no edits since (save_place said NotNeeded 20:31), playtest stopped
 - Rojo in sync: not used
 - .blend files: None
 - Only in Studio (not in this folder): all game scripts, including the new ReplicatedStorage.TeleportFx
@@ -80,3 +79,5 @@ None
 ## Chain so far
 - Started by session 2d64ca2f-7d46-4356-895e-91304cb5dd66 at 2026-11-28 20:25 (continues jobs/2026-11-28-teleport-power/)
 - Hand-off #1 saved 2026-11-28 20:27 by session 2d64ca2f-7d46-4356-895e-91304cb5dd66
+- Resumed by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1 at 2026-11-28 20:28
+- Hand-off #2 saved 2026-11-28 20:32 by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1

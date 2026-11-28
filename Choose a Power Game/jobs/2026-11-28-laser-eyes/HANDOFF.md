@@ -14,7 +14,7 @@ Source: user message, 2026-11-28 21:05
 Source: user message, 2026-11-28 21:05; CLAUDE.md
 
 ## Status
-Server side built and playtested (D1, D2, D6, D7, D8; F8). Client side (DraftClient E input + camera lock) and ReplicatedStorage.LaserFx VFX not built yet. Place saved v118.
+Closed at hand-off #3, continued in jobs/2026-11-28-laser-eyes-2/
 
 ## Route so far
 1. Read AbilityRegistry, AbilityService, Teleport client path (F1-F6); design D1-D6.
@@ -62,3 +62,5 @@ None
 - Hand-off #1 saved 2026-11-28 21:12 by session 59d95c07-d321-489f-873b-0145fedaba88
 - Resumed by session 44b8897d-6ede-4699-954a-3268a02c1bed at 2026-11-28 21:09
 - Hand-off #2 saved 2026-11-28 21:13 by session 44b8897d-6ede-4699-954a-3268a02c1bed
+- Resumed by session f6d07ada-5494-44a6-b78b-aa35d9a31bfa at 2026-11-28 21:13
+- Closed, continued in jobs/2026-11-28-laser-eyes-2/

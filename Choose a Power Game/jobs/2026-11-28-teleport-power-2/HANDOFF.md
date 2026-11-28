@@ -34,7 +34,7 @@ DO NOT implement the nerfs yet. Keep the logic completely empty for now.
 Source: user message, 2026-11-28 20:09
 
 ## Status
-All code is built in Studio (B1-B4), place saved (v112), and server/teleport logic passes the playtest (F8-F10). Left: the final reply to the user (code summary + asset instructions). VFX look itself was not checked by eye (MCP tests are headless reads).
+Closed 2026-11-28 20:34: final reply sent (code summary + asset steps). Only open item is the user's eye check of the VFX in the test arena.
 
 ## Route so far
 1. Previous job jobs/2026-11-28-teleport-power/ read the power system and designed D1-D5 (see findings: F1-F7, D1-D5).
@@ -81,3 +81,5 @@ None
 - Hand-off #1 saved 2026-11-28 20:27 by session 2d64ca2f-7d46-4356-895e-91304cb5dd66
 - Resumed by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1 at 2026-11-28 20:28
 - Hand-off #2 saved 2026-11-28 20:32 by session b1603b67-5871-4ecb-8d0e-2d264d73c7d1
+- Resumed by session 96eb6c4a-ecab-47a2-a3e7-03cfdca34519 at 2026-11-28 20:32
+

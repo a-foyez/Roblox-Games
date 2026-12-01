@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtest started (F30): welds on both arms work; X pull on a dummy deals damage and slows, but the yank is too weak and no web line showed (F31). Not yet tested: shot, zip to a wall, swing. Left: fix F31, test the rest, tune F29, check F23 sparks, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-8/
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -93,4 +93,6 @@ None
 - Hand-off #1 saved 2026-12-01 20:56 by session 69a29b05-8024-4f4e-a0e2-092e96f372ed
 - Resumed by session c9c28c0c-3573-4040-88ea-2a908c2717ff at 2026-12-01 21:00
 - Hand-off #2 saved 2026-12-01 21:04 by session c9c28c0c-3573-4040-88ea-2a908c2717ff
+- Resumed by session 8480d6a6-b0e5-4e02-9636-66fd4a76ed68 at 2026-12-01 21:21
+- Closed, continued in jobs/2026-12-01-web-shooter-8/
 

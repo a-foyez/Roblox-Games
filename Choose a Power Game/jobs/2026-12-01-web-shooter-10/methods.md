@@ -18,6 +18,15 @@
 4. Open-air pendulum (the arena has nothing above y 30): on Server in Play make an anchored Part "TestSwingAnchor", Size (14,2,40), Position (-3105,42,-45) (lane x -3105 is clear from z -100 to +120). Client: root = lookAt((-3105,3,-90), (-3105,3,0)); camera = lookAt(root+(0,2.5,-9), (-3105,42,-45)); before pressing Z, confirm the screen-centre ray hits TestSwingAnchor (the Custom camera re-orbits, so a small anchor gets missed). Log z/y/speed/fov plus "R" while root has a RopeConstraint; keyDown Z, wait 2200, keyUp Z. Expect speed rising toward the bottom and the body passing under and beyond z -36.
 5. Key input can land several seconds after arming, so start logging only once root has a RopeConstraint (loop up to 400 x 0.1 s, keep 40 samples); log z/y/vz/vy/state + "R" (rope) + "A" (AlignOrientation). Release test: keyDown Z, wait 1300, keyUp Z (releases on the forward upswing). Expect state Phy with A after release, then Run with no A on landing (F37).
 
+## Arm aim test (F41)
+1. In Play, Client: aim as "Playtest via MCP" step 3 (root + camera at Dummy3).
+2. Same execute_luau: task.spawn a loop of 160 x 0.05 s that keeps the max of math.deg(select(2, RightShoulder.Transform:ToAxisAngle())) and the Left one, and counts Ball Parts added to workspace (bolts); write the result to workspace attribute WebLogT.
+3. user_keyboard_input: keyPress C, wait 1200, keyPress C. Read WebLogT with execute_luau `task.wait(9) return ...`. A working aim should peak near 80-100 deg on the firing side.
+
+## Pull line test (F40)
+1. Aim as "Playtest via MCP" step 3. Client: connect Dummy3.DescendantAdded; for each new Attachment, log every 0.1 s for 2 s its Parent name, WorldPosition.Z and how many Beams use it; write to workspace attribute WebLogC.
+2. keyPress X; read WebLogC with `task.wait(8)`. Expect an UpperTorso attachment with b1 moving z 90 -> ~67, gone at ~0.6 s.
+
 ## Blender build + export (done once, repeat only to change the model)
 1. Open jobs/2026-12-01-web-shooter/assets/WebShooter.blend (or check get_objects_summary shows WS_Cuff/WS_Plates/WS_Metal/WS_Core).
 2. Build was one execute_blender_code script: cuff = bmesh.ops.spin of a ridged (radius, y) profile around Y, 28 steps; plates = chevron polygon bisected 12x along X, vertices projected onto radius R_OUT+lift, Solidify 0.035 + Bevel 0.008; cartridges/clamps/caps = bmesh create_cone cylinders rotated 90 deg on X at x=+-0.68; emitter = 6-sided cone, top face inset 0.035 and pushed in 0.035, rotated (180-35) deg on X; then convert, transform_apply, join per material, remove_doubles, smart_project, shade_smooth_by_angle 35.

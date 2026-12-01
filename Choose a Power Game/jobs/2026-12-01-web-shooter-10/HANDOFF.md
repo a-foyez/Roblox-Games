@@ -35,7 +35,8 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull (F32), X zip (F34), C shot (F33), Z swing from the ground (F35), open-air pendulum (F36 fixed by D5) and momentum-keeping release boost (F37), place v182. Bad-input test passed (F38). Left: fix and see the pull web line (F40), judge F29 arm aim, check F23 sparks, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-11/
+Last state: Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull (F32), X zip (F34), C shot (F33), Z swing from the ground (F35), open-air pendulum (F36 fixed by D5) and momentum-keeping release boost (F37), place v182. Bad-input test passed (F38). Left: fix and see the pull web line (F40), judge F29 arm aim, check F23 sparks, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -103,3 +104,5 @@ None
 - Hand-off #1 saved 2026-12-01 22:06 by session a3f9375d-b807-4a9d-ae9d-371bc5ede5cb
 - Resumed by session ca512b7f-3245-4f37-b945-3f4afd5d5791 at 2026-12-01 22:40
 - Hand-off #2 saved 2026-12-01 22:44 by session ca512b7f-3245-4f37-b945-3f4afd5d5791
+- Resumed by session 0442197e-2be6-423e-81e6-b0b94480cc56 at 2026-12-01 22:49
+- Closed, continued in jobs/2026-12-01-web-shooter-11/

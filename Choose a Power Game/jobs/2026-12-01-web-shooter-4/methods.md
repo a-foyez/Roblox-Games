@@ -20,6 +20,15 @@
 2. Right after read_homefile the FBX export fails ("Context has no selected_objects"). Export in a separate call inside bpy.context.temp_override(window=wm.windows[0], selected_objects=obs, active_object=obs[0]) with the same FBX options as the prop.
 3. Upload: like the prop (below) for WebFx.fbx (assetType Model). Images: check rbx-import-asset / rbx-open-cloud-usage skill for the image asset type (Decal vs Image) and whether Beam/ParticleEmitter need the image id rather than the decal id.
 
+## Image uploads (done 2026-12-01 20:22, F19)
+1. POST /assets/v1/assets with assetType "Decal" and the PNG as fileContent; poll the operation.
+2. The result's assetId is the DECAL. The Image id is in metadata.childOperations[0]: GET that operation, and its error metadata lists the id (ModerationPending at the time). Confirm with GET /assets/v1/assets/IMAGE_ID (assetType Image). Use the Image id in Beam/ParticleEmitter Texture.
+
+## WebFx visual check (in Play)
+1. start_stop_play(true); on Client: make an anchored part with a NozzleAttachment ~4 studs in front of Dummy1, then call require(ReplicatedStorage.WebFx).line / muzzle / splat (Edit-mode RenderStepped may not run).
+2. To catch short effects, screen_capture right after the call in the same turn, or temporarily slow them down (longer Lifetime / delay) for the check and restore afterwards.
+3. Delete the test part and workspace.WebFxLocal; stop play.
+
 ## Import the .fbx into Studio (rbx-import-asset)
 DONE 2026-12-01 20:05 (F15, F16). Repeat only for a new model; otherwise reuse asset 79194680136249. The first upload try fails until the user approves the folder.
 1. Only after user consent (W3) and with the .fbx in an approved MCP folder.

@@ -35,52 +35,53 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Started 2026-12-01 20:15 as the continuation of jobs/2026-12-01-web-shooter-3/ (closed at hand-off #3). Prompt step 1 (prop) is done and its arm fit is checked on screen (F15-F17). Step 2 (VFX) started: meshes and textures are built in Blender as files (F18, D4) but not yet viewed, uploaded or scripted. Not yet: abilities (step 3), scripts (step 4). The system prompt alone is ~45% of context, so each chat has room for about one big step.
+Prompt step 1 (prop) is done and fitted (F15-F17). Step 2 (VFX): art is uploaded and set up (F19, F20), and the ReplicatedStorage.WebFx module is written (F21). Only the web line has been seen on screen, in Edit mode. Muzzle, splat and the filament twist still need a Play-mode check. Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~45-50% of context, so the 50% checkpoint fires on resume. Ignore it until a real stop, and expect about one step per chat.
 
 ## Route so far
 1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
-2. Prop modelled as 4 per-material parts (F11, D3), uploaded (F15), set up in ReplicatedStorage.WebAssets (F16).
-3. Arm fit: cuffs rolled 40 deg so the nozzle clears the torso; checked on screen (F17).
-4. VFX art plan (D4); ring + splat meshes and braid/streak/flare PNGs built (F18).
+2. Prop modelled as 4 per-material parts (F11, D3), uploaded (F15), set up in WebAssets (F16), arm fit checked (F17).
+3. VFX art plan (D4); meshes and textures built and viewed (F18), uploaded with Image ids found (F19), WebFx model set up (F20).
+4. WebFx module written (F21).
 
 ## Next action
-1. Reconnect Studio and Blender. Optional: view WebBraid.png and a quick render of FX_Splat once (images cost context) and fix anything off in WebFx.blend.
-2. Ask the user for consent to upload 4 assets (WebFx.fbx as Model; WebBraid/WebStreak/WebFlare.png as images); uploads are permanent. Then upload (methods.md), insert WebFx into ReplicatedStorage.WebAssets (ring + splat MeshParts, Neon, Anchored, no collide/query/touch) and record the ids in findings.
-3. Write ReplicatedStorage.WebFx (--!strict, client-side): muzzle(nozzleAttachment) = 2 expanding FX_Ring shockwaves + WebFlare core + WebStreak spark ParticleEmitter; line(fromAtt, toPos) = braided core Beam + 2-3 cyan filament Beams with animated CurveSize; splat(pos, normal) = FX_Splat oriented +Y to the normal with a small cyan FX_Ring, fade out over 1.5 s. Check each with screen_capture on Dummy1.
+1. Check WebFx in Play mode (methods.md "WebFx visual check"): line (are the filaments twisting? is the white braid core visible? If it's thin, try core Width 0.35 / LightEmission 0.5), muzzle (rings + flare + sparks; if the streaks run sideways, flip Rotation to 90 or drop Squash), splat on the floor and on a dummy torso with stickTo. Tune in the module, then re-check.
+2. Then step 3/4: CombatConfig.WEB numbers, Registry entry "WebShooter" (Key "Z", OnApply sets the attribute and welds the prop copies with the F17 offsets), ServerScriptService.WebShooter (use(...) with msg kinds swing/zip/shot, validation, SetNerfEnabled stub), StarterPlayerScripts.WebClient (Z/X/C input, swing physics, FOV, poses, calls WebFx).
 
 ## Read first
-1. jobs/2026-12-01-web-shooter-4/findings.md (F1, F9, F16-F18, D2, D4)
-2. jobs/2026-12-01-web-shooter-4/methods.md
+1. jobs/2026-12-01-web-shooter-4/findings.md (F9, F16, F17, F19-F21, D2)
+2. jobs/2026-12-01-web-shooter-4/methods.md ("WebFx visual check", "Playtest via MCP")
 
 ## Leads to re-check
-- WebFx files exist in jobs/2026-12-01-web-shooter/assets and look right (F18 says built but not viewed).
+- F21: WebFx effects in Play mode (only the line was seen, in Edit mode).
 
 ## Results to reuse
-- F9: the power file pattern and where each piece lives.
-- F15/F16: prop asset 79194680136249 set up in WebAssets; never re-upload.
-- F17: exact arm offsets for the weld code (Right/Left differ), checked on screen.
-- F18: VFX mesh axes and sizes, texture layouts.
+- F9: power file pattern and where each piece lives.
+- F15/F16: prop asset 79194680136249 in WebAssets.WebShooter; never re-upload.
+- F17: arm offsets for the weld code (Right/Left differ).
+- F19: the IMAGE ids for textures (not the decal ids); WebFx model 70914957391551. Never re-upload.
+- F21: WebFx API (muzzle / line / splat).
 
 ## Waiting on me
-- Consent to upload WebFx.fbx + 3 PNGs (permanent uploads to the user's account). Not asked yet; ask in next action 2.
+None
 
 ## Don't redo
-Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10); asking for keys (D1); modelling or uploading the prop (F11, F15, F16); the arm fit and its screen check (F17); building the VFX files (F18).
+Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10); asking for keys (D1); modelling, uploading or fitting the prop (F11, F15-F17); building, viewing or uploading the VFX art (F18-F20); writing WebFx (F21: tune it, don't rewrite it).
 
 ## Gotchas
 - The stay-in-project hook blocks any path outside the project folder, including the chat's temp image folder.
 - The project hook blocks Bash commands containing backslashes; write files with Write/Edit. Python is not installed.
 - Images cost a lot of context: view them once, then rely on findings.
-- Blender renders/exports must be saved inside the project; render_viewport_to_path writes to the blocked temp folder.
-- Blender: after read_homefile the FBX export fails without a temp_override (methods.md, VFX step 2).
-- Open Cloud uploads need the file's folder approved in Studio Assistant Settings > MCP Permissions (only jobs/2026-12-01-web-shooter/assets is approved, which is where the VFX files are).
+- Blender renders must be saved inside the project (scene.render.filepath "//name.png" next to the .blend), never render_viewport_to_path.
+- Open Cloud "Decal" uploads: the returned id is the decal; the Image id is in the child operation (methods.md).
+- Studio MCP can drop for a moment after an 8 s execute_luau wait; list_roblox_studios reconnects.
+- execute_luau return tables mixing array and keyed entries lose the keyed ones; return one kind.
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v169 (2026-12-01 20:05). The two FitTest test copies were deleted at 20:14, so the place matches v169 again (no real unsaved changes).
+- Place saved in Studio: yes, v173 (2026-12-01 20:24). Test objects (FxTestNozzle, workspace.WebFxLocal) deleted before the save.
 - Rojo in sync: not used
-- .blend files: WebShooter.blend saved (prop, exported and uploaded). WebFx.blend saved and WebFx.fbx + 3 PNGs exported, all in jobs/2026-12-01-web-shooter/assets; Blender has WebFx.blend open.
-- Only in Studio (not in this folder): all game scripts (unchanged this job) and the set-up WebShooter model
+- .blend files: WebShooter.blend and WebFx.blend saved; their .fbx and PNGs exported and uploaded, all in jobs/2026-12-01-web-shooter/assets. Blender has WebFx.blend open, unchanged.
+- Only in Studio (not in this folder): all game scripts, including the new ReplicatedStorage.WebFx module, and the WebAssets models (WebShooter, WebFx)
 
 ## Queue
 None
@@ -89,3 +90,5 @@ None
 - Continues jobs/2026-12-01-web-shooter-3/ (closed at hand-off #3)
 - Started by session b4aced74-71e9-41b5-b11b-514b2b2a75b3 at 2026-12-01 20:15
 - Hand-off #1 saved 2026-12-01 20:16 by session b4aced74-71e9-41b5-b11b-514b2b2a75b3
+- Resumed by session dc3ec19b-0547-43f4-8f27-950e758a7bca at 2026-12-01 20:17
+- Hand-off #2 saved 2026-12-01 20:26 by session dc3ec19b-0547-43f4-8f27-950e758a7bca

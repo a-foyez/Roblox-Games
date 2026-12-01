@@ -35,23 +35,26 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28): config, registry entry with prop welding, server module with SetNerfEnabled stub, AbilityService hook, WebClient. All compile and config asserts pass, but nothing is playtested yet. Left: playtest every ability, tune the guesses (F29), check sparks (F23), then the final visual check the prompt asks for. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtest started (F30): welds on both arms work; X pull on a dummy deals damage and slows, but the yank is too weak and no web line showed (F31). Not yet tested: shot, zip to a wall, swing. Left: fix F31, test the rest, tune F29, check F23 sparks, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
 2. Prop modelled, uploaded, set up and fitted (F11, F15-F17, D3).
 3. VFX art built, uploaded and set up (D4, F18-F20); WebFx module written and tuned (F21-F25).
 4. Hook-in points read (F26, F27); step 3/4 code written and compile-checked (F28).
+5. First playtest: welds OK, pull damage + slow OK, yank weak, line not seen (F30, F31).
 
 ## Next action
-1. Playtest via methods.md "Playtest via MCP" with Loadout {"WebShooter"}: check WebShooterRight/Left are welded on both lower arms; X at a Dummy (damage, splat, yank), C at a Dummy (bolt, damage, slow attribute), X at a wall (zip arrives and stops), hold Z at a high surface then release (swing, boost, FOV, tuck pose). screen_capture during each; get_console_output for errors.
-2. Fix what fails, tune F29 numbers, check F23 sparks; bad-input test (methods step 4); save_place.
+1. In Edit: fix F31 yank in ServerScriptService.WebShooter `yank` (brief LinearVelocity on the dummy root, or Physics state); read StarterPlayerScripts.WebClient's "pull" branch to see why no line showed (lifetime/when drawn).
+2. Playtest via methods.md "Playtest via MCP" (steps 3 and 3a for aiming and logging): X at Dummy3 again (yank + line + splat), C at a Dummy (bolt, damage, slow), X at a wall (zip arrives and stops), hold Z at a high surface then release (swing, boost, FOV, tuck pose). screen_capture during each; get_console_output.
+3. Tune F29 numbers, check F23 sparks; bad-input test (methods step 4); save_place.
 
 ## Read first
-1. jobs/2026-12-01-web-shooter-7/findings.md (F17, F21, F23, F24, F28, F29, D1)
-2. jobs/2026-12-01-web-shooter-7/methods.md ("Playtest via MCP", "WebFx visual check" step 4)
+1. jobs/2026-12-01-web-shooter-7/findings.md (F21, F23, F24, F28-F31, D1)
+2. jobs/2026-12-01-web-shooter-7/methods.md ("Playtest via MCP" incl. 3/3a, "WebFx visual check" step 4)
 
 ## Leads to re-check
+- F31: yank weak and no line seen; re-check after the fix.
 - F23: spark orientation; check on the first real cast.
 - F29: pose angles, swing and zip feel; check in Play.
 
@@ -76,7 +79,7 @@ Modelling, uploading or fitting the prop (F11, F15-F17); building or uploading V
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v176 (2026-12-01 20:54), with all step 3/4 scripts. Not in Play.
+- Place saved in Studio: yes, v176 (2026-12-01 20:54), with all step 3/4 scripts; no edits since (the 21:02 playtest changed nothing). Not in Play.
 - Rojo in sync: not used
 - .blend files: WebShooter.blend and WebFx.blend saved; .fbx and PNGs exported and uploaded, in jobs/2026-12-01-web-shooter/assets. Blender unchanged.
 - Only in Studio (not in this folder): all game scripts, including ReplicatedStorage.WebFx, ServerScriptService.WebShooter, StarterPlayerScripts.WebClient, and the WebAssets models
@@ -88,4 +91,6 @@ None
 - Continues jobs/2026-12-01-web-shooter-6/ (closed at hand-off #3)
 - Started by session 69a29b05-8024-4f4e-a0e2-092e96f372ed at 2026-12-01 20:54
 - Hand-off #1 saved 2026-12-01 20:56 by session 69a29b05-8024-4f4e-a0e2-092e96f372ed
+- Resumed by session c9c28c0c-3573-4040-88ea-2a908c2717ff at 2026-12-01 21:00
+- Hand-off #2 saved 2026-12-01 21:04 by session c9c28c0c-3573-4040-88ea-2a908c2717ff
 

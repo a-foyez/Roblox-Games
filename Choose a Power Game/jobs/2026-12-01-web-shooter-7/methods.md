@@ -3,7 +3,8 @@
 ## Playtest via MCP (from laser-eyes-2)
 1. start_stop_play(true). On Client: Remotes.TestTeleport:FireServer(true) to enter the test arena.
 2. Client: Remotes.TestLoadout:FireServer({"WebShooter"}, {}) (the new power's Id) and check the Loadout attribute.
-3. Drive keys with user_keyboard_input (Client); check dummy health in workspace.TestArena.Dummies.
+3. Aim: on Client set root.CFrame = CFrame.lookAt((-3010,3,60), (-3010,3,90)), then workspace.CurrentCamera.CFrame = CFrame.lookAt(root+(0,2.5,-9), Dummy3 pos (-3010,3.2,90)); the Custom camera keeps it. Drive keys with user_keyboard_input (Client).
+3a. Dummies heal back to full, so on Server first arm a logger: HealthChanged + root velocity samples every 0.1 s for 3 s into a table, press the key, then read it. On Server, use game.Players:GetPlayers()[1] (no LocalPlayer). In Play, script_read/script_grep see only the Client; read server sources with execute_luau on Server (script.Source).
 4. Bad input: wrong types, NaN vectors, points out of range: no effect, no error.
 5. screen_capture during each ability for the VFX.
 6. get_console_output; start_stop_play(false); save_place.

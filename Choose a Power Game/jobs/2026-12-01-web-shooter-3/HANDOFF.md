@@ -35,15 +35,16 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Started 2026-12-01 20:05 as the continuation of jobs/2026-12-01-web-shooter-2/ (closed at hand-off #3). Prompt step 1 (prop) is done: modelled in Blender (F11), uploaded as asset 79194680136249 (F15), set up in ReplicatedStorage.WebAssets.WebShooter with materials, pivot and NozzleAttachment (F16). Place saved v169. Not yet: fit on the arm (F17), VFX (step 2), abilities (step 3), scripts (step 4). The system prompt alone is ~45% of context, so each chat has room for one big step.
+Started 2026-12-01 20:05 as the continuation of jobs/2026-12-01-web-shooter-2/ (closed at hand-off #3). Prompt step 1 (prop) is done: modelled in Blender (F11), uploaded as asset 79194680136249 (F15), set up in ReplicatedStorage.WebAssets.WebShooter with materials, pivot and NozzleAttachment (F16). Arm offsets worked out and checked by numbers (F17); the final 40 deg rolled fit still needs one screenshot. Not yet: VFX (step 2), abilities (step 3), scripts (step 4). The system prompt alone is ~45% of context, so each chat has room for one big step. Studio MCP disconnected at 20:09 during the fit check.
 
 ## Route so far
 1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
 2. Prop modelled in Blender as 4 per-material parts, 2,104 tris (F11, D3).
 3. Uploaded via Open Cloud with user consent (F13, F15); inserted, scale was right, axes mapped and the model set up (F14, F16).
+4. Fit on Dummy1: palm-side nozzle clipped the torso, so cuffs rolled 40 deg to the front-inner wrist (F17).
 
 ## Next action
-1. Fit check (F17): put an R15 dummy (workspace.TestArena.Dummies or a fresh one) in Edit mode, clone WebAssets.WebShooter onto its RightLowerArm and LeftLowerArm with the F17 offsets, screen_capture close up from the side and the front, and adjust the offset/rotation until the cuff sits on the wrist with plates on the back of the hand and the nozzle on the palm. Record the final offsets in findings (turn F17 SETTLED). Remove the test copies after.
+1. Reconnect Studio (list_roblox_studios; if empty, ask the user to open the place and enable MCP). Remove any leftover `FitTest` models under workspace.TestArena.Dummies.Dummy1 (they are test copies and must not be saved). Optional quick check: re-clone with the F17 offsets, one screen_capture from camera (-3049, 2.6, 87.3) looking at (-3049, 2.7, 90) to see the cyan core at the front-inner wrists, then delete them again.
 2. Then prompt step 2, the VFX: ReplicatedStorage.WebFx module (muzzle flash rings + spark ParticleEmitter at NozzleAttachment, layered Beams for the web line, a web splat). The splat and the braided beam need textures: render them in Blender as PNGs with alpha inside the project and upload them as Decal/Image assets (ask the user first: uploads are permanent).
 
 ## Read first
@@ -51,18 +52,19 @@ Started 2026-12-01 20:05 as the continuation of jobs/2026-12-01-web-shooter-2/ (
 2. jobs/2026-12-01-web-shooter-3/methods.md
 
 ## Leads to re-check
-- F17: the planned arm offset is untested (it is next action 1, so re-check it by doing it).
+- Studio connection and leftover FitTest models on Dummy1 (next action 1).
 
 ## Results to reuse
 - F9: the power file pattern and where each piece lives.
 - F16: the model's axes, pivot and nozzle; don't re-measure.
 - F15: asset id 79194680136249; never re-upload.
+- F17: the exact arm offsets for the weld code (Right/Left differ).
 
 ## Waiting on me
 None (W3 answered 2026-12-01 20:02: upload via Open Cloud; folder approved).
 
 ## Don't redo
-Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10); asking for keys (D1); modelling (F11); uploading/inserting/setting up the model (F15, F16).
+Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10); asking for keys (D1); modelling (F11); uploading/inserting/setting up the model (F15, F16); working out the arm fit (F17).
 
 ## Gotchas
 - The stay-in-project hook blocks any path outside the project folder, including the chat's temp image folder.
@@ -73,7 +75,7 @@ Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v169 (2026-12-01 20:05), includes ReplicatedStorage.WebAssets.WebShooter
+- Place saved in Studio: yes, v169 (2026-12-01 20:05), includes ReplicatedStorage.WebAssets.WebShooter. After that save, only two test `FitTest` models were added to Dummy1 (unsaved; delete them, don't save them). Studio MCP was disconnected at hand-off, so this could not be cleaned up.
 - Rojo in sync: not used
 - .blend files: jobs/2026-12-01-web-shooter/assets/WebShooter.blend saved; WebShooter.fbx exported and uploaded. Blender still has it open.
 - Only in Studio (not in this folder): all game scripts (unchanged this job) and the set-up WebShooter model
@@ -85,3 +87,5 @@ None
 - Continues jobs/2026-12-01-web-shooter-2/ (closed at hand-off #3)
 - Started by session c3ba3c86-c653-4158-93c9-150167690a13 at 2026-12-01 20:05
 - Hand-off #1 saved 2026-12-01 20:06 by session c3ba3c86-c653-4158-93c9-150167690a13
+- Resumed by session e8b1a724-b324-4ee6-8583-542b0cd76fbb at 2026-12-01 20:07
+- Hand-off #2 saved 2026-12-01 20:10 by session e8b1a724-b324-4ee6-8583-542b0cd76fbb

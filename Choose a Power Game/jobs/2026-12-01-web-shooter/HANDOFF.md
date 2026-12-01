@@ -35,33 +35,34 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Started 2026-12-01 19:48. Nothing edited in Studio or Blender. Handed off at the 50% checkpoint right after reading past job notes (the two reference images filled most of the context).
+Started 2026-12-01 19:48. Nothing edited in Studio or Blender yet. Design direction set (D1 keys, D2 file layout). Hand-off #2 at the 50% checkpoint (the system prompt alone is ~45%, so each chat has little room: do one big step per chat).
 
 ## Route so far
-1. Read jobs/2026-11-28-laser-eyes-2 notes for how powers are built (findings F3-F6).
-2. Confirmed Studio is open in Edit mode (F7). Blender MCP tools are listed but not yet tested (L1).
+1. Read laser-eyes-2 notes for how powers are built (F3-F6).
+2. Studio open in Edit mode (F7); Blender MCP works (F8); keys in use listed (F5).
+3. Read Registry, AbilityService and Mirage: newer powers use a server module + client script + CombatConfig pattern (F9, F10), chosen for this power (D2).
+4. User chose Z swing / X zip / C shot (D1) and will save the reference images into refs/.
 
 ## Next action
-Ask the user to re-attach the two reference images (or save them into jobs/2026-12-01-web-shooter/refs/), and to pick keys (Waiting on me W1). While waiting: read in Studio ReplicatedStorage.AbilityRegistry, ServerScriptService.AbilityService (Actions, OnServerEvent handler, Hold support D8 from laser-eyes-2), and DraftClient's Powers section (script_grep "Laser" to find it), then write the design D1-D8 into findings.md.
+1. Check jobs/2026-12-01-web-shooter/refs/ for the two images; view each once (they cost a lot of context) and add anything F1/F2 missed. If absent, work from F1/F2.
+2. Build the wrist web-shooter in Blender (step 1 of the prompt): model to F2, under 5,000 tris, scale 1, save .blend + export .fbx into jobs/2026-12-01-web-shooter/assets/, render a viewport image to check. Write the exact steps into methods.md.
+3. Before importing to Studio, load the Studio skill rbx-import-asset (list_roblox_skills) to find an MCP/Open Cloud import route.
 
 ## Read first
 1. jobs/2026-12-01-web-shooter/findings.md
-2. jobs/2026-11-28-laser-eyes-2/findings.md (F1-F10, D7, D8: how a held power is wired)
-3. jobs/2026-11-28-laser-eyes-2/methods.md (playtest steps)
+2. jobs/2026-12-01-web-shooter/methods.md
 
 ## Leads to re-check
-- L1: Blender MCP works (get_objects_summary). Needs Blender open with the MCP bridge (docs/mcp-setup.md).
-- L2: Keys in use (Q dash, E LaserEyes, F Teleport, LMB sword) still true: script_grep "KeyCode" in Studio.
+None (re-checked 2026-12-01 19:51: Blender works F8, keys F5).
 
 ## Results to reuse
-None yet.
+- F9: the power file pattern and where each piece lives (no need to re-read Mirage/AbilityService).
 
 ## Waiting on me
-- W1: Key choice. The prompt's Q (swing) and E (zip) are taken: Q is dash, E is Laser Eyes (F5). LMB is the sword. Suggest: swing = hold Space while airborne or hold a free key (e.g. G), zip = Z or X, shot = R (free). Ask the user.
-- W2: Re-attach the two images (they could not be copied into the project; the hook blocks reading the temp folder).
+- W2: The user said they will save the two reference images into jobs/2026-12-01-web-shooter/refs/ (answer 2026-12-01 19:54). Not checked yet.
 
 ## Don't redo
-Reading laser-eyes-2 notes (summarised in findings F3-F6).
+Reading laser-eyes-2 notes (F3-F6); reading AbilityRegistry, AbilityService, Mirage (F9, F10); asking for keys (D1).
 
 ## Gotchas
 - The stay-in-project hook blocks any path outside the project folder, including the chat's temp image folder.
@@ -82,3 +83,5 @@ None
 ## Chain so far
 - Started by session 41b1a461-ded3-471c-b68d-117dae1685d6 at 2026-12-01 19:48
 - Hand-off #1 saved 2026-12-01 19:52 by session 41b1a461-ded3-471c-b68d-117dae1685d6
+- Resumed by session 0d04b8aa-c0e3-4a8d-8bdc-b05077a8e181 at 2026-12-01 19:50
+- Hand-off #2 saved 2026-12-01 19:56 by session 0d04b8aa-c0e3-4a8d-8bdc-b05077a8e181

@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull (F32), X zip (F34), C shot (F33), Z swing from the ground (F35), open-air pendulum (F36 fixed by D5) and momentum-keeping release boost (F37), place v182. Left: see the pull web line, judge F29 arm aim, check F23 sparks, bad-input test, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull (F32), X zip (F34), C shot (F33), Z swing from the ground (F35), open-air pendulum (F36 fixed by D5) and momentum-keeping release boost (F37), place v182. Bad-input test passed (F38). Left: fix and see the pull web line (F40), judge F29 arm aim, check F23 sparks, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -44,19 +44,21 @@ Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Play
 4. Hook-in points read (F26, F27); step 3/4 code written and compile-checked (F28).
 5. Playtests: welds, pull damage + slow (F30); yank fixed (F31, F32); shot OK (F33); zip OK (F34).
 6. Ground swing fixed (F35); open-air pendulum fixed with Physics state + AlignOrientation (D5, F36); release flight keeps momentum (F37).
+7. Bad-input test passed (F38); blank captures traced to Studio being behind other windows (F39); pull line ends at a fixed point (F40).
 
 ## Next action
-1. Pull web line: in Play, X at Dummy3 (methods "Playtest via MCP" step 3) and screen_capture in the same turn as the keyPress; the line lasts 0.6 s (F32).
-2. F23 sparks and F29 arm aim: judge on real casts (C shot, X zip) from captures; tune pose angles in WebClient if the arm points wrong.
-3. Bad-input test (methods "Playtest via MCP" step 4) via Remotes.Ability from the Client with wrong types / NaN / far points; get_console_output must stay clean.
-4. Final visual check against Done when (prop on R15 arms, VFX timing), stop play, save_place, report to the user.
+1. Ask the user to keep Studio as the front window (F39).
+2. F40 fix in Edit (multi_edit on StarterPlayer.StarterPlayerScripts.WebClient, "pull" branch near line 552): if torso, make an Attachment in it at torso:PointToObjectSpace(a), pass it as the line's `to`, destroy it when the line ends (0.6 s). Compile-check (Gotchas).
+3. See the line: Play, then on the Client call the same WebFx.line(nozzle, att) by hand and capture straight after (methods "Playtest via MCP" step 5), then one real X at Dummy3.
+4. F23 sparks and F29 arm aim on real casts (C shot, X zip); tune pose angles in WebClient if the arm points wrong.
+5. Final visual check against Done when (prop on R15 arms, VFX timing), stop play, save_place, report to the user.
 
 ## Read first
-1. jobs/2026-12-01-web-shooter-10/findings.md (F21, F23, F24, F28, F29, F32, F37, D1)
-2. jobs/2026-12-01-web-shooter-10/methods.md ("Playtest via MCP" incl. 3/3a/3b and step 4, "WebFx visual check" step 4)
+1. jobs/2026-12-01-web-shooter-10/findings.md (F21, F23, F24, F29, F39, F40)
+2. jobs/2026-12-01-web-shooter-10/methods.md ("Playtest via MCP" steps 1-3 and 5, "WebFx visual check" step 4)
 
 ## Leads to re-check
-- Pull web line (0.6 s) not yet seen in a capture.
+- F40: does the pull line's far end hang in the air as the dummy is yanked? (confirm by a capture, then fix)
 - F23: spark orientation; check on the first real cast.
 - F29: arm aim not yet judged (tuck/hang looked right in the 22:03 capture).
 
@@ -69,7 +71,7 @@ Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Play
 None
 
 ## Don't redo
-Modelling, uploading or fitting the prop (F11, F15-F17); building or uploading VFX art (F18-F20); rewriting WebFx (F21: tune it); Play/Edit captures of particles (F24); reading AbilityService, Registry, CombatConfig, Beast, MirageClient, Combat (F26, F27); writing step 3/4 (F28: fix or tune it, don't rewrite); the swing fixes F35, D5/F36 and F37 (all re-tested OK).
+Modelling, uploading or fitting the prop (F11, F15-F17); building or uploading VFX art (F18-F20); rewriting WebFx (F21: tune it); Play/Edit captures of particles (F24); reading AbilityService, Registry, CombatConfig, Beast, MirageClient, Combat (F26, F27); writing step 3/4 (F28: fix or tune it, don't rewrite); the swing fixes F35, D5/F36 and F37 (all re-tested OK); the bad-input test (F38).
 
 ## Gotchas
 - The stay-in-project hook blocks Bash commands holding sed/awk patterns with slashes, "../" or backslashes (it reads them as paths); edit notes with Edit/Write. Python is not installed.
@@ -82,10 +84,12 @@ Modelling, uploading or fitting the prop (F11, F15-F17); building or uploading V
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 - Key input can land seconds after a logger is armed: trigger logging on the effect (methods "Swing test" step 5).
 - RopeConstraint's built-in winch did not reach its WinchSpeed in Play; set rope.Length by hand instead (F35).
-- Dummy3 at (-3010,3.2,90) stands in the default swing path; it blocks ground runs.
+- Dummy3 at (-3010,3.2,90) stands in the default swing path; it blocks ground runs. Dummies snap back to their spots after a yank.
+- Play captures are blank (UI only) unless Studio is the front window (F39).
+- Setting CurrentCamera.CFrame to a side view gets re-orbited by the Custom camera before a keyPress lands.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v182 (2026-12-01 22:05), with D5 and F37 in WebClient; no edits since. Not in Play. TestSwingAnchor and WebLogS were made in Play only (gone).
+- Place saved in Studio: yes, v182 (2026-12-01 22:05), with D5 and F37 in WebClient; no edits since (session ca512b7f only playtested). Not in Play. TestSwingAnchor and WebLogS were made in Play only (gone).
 - Rojo in sync: not used
 - .blend files: WebShooter.blend and WebFx.blend saved; .fbx and PNGs exported and uploaded, in jobs/2026-12-01-web-shooter/assets. Blender unchanged.
 - Only in Studio (not in this folder): all game scripts, including ReplicatedStorage.WebFx, ReplicatedStorage.CombatConfig, ServerScriptService.WebShooter, StarterPlayerScripts.WebClient, and the WebAssets models
@@ -97,3 +101,5 @@ None
 - Continues jobs/2026-12-01-web-shooter-9/ (closed at hand-off #3)
 - Started by session a3f9375d-b807-4a9d-ae9d-371bc5ede5cb at 2026-12-01 22:05
 - Hand-off #1 saved 2026-12-01 22:06 by session a3f9375d-b807-4a9d-ae9d-371bc5ede5cb
+- Resumed by session ca512b7f-3245-4f37-b945-3f4afd5d5791 at 2026-12-01 22:40
+- Hand-off #2 saved 2026-12-01 22:44 by session ca512b7f-3245-4f37-b945-3f4afd5d5791

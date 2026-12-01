@@ -8,7 +8,7 @@
 3b. Logger without _G: task.spawn a loop that samples every 0.1 s for 8 s, then writes table.concat(log, "; ") to an attribute (Server: game.ServerStorage:SetAttribute("WebLog", ...); Client: workspace:SetAttribute("WebLogC", ...)). Read it with execute_luau `task.wait(5) return <attr>`.
 3c. Zip test: root at (-3060,3,60) facing -X, camera = lookAt(root+(9,2.5,0), (-3120,10,60)), press X, log client root x/y/speed (F34).
 4. Bad input: wrong types, NaN vectors, points out of range: no effect, no error.
-5. screen_capture during each ability for the VFX.
+5. screen_capture during each ability for the VFX. Studio must be the front window, or the 3D view captures blank (F39). Short effects (0.6 s) end before the capture lands: to judge one, call require(ReplicatedStorage.WebFx).line(nozzle, target) on the Client and capture straight after (WebFx visual check), or temporarily lengthen the delay in Edit and restore it.
 6. get_console_output; start_stop_play(false); save_place.
 
 ## Swing test (F35)

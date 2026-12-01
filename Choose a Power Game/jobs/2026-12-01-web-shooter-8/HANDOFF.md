@@ -35,7 +35,8 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull with damage, slow and a yank that now stops ~8 studs short (F32 fixed), X zip to a wall (F34), C shot (F33). BROKEN: Z swing from the ground does not lift the player (F35). Left: fix F35 and re-test the swing (boost, FOV, tuck), see the pull web line, tune F29, check F23 sparks, bad-input test, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-9/
+(Was:) Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull with damage, slow and a yank that now stops ~8 studs short (F32 fixed), X zip to a wall (F34), C shot (F33). BROKEN: Z swing from the ground does not lift the player (F35). Left: fix F35 and re-test the swing (boost, FOV, tuck), see the pull web line, tune F29, check F23 sparks, bad-input test, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -96,4 +97,6 @@ None
 - Hand-off #1 saved 2026-12-01 21:25 by session 8480d6a6-b0e5-4e02-9636-66fd4a76ed68
 - Resumed by session 0c322d2b-8201-486b-aa9d-325dd8cd8365 at 2026-12-01 21:39
 - Hand-off #2 saved 2026-12-01 21:43 by session 0c322d2b-8201-486b-aa9d-325dd8cd8365
+- Resumed by session b84ca006-08f3-4d08-9259-60ed74dc7c79 at 2026-12-01 21:43
+- Closed, continued in jobs/2026-12-01-web-shooter-9/
 

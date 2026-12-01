@@ -35,16 +35,17 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Started 2026-12-01 19:57 as the continuation of jobs/2026-12-01-web-shooter/ (closed at hand-off #3). Step 1 of the prompt (Blender prop) is done: WebShooter.fbx exported (F11, D3). Nothing edited in Studio yet. The system prompt alone is ~45% of context, so each chat has room for one big step.
+Started 2026-12-01 19:57 as the continuation of jobs/2026-12-01-web-shooter/ (closed at hand-off #3). Step 1 of the prompt (Blender prop) is done: WebShooter.fbx exported (F11, D3). Import route checked: Open Cloud asset scopes are granted (F13). Stopped before uploading, because it creates a permanent asset (waits on W3). Nothing edited in Studio yet. The system prompt alone is ~45% of context, so each chat has room for one big step.
 
 ## Route so far
-1. Read laser-eyes-2 notes for how powers are built (F3-F6); Studio in Edit mode (F7), Blender MCP works (F8), keys in use (F5).
+1. Read laser-eyes-2 notes for how powers are built (F3, F4); Studio in Edit mode (F7), keys in use (F5).
 2. Newer powers use a server module + client script + CombatConfig pattern (F9, F10), chosen here (D2). User chose Z swing / X zip / C shot (D1).
 3. refs/ images never arrived (F12); modelled from F2 in Blender: 4 per-material parts, 2,104 tris, exported .fbx + .blend + renders (F11, D3).
+4. Import: the Open Cloud upload route works for this user-owned game (F13); importer pitfalls noted (F14); steps in methods.md "Import the .fbx into Studio".
 
 ## Next action
-1. Load the Studio skill rbx-import-asset (list_roblox_skills, then get_roblox_skill) and import jobs/2026-12-01-web-shooter/assets/WebShooter.fbx into ReplicatedStorage.WebAssets as a Model "WebShooter" (4 MeshParts). If only the UI route works, ask the user to do File > Import 3D with that file.
-2. Set Materials: WS_Cuff SmoothPlastic charcoal, WS_Plates Metal crimson, WS_Metal Metal silver, WS_Core Neon #00E5FF; CanCollide/CanQuery/CanTouch false, Massless true. Add NozzleAttachment at the nozzle tip (F11 coords, convert Blender -> Roblox axes by checking the imported part positions).
+1. Get the user's answer to W3. If they don't want an upload, ask them to do File > Import 3D with jobs/2026-12-01-web-shooter/assets/WebShooter.fbx and say where it landed.
+2. Follow methods.md "Import the .fbx into Studio" (upload, poll, insert_asset, fix scale per F14), into ReplicatedStorage.WebAssets as Model "WebShooter" (4 MeshParts). Set Materials: WS_Cuff SmoothPlastic charcoal, WS_Plates Metal crimson, WS_Metal Metal silver, WS_Core Neon #00E5FF; CanCollide/CanQuery/CanTouch false, Massless true. Add NozzleAttachment at the nozzle tip (F11 coords, convert Blender -> Roblox axes by checking the imported part positions).
 3. Weld a copy to an R15 dummy's RightLowerArm/LeftLowerArm in Edit mode and screen_capture to check fit and scale; then go on to the VFX (prompt step 2).
 
 ## Read first
@@ -52,17 +53,18 @@ Started 2026-12-01 19:57 as the continuation of jobs/2026-12-01-web-shooter/ (cl
 2. jobs/2026-12-01-web-shooter-2/methods.md
 
 ## Leads to re-check
-None (all facts SETTLED; Blender state re-checked 2026-12-01 19:56 by the export).
+None (all facts SETTLED; F13 scopes checked 2026-12-01 19:59).
 
 ## Results to reuse
 - F9: the power file pattern and where each piece lives (no need to re-read Mirage/AbilityService).
 - F11: model files, axes, sizes and nozzle tip; renders in jobs/2026-12-01-web-shooter/assets/.
 
 ## Waiting on me
-None (W2 refs images: not saved, closed by F12; the user can still drop them in refs/ if they want a closer match).
+- W3: consent to upload WebShooter.fbx as a permanent Model asset on the user's account (userId 46848670), and which folder is approved in Studio Assistant Settings > MCP Permissions. If the job assets folder isn't approved, the user approves it or moves the file there (don't copy it yourself). Asked 2026-12-01 20:00.
+- W2 closed by F12 (refs images never saved; the user can still drop them in refs/).
 
 ## Don't redo
-Reading laser-eyes-2 notes (F3-F6); reading AbilityRegistry, AbilityService, Mirage (F9, F10); asking for keys (D1); modelling the prop (F11).
+Reading laser-eyes-2 notes (F3, F4); reading AbilityRegistry, AbilityService, Mirage (F9, F10); asking for keys (D1); modelling the prop (F11); loading rbx-import-asset and probing scopes/creator (F13, F14).
 
 ## Gotchas
 - The stay-in-project hook blocks any path outside the project folder, including the chat's temp image folder.
@@ -85,3 +87,5 @@ None
 - Continues jobs/2026-12-01-web-shooter/ (closed at hand-off #3)
 - Started by session 2676a557-f4f4-4fe8-a074-be22cf276b63 at 2026-12-01 19:57
 - Hand-off #1 saved 2026-12-01 19:58 by session 2676a557-f4f4-4fe8-a074-be22cf276b63
+- Resumed by session 28e94e71-fcef-4238-a9d1-c2890883901a at 2026-12-01 19:58
+- Hand-off #2 saved 2026-12-01 20:00 by session 28e94e71-fcef-4238-a9d1-c2890883901a

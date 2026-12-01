@@ -14,3 +14,11 @@
 3. Export: select the 4 WS_ objects, bpy.ops.export_scene.fbx(use_selection=True, object_types={'MESH'}, apply_unit_scale=True, apply_scale_options='FBX_SCALE_UNITS', bake_space_transform=True, mesh_smooth_type='FACE').
 4. Render checks with bpy.ops.render.render(write_still=True) and scene.render.filepath inside the project. render_viewport_to_path writes to the user temp folder, which the hook blocks from reading.
 5. Every execute_blender_code must set `result` to a dict, or it reports an error (the code still ran).
+
+## Import the .fbx into Studio (rbx-import-asset)
+1. Only after user consent (W3) and with the .fbx in an approved MCP folder.
+2. open_cloud_invoke POST /assets/v1/assets, body {"request":{"assetType":"Model","displayName":"WebShooter","description":"Wrist web-shooter prop","creationContext":{"creator":{"userId":"46848670"}}}}, files [{name:"fileContent", path:"C:/Users/Abdul/OneDrive/Documents/RobloxProjects/Choose a Power Game/jobs/2026-12-01-web-shooter/assets/WebShooter.fbx"}], scopes ["asset:read","asset:write"].
+3. Poll GET /assets/v1/operations/OPERATION_ID until done; read response.assetId and moderationResult.moderationState. Never re-upload to get past a pending state.
+4. insert_asset(assetId, "Model", "WebShooter", "game.Workspace"); note the tag/fullPath and isPackage.
+5. Check 4 MeshParts; set Color/Material per HANDOFF; measure world-space size and ScaleTo so the cuff is ~1.565 studs long (F11, F14); anchor; check orientation with the red plates (+Z Blender = back of wrist) and the nozzle (-Z, hand end -Y).
+6. Move to ReplicatedStorage.WebAssets; screen_capture to verify.

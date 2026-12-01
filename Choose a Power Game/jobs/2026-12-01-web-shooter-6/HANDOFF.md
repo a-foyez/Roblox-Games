@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Prompt step 1 (prop) done and fitted (F15-F17). Step 2 (VFX): art uploaded and set up (F19, F20); ReplicatedStorage.WebFx written and working (F21, F22, F25 not a bug); spark setting chosen by reasoning (F23), to confirm on real casts. Hook-in points for step 3/4 all read and written down (F26, F27): no more reading needed, start writing. Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop. The 60% one comes after ~10 tool calls: write code in few, large multi_edit calls.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-7/
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -94,3 +94,5 @@ None
 - Hand-off #1 saved 2026-12-01 20:43 by session f5acd49f-5491-4021-a201-c0ae66d8b948
 - Resumed by session 2962977b-e174-40e6-b1e4-b098863d0f3d at 2026-12-01 20:43
 - Hand-off #2 saved 2026-12-01 20:44 by session 2962977b-e174-40e6-b1e4-b098863d0f3d
+- Resumed by session 69a29b05-8024-4f4e-a0e2-092e96f372ed at 2026-12-01 20:48
+- Closed, continued in jobs/2026-12-01-web-shooter-7/

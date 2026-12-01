@@ -9,3 +9,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-01 20:44 — F25 re-checked: not a bug (line(Attachment, Vector3) works); hook-in points read (F26, F27)
 - 2026-12-01 20:44 — Hand-off #2 started (60% checkpoint)
 - 2026-12-01 20:44 — Hand-off #2 saved
+- 2026-12-01 20:48 — Resumed by session 69a29b05-8024-4f4e-a0e2-092e96f372ed
+- 2026-12-01 20:53 — Step 3/4 written (F28 in web-shooter-7): all 5 scripts compile, config asserts pass; place saved v176
+- 2026-12-01 20:54 — Hand-off #3 started (70% checkpoint); closed, continued in jobs/2026-12-01-web-shooter-7/

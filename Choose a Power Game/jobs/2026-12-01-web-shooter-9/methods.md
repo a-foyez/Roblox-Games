@@ -15,7 +15,7 @@
 1. In Play, Client: root.CFrame = lookAt((-3010,3,40), (-3010,3,120)); camera = lookAt(root+(0,2.5,-9), (-3010,27,120)) (top of WallS).
 2. Arm a client logger (3b) of z, y, speed and CurrentCamera.FieldOfView every 0.15 s for 9 s into workspace attribute WebLogS.
 3. user_keyboard_input: keyDown Z, wait 1000 ms; screen_capture; then keyUp Z. Read WebLogS with execute_luau `task.wait(6) return ...` (format z/y/speed/fov).
-4. To judge the release boost and a real pendulum, use an anchor high overhead with open ground beyond it (not a wall top straight ahead, where the swing ends against the wall): find one with search_game_tree / execute_luau first.
+4. Open-air pendulum (the arena has nothing above y 30): on Server in Play make an anchored Part "TestSwingAnchor", Size (14,2,40), Position (-3105,42,-45) (lane x -3105 is clear from z -100 to +120). Client: root = lookAt((-3105,3,-90), (-3105,3,0)); camera = lookAt(root+(0,2.5,-9), (-3105,42,-45)); before pressing Z, confirm the screen-centre ray hits TestSwingAnchor (the Custom camera re-orbits, so a small anchor gets missed). Log z/y/speed/fov plus "R" while root has a RopeConstraint; keyDown Z, wait 2200, keyUp Z. Expect speed rising toward the bottom and the body passing under and beyond z -36.
 
 ## Blender build + export (done once, repeat only to change the model)
 1. Open jobs/2026-12-01-web-shooter/assets/WebShooter.blend (or check get_objects_summary shows WS_Cuff/WS_Plates/WS_Metal/WS_Core).

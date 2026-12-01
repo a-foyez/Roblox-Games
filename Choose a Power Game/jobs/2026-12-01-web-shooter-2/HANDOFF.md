@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Started 2026-12-01 19:57 as the continuation of jobs/2026-12-01-web-shooter/ (closed at hand-off #3). Step 1 of the prompt (Blender prop) is done: WebShooter.fbx exported (F11, D3). Import route checked: Open Cloud asset scopes are granted (F13). Stopped before uploading, because it creates a permanent asset (waits on W3). Nothing edited in Studio yet. The system prompt alone is ~45% of context, so each chat has room for one big step.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-3/
 
 ## Route so far
 1. Read laser-eyes-2 notes for how powers are built (F3, F4); Studio in Edit mode (F7), keys in use (F5).
@@ -89,3 +89,5 @@ None
 - Hand-off #1 saved 2026-12-01 19:58 by session 2676a557-f4f4-4fe8-a074-be22cf276b63
 - Resumed by session 28e94e71-fcef-4238-a9d1-c2890883901a at 2026-12-01 19:58
 - Hand-off #2 saved 2026-12-01 20:00 by session 28e94e71-fcef-4238-a9d1-c2890883901a
+- Resumed by session c3ba3c86-c653-4158-93c9-150167690a13 at 2026-12-01 20:01
+- Closed, continued in jobs/2026-12-01-web-shooter-3/

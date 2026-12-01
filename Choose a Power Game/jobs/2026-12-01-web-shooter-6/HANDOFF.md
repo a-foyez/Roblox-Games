@@ -1,4 +1,4 @@
-# Hand-off: Web-shooter (Spider) power
+﻿# Hand-off: Web-shooter (Spider) power
 
 ## Goal
 "this is a gemini prompt. take it as a guide but if anything can be done better, do it your way, but still focus on quality."
@@ -35,39 +35,39 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Prompt step 1 (prop) done and fitted (F15-F17). Step 2 (VFX): art uploaded and set up (F19, F20); ReplicatedStorage.WebFx written (F21), line and splats checked in Play (F22); spark setting chosen by reasoning (F23), to confirm on real casts. Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~45-50% of context, so the 50% checkpoint fires early; ignore it until a real stop.
+Prompt step 1 (prop) done and fitted (F15-F17). Step 2 (VFX): art uploaded and set up (F19, F20); ReplicatedStorage.WebFx written and working (F21, F22, F25 not a bug); spark setting chosen by reasoning (F23), to confirm on real casts. Hook-in points for step 3/4 all read and written down (F26, F27): no more reading needed, start writing. Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop. The 60% one comes after ~10 tool calls: write code in few, large multi_edit calls.
 
 ## Route so far
-1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
+1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
 2. Prop modelled as 4 per-material parts (F11, D3), uploaded (F15), set up in WebAssets (F16), arm fit checked (F17).
 3. VFX art plan (D4); built, uploaded and set up (F18-F20).
-4. WebFx module written (F21), checked and tuned in Play (F22); sparks set by reasoning (F23); particle captures don't work (F24); line() Vector3 bug found (F25).
+4. WebFx module written (F21), checked and tuned in Play (F22); sparks set by reasoning (F23); particle captures don't work (F24); F25 turned out not to be a bug.
+5. Hook-in points read (F26, F27).
 
 ## Next action
-1. Fix F25 in WebFx.line (Vector3 endpoints): small edit, check with one execute_luau call in Play.
-2. Step 3/4: CombatConfig.WEB numbers, Registry entry "WebShooter" (Key "Z", OnApply sets the attribute and welds the prop copies with the F17 offsets), ServerScriptService.WebShooter (use(...) with msg kinds swing/zip/shot, validation, SetNerfEnabled stub), StarterPlayerScripts.WebClient (Z/X/C input, swing physics, FOV, poses, calls WebFx). Read AbilityService lines 174-189 and Mirage first for the exact pattern (F9).
-3. On the first real cast, look at the muzzle sparks (F23).
+1. Step 3/4, written straight from F26/F27 (do not re-read AbilityService, Registry, Beast, MirageClient or Combat): CombatConfig.WEB numbers + assert; Registry entry "WebShooter" (Key "Z", OnApply sets attribute WebPower=true and welds unanchored clones of WebAssets.WebShooter to both lower arms with the F17 offsets); ServerScriptService.WebShooter (use(player, hum, root, msg, standing, safe, hit), msg kinds swing/zip/shot + data, range and line-of-sight checks, stamina via Combat.spend, broadcast with FireAllClients("Web", ownerUserId, ...), SetNerfEnabled(enabled: boolean) stub); AbilityService require + Actions.WebShooter (TheBeast template); StarterPlayerScripts.WebClient (Z/X/C input, swing physics, FOV, poses, calls WebFx with the nozzle Attachment as `from`).
+2. Playtest via methods.md; on the first real cast, look at the muzzle sparks (F23).
 
 ## Read first
-1. jobs/2026-12-01-web-shooter-6/findings.md (F9, F10, F16, F17, F21, F23, F25, D1, D2)
+1. jobs/2026-12-01-web-shooter-6/findings.md (F9, F10, F16, F17, F21, F23, F26, F27, D1, D2)
 2. jobs/2026-12-01-web-shooter-6/methods.md ("Playtest via MCP")
 
 ## Leads to re-check
-- F25: WebFx.line with Vector3 endpoints errors (fix it, then re-check).
-- F23: spark orientation; check on the first real cast.
+- F23: spark orientation; check on the first real cast (needs step 3 first, so just carry it).
 
 ## Results to reuse
 - F9: power file pattern and where each piece lives.
 - F15/F16: prop asset 79194680136249 in WebAssets.WebShooter; never re-upload.
 - F17: arm offsets for the weld code (Right/Left differ).
 - F19: the IMAGE ids for textures; WebFx model 70914957391551. Never re-upload.
-- F21/F22: WebFx API (muzzle / line / splat), working in Play.
+- F21/F22: WebFx API (muzzle / line / splat), working in Play. F25: line's `from` must be an Attachment.
+- F26/F27: exact lines and helpers to hook the power in.
 
 ## Waiting on me
 None
 
 ## Don't redo
-Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage for the general pattern (F3, F9, F10); asking for keys (D1); modelling, uploading or fitting the prop (F11, F15-F17); building or uploading the VFX art (F18-F20); rewriting WebFx (F21: tune it); Play/Edit captures of particles (F24).
+Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage for the general pattern (F9, F10); asking for keys (D1); modelling, uploading or fitting the prop (F11, F15-F17); building or uploading the VFX art (F18-F20); rewriting WebFx (F21: tune it); Play/Edit captures of particles (F24); F25 (not a bug); reading AbilityService, Registry, CombatConfig, Beast, MirageClient, Combat (F26, F27).
 
 ## Gotchas
 - The stay-in-project hook blocks any path outside the project folder, and Bash commands with "../" paths or backslashes (incl. "\n" in node -e); write files with Write/Edit. Python is not installed.
@@ -80,7 +80,7 @@ Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage for the gene
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v175 (2026-12-01 20:40), after the spark Squash change. Play stopped; test objects removed (SparkTestPlay gone, WebFxLocal destroyed).
+- Place saved in Studio: yes, v175 (2026-12-01 20:40). No edits since: this chat only ran one Edit-mode test (test Part and WebFxLocal destroyed afterwards). Play stopped.
 - Rojo in sync: not used
 - .blend files: WebShooter.blend and WebFx.blend saved; their .fbx and PNGs exported and uploaded, all in jobs/2026-12-01-web-shooter/assets. Blender unchanged.
 - Only in Studio (not in this folder): all game scripts, including ReplicatedStorage.WebFx, and the WebAssets models (WebShooter, WebFx)
@@ -92,3 +92,5 @@ None
 - Continues jobs/2026-12-01-web-shooter-5/ (closed at hand-off #3)
 - Started by session f5acd49f-5491-4021-a201-c0ae66d8b948 at 2026-12-01 20:41
 - Hand-off #1 saved 2026-12-01 20:43 by session f5acd49f-5491-4021-a201-c0ae66d8b948
+- Resumed by session 2962977b-e174-40e6-b1e4-b098863d0f3d at 2026-12-01 20:43
+- Hand-off #2 saved 2026-12-01 20:44 by session 2962977b-e174-40e6-b1e4-b098863d0f3d

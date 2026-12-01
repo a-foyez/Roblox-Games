@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Prompt step 1 (prop) is done and fitted (F15-F17). Step 2 (VFX): art is uploaded and set up (F19, F20), and the ReplicatedStorage.WebFx module is written (F21). Only the web line has been seen on screen, in Edit mode. Muzzle, splat and the filament twist still need a Play-mode check. Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~45-50% of context, so the 50% checkpoint fires on resume. Ignore it until a real stop, and expect about one step per chat.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-5/
 
 ## Route so far
 1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -92,3 +92,5 @@ None
 - Hand-off #1 saved 2026-12-01 20:16 by session b4aced74-71e9-41b5-b11b-514b2b2a75b3
 - Resumed by session dc3ec19b-0547-43f4-8f27-950e758a7bca at 2026-12-01 20:17
 - Hand-off #2 saved 2026-12-01 20:26 by session dc3ec19b-0547-43f4-8f27-950e758a7bca
+- Resumed by session 2a9fb8e2-ecd2-41cd-92e1-8163ba0eaf96 at 2026-12-01 20:30
+- Closed, continued in jobs/2026-12-01-web-shooter-5/

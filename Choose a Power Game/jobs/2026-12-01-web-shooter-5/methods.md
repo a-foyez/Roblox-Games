@@ -1,0 +1,40 @@
+# Methods: Web-shooter (Spider) power
+
+## Playtest via MCP (from laser-eyes-2)
+1. start_stop_play(true). On Client: Remotes.TestTeleport:FireServer(true) to enter the test arena.
+2. Client: Remotes.TestLoadout:FireServer({"WebShooter"}, {}) (the new power's Id) and check the Loadout attribute.
+3. Drive keys with user_keyboard_input (Client); check dummy health in workspace.TestArena.Dummies.
+4. Bad input: wrong types, NaN vectors, points out of range: no effect, no error.
+5. screen_capture during each ability for the VFX.
+6. get_console_output; start_stop_play(false); save_place.
+
+## Blender build + export (done once, repeat only to change the model)
+1. Open jobs/2026-12-01-web-shooter/assets/WebShooter.blend (or check get_objects_summary shows WS_Cuff/WS_Plates/WS_Metal/WS_Core).
+2. Build was one execute_blender_code script: cuff = bmesh.ops.spin of a ridged (radius, y) profile around Y, 28 steps; plates = chevron polygon bisected 12x along X, vertices projected onto radius R_OUT+lift, Solidify 0.035 + Bevel 0.008; cartridges/clamps/caps = bmesh create_cone cylinders rotated 90 deg on X at x=+-0.68; emitter = 6-sided cone, top face inset 0.035 and pushed in 0.035, rotated (180-35) deg on X; then convert, transform_apply, join per material, remove_doubles, smart_project, shade_smooth_by_angle 35.
+3. Export: select the 4 WS_ objects, bpy.ops.export_scene.fbx(use_selection=True, object_types={'MESH'}, apply_unit_scale=True, apply_scale_options='FBX_SCALE_UNITS', bake_space_transform=True, mesh_smooth_type='FACE').
+4. Render checks with bpy.ops.render.render(write_still=True) and scene.render.filepath inside the project. render_viewport_to_path writes to the user temp folder, which the hook blocks from reading.
+5. Every execute_blender_code must set `result` to a dict, or it reports an error (the code still ran).
+
+## VFX assets build (done 2026-12-01 20:15, F18; repeat only to change them)
+1. One execute_blender_code: read_homefile(use_empty=True); FX_Ring and FX_Splat built with bmesh (splat strands = bmesh.ops.create_cube boxes placed by a seg(p1, p2, width) helper); PNGs drawn with numpy into bpy.data.images.new(alpha=True), pixels.foreach_set, save(); save_as_mainfile WebFx.blend.
+2. Right after read_homefile the FBX export fails ("Context has no selected_objects"). Export in a separate call inside bpy.context.temp_override(window=wm.windows[0], selected_objects=obs, active_object=obs[0]) with the same FBX options as the prop.
+3. Upload: like the prop (below) for WebFx.fbx (assetType Model). Images: check rbx-import-asset / rbx-open-cloud-usage skill for the image asset type (Decal vs Image) and whether Beam/ParticleEmitter need the image id rather than the decal id.
+
+## Image uploads (done 2026-12-01 20:22, F19)
+1. POST /assets/v1/assets with assetType "Decal" and the PNG as fileContent; poll the operation.
+2. The result's assetId is the DECAL. The Image id is in metadata.childOperations[0]: GET that operation, and its error metadata lists the id (ModerationPending at the time). Confirm with GET /assets/v1/assets/IMAGE_ID (assetType Image). Use the Image id in Beam/ParticleEmitter Texture.
+
+## WebFx visual check (in Play)
+1. start_stop_play(true); on Client: make an anchored part with a NozzleAttachment ~4 studs in front of Dummy1, then call require(ReplicatedStorage.WebFx).line / muzzle / splat (Edit-mode RenderStepped may not run).
+2. To catch short effects, screen_capture right after the call in the same turn, or temporarily slow them down (longer Lifetime / delay) for the check and restore afterwards.
+3. Delete the test part and workspace.WebFxLocal; stop play.
+4. In Play, screen_capture's camera_position is NOT honoured, and setting a Scriptable camera did not help (F23). Instead place test effects in front of where the player's own camera already looks (camera at ~(-2988, 7.3, -100) after TestTeleport, looking +Z), e.g. near dummy "Immovable" (-2985, 3.2, -75), and capture with no camera args. Loop the effect (muzzle every 0.25 s) so a capture catches it.
+
+## Import the .fbx into Studio (rbx-import-asset)
+DONE 2026-12-01 20:05 (F15, F16). Repeat only for a new model; otherwise reuse asset 79194680136249. The first upload try fails until the user approves the folder.
+1. Only after user consent (W3) and with the .fbx in an approved MCP folder.
+2. open_cloud_invoke POST /assets/v1/assets, body {"request":{"assetType":"Model","displayName":"WebShooter","description":"Wrist web-shooter prop","creationContext":{"creator":{"userId":"46848670"}}}}, files [{name:"fileContent", path:"C:/Users/Abdul/OneDrive/Documents/RobloxProjects/Choose a Power Game/jobs/2026-12-01-web-shooter/assets/WebShooter.fbx"}], scopes ["asset:read","asset:write"].
+3. Poll GET /assets/v1/operations/OPERATION_ID until done; read response.assetId and moderationResult.moderationState. Never re-upload to get past a pending state.
+4. insert_asset(assetId, "Model", "WebShooter", "game.Workspace"); note the tag/fullPath and isPackage.
+5. Check 4 MeshParts; set Color/Material per HANDOFF; measure world-space size and ScaleTo so the cuff is ~1.565 studs long (F11, F14); anchor; check orientation with the red plates (+Z Blender = back of wrist) and the nozzle (-Z, hand end -Y).
+6. Move to ReplicatedStorage.WebAssets; screen_capture to verify.

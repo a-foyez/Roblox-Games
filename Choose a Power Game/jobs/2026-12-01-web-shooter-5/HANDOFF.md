@@ -36,7 +36,7 @@ Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 
 ## Status
-Prompt step 1 (prop) is done and fitted (F15-F17). Step 2 (VFX): art uploaded and set up (F19, F20); ReplicatedStorage.WebFx written (F21) and checked in Play (F22): line, splats and muzzle all render. Open: re-view the line after the width/glow tweak, and settle the spark streak orientation (F23); hand-off #1's chat spent 3 captures without a usable view (F24 says why and what to try). Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~45-50% of context, so the 50% checkpoint fires on resume. Ignore it until a real stop, and expect about one step per chat.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-6/
 
 ## Route so far
 1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -97,3 +97,5 @@ None
 - Hand-off #1 saved 2026-12-01 20:34 by session 2a9fb8e2-ecd2-41cd-92e1-8163ba0eaf96
 - Resumed by session 4fa00782-8014-47fb-840e-edbf73696ef3 at 2026-12-01 20:34
 - Hand-off #2 saved 2026-12-01 20:37 by session 4fa00782-8014-47fb-840e-edbf73696ef3
+- Resumed by session f5acd49f-5491-4021-a201-c0ae66d8b948 at 2026-12-01 20:39
+- Closed, continued in jobs/2026-12-01-web-shooter-6/

@@ -1,0 +1,16 @@
+# Methods: Web-shooter (Spider) power
+
+## Playtest via MCP (from laser-eyes-2)
+1. start_stop_play(true). On Client: Remotes.TestTeleport:FireServer(true) to enter the test arena.
+2. Client: Remotes.TestLoadout:FireServer({"WebShooter"}, {}) (the new power's Id) and check the Loadout attribute.
+3. Drive keys with user_keyboard_input (Client); check dummy health in workspace.TestArena.Dummies.
+4. Bad input: wrong types, NaN vectors, points out of range: no effect, no error.
+5. screen_capture during each ability for the VFX.
+6. get_console_output; start_stop_play(false); save_place.
+
+## Blender build + export (done once, repeat only to change the model)
+1. Open jobs/2026-12-01-web-shooter/assets/WebShooter.blend (or check get_objects_summary shows WS_Cuff/WS_Plates/WS_Metal/WS_Core).
+2. Build was one execute_blender_code script: cuff = bmesh.ops.spin of a ridged (radius, y) profile around Y, 28 steps; plates = chevron polygon bisected 12x along X, vertices projected onto radius R_OUT+lift, Solidify 0.035 + Bevel 0.008; cartridges/clamps/caps = bmesh create_cone cylinders rotated 90 deg on X at x=+-0.68; emitter = 6-sided cone, top face inset 0.035 and pushed in 0.035, rotated (180-35) deg on X; then convert, transform_apply, join per material, remove_doubles, smart_project, shade_smooth_by_angle 35.
+3. Export: select the 4 WS_ objects, bpy.ops.export_scene.fbx(use_selection=True, object_types={'MESH'}, apply_unit_scale=True, apply_scale_options='FBX_SCALE_UNITS', bake_space_transform=True, mesh_smooth_type='FACE').
+4. Render checks with bpy.ops.render.render(write_still=True) and scene.render.filepath inside the project. render_viewport_to_path writes to the user temp folder, which the hook blocks from reading.
+5. Every execute_blender_code must set `result` to a dict, or it reports an error (the code still ran).

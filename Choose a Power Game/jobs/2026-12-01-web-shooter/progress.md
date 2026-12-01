@@ -10,3 +10,6 @@ Dated log, newest last.
 - 2026-12-01 19:54 — Read Registry/AbilityService/Mirage (F9, F10); user chose Z/X/C (D1) and will save refs/ images
 - 2026-12-01 19:55 — Hand-off #2 started (50% checkpoint)
 - 2026-12-01 19:56 — Hand-off #2 saved
+- 2026-12-01 19:53 — Resumed by session 2676a557-f4f4-4fe8-a074-be22cf276b63; refs/ images absent, working from F1/F2
+- 2026-12-01 19:56 — Wrist web-shooter modelled in Blender (2,104 tris), saved WebShooter.blend, exported WebShooter.fbx, renders checked (assets/)
+- 2026-12-01 19:56 — Hand-off #3 started (50% checkpoint) -> closed, continued in jobs/2026-12-01-web-shooter-2/

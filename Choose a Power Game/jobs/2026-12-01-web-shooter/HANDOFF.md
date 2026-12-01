@@ -35,6 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-2/
 Started 2026-12-01 19:48. Nothing edited in Studio or Blender yet. Design direction set (D1 keys, D2 file layout). Hand-off #2 at the 50% checkpoint (the system prompt alone is ~45%, so each chat has little room: do one big step per chat).
 
 ## Route so far
@@ -85,3 +86,5 @@ None
 - Hand-off #1 saved 2026-12-01 19:52 by session 41b1a461-ded3-471c-b68d-117dae1685d6
 - Resumed by session 0d04b8aa-c0e3-4a8d-8bdc-b05077a8e181 at 2026-12-01 19:50
 - Hand-off #2 saved 2026-12-01 19:56 by session 0d04b8aa-c0e3-4a8d-8bdc-b05077a8e181
+- Resumed by session 2676a557-f4f4-4fe8-a074-be22cf276b63 at 2026-12-01 19:53
+- Closed, continued in jobs/2026-12-01-web-shooter-2/

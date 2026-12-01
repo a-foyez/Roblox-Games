@@ -5,9 +5,16 @@
 2. Client: Remotes.TestLoadout:FireServer({"WebShooter"}, {}) (the new power's Id) and check the Loadout attribute.
 3. Aim: on Client set root.CFrame = CFrame.lookAt((-3010,3,60), (-3010,3,90)), then workspace.CurrentCamera.CFrame = CFrame.lookAt(root+(0,2.5,-9), Dummy3 pos (-3010,3.2,90)); the Custom camera keeps it. Drive keys with user_keyboard_input (Client).
 3a. Dummies heal back to full, so on Server first arm a logger: HealthChanged + root position samples every 0.1 s for 8 s into a table (the key press lands ~3 s after arming because of tool-call delay), press the key, then read it. On Server, use game.Players:GetPlayers()[1] (no LocalPlayer). In Play, script_read/script_grep see only the Client; read server sources with execute_luau on Server (script.Source).
+3b. Logger without _G: task.spawn a loop that samples every 0.1 s for 8 s, then writes table.concat(log, "; ") to an attribute (Server: game.ServerStorage:SetAttribute("WebLog", ...); Client: workspace:SetAttribute("WebLogC", ...)). Read it with execute_luau `task.wait(5) return <attr>`.
+3c. Zip test: root at (-3060,3,60) facing -X, camera = lookAt(root+(9,2.5,0), (-3120,10,60)), press X, log client root x/y/speed (F34).
 4. Bad input: wrong types, NaN vectors, points out of range: no effect, no error.
 5. screen_capture during each ability for the VFX.
 6. get_console_output; start_stop_play(false); save_place.
+
+## Swing test (F35)
+1. In Play, Client: root.CFrame = lookAt((-3010,3,40), (-3010,3,120)); camera = lookAt(root+(0,2.5,-9), (-3010,27,120)) (top of WallS).
+2. Arm a client logger (3b) of z, y, speed and CurrentCamera.FieldOfView every 0.15 s for 9 s into workspace attribute WebLogS.
+3. user_keyboard_input: keyDown Z, wait 900 ms; screen_capture; then keyUp Z. Read WebLogS.
 
 ## Blender build + export (done once, repeat only to change the model)
 1. Open jobs/2026-12-01-web-shooter/assets/WebShooter.blend (or check get_objects_summary shows WS_Cuff/WS_Plates/WS_Metal/WS_Core).

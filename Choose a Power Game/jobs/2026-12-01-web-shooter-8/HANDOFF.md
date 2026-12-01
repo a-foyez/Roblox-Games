@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtests (F30, F32, F33): welds on both arms work; X pull deals damage, slows and now yanks the dummy 32 studs, but it coasts past the caster (F32: fix written below, not applied); C shot deals damage and slows. Not yet tested: zip to a wall, swing, web line on pull. Left: apply the F32 coast fix, test the rest, tune F29, check F23 sparks, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull with damage, slow and a yank that now stops ~8 studs short (F32 fixed), X zip to a wall (F34), C shot (F33). BROKEN: Z swing from the ground does not lift the player (F35). Left: fix F35 and re-test the swing (boost, FOV, tuck), see the pull web line, tune F29, check F23 sparks, bad-input test, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -44,20 +44,22 @@ Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Play
 4. Hook-in points read (F26, F27); step 3/4 code written and compile-checked (F28).
 5. First playtest: welds OK, pull damage + slow OK, yank weak, line not seen (F30, F31).
 6. Yank fixed with a LinearVelocity hold (F31), re-tested: moves but overshoots (F32); shot OK (F33).
+7. Coast brake applied and re-tested (F32 fixed, v178); zip OK (F34); swing fails from the ground (F35).
 
 ## Next action
-1. In Edit: apply the F32 coast fix in both places (ServerScriptService.WebShooter `yank` and WebClient's "pull" branch); compile check (loadstring).
-2. Playtest via methods.md "Playtest via MCP" (steps 3 and 3a; log for 8 s, the key lands ~3 s after arming): X at Dummy3 (ends ~5 studs short of the caster at z 60; web line visible), X at a wall (zip arrives and stops), hold Z at a high surface then release (swing, boost, FOV, tuck pose). screen_capture during each; get_console_output.
-3. Tune F29 numbers, check F23 sparks; bad-input test (methods step 4); save_place.
+1. In Edit: read WebClient's swing code (script_grep "WinchTarget", ~line 200-320) and fix F35 so a ground start lifts the player into a real arc; compile check (loadstring).
+2. Re-test the swing via methods.md "Swing test" (client log of z/y/v/fov): expect y to rise, speed > 40, FOV > 70, a boost on release. screen_capture mid-swing for the tuck pose and line.
+3. Then: catch the pull web line in a capture, tune F29, check F23 sparks, bad-input test (methods step 4), get_console_output, save_place.
 
 ## Read first
-1. jobs/2026-12-01-web-shooter-8/findings.md (F21, F23, F24, F28-F33, D1)
-2. jobs/2026-12-01-web-shooter-8/methods.md ("Playtest via MCP" incl. 3/3a, "WebFx visual check" step 4)
+1. jobs/2026-12-01-web-shooter-8/findings.md (F21, F23, F24, F28, F29, F32-F35, D1)
+2. jobs/2026-12-01-web-shooter-8/methods.md ("Playtest via MCP" incl. 3/3a, "Swing test", "WebFx visual check" step 4)
 
 ## Leads to re-check
-- F32: dummy overshoots the caster; re-check after the coast fix. Pull web line (now 0.6 s) not yet seen in a capture.
+- F35: swing from the ground does not lift; fix and re-test.
+- Pull web line (0.6 s) not yet seen in a capture.
 - F23: spark orientation; check on the first real cast.
-- F29: pose angles, swing and zip feel; check in Play.
+- F29: pose angles and swing feel; check in Play (zip feel checked, F34).
 
 ## Results to reuse
 - F15/F16: prop asset 79194680136249; F19: texture IMAGE ids and WebFx model; never re-upload.
@@ -80,7 +82,7 @@ Modelling, uploading or fitting the prop (F11, F15-F17); building or uploading V
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v177 (2026-12-01 21:23), with the F31 yank fix and 0.6 s pull line; the F32 coast fix is NOT applied yet. Not in Play.
+- Place saved in Studio: yes, v178 (2026-12-01 21:41), with the F32 coast fix in both scripts. Not in Play. Test-only attributes WebLog/WebLogC/WebLogS were set in Play only (gone).
 - Rojo in sync: not used
 - .blend files: WebShooter.blend and WebFx.blend saved; .fbx and PNGs exported and uploaded, in jobs/2026-12-01-web-shooter/assets. Blender unchanged.
 - Only in Studio (not in this folder): all game scripts, including ReplicatedStorage.WebFx, ServerScriptService.WebShooter, StarterPlayerScripts.WebClient, and the WebAssets models
@@ -92,4 +94,6 @@ None
 - Continues jobs/2026-12-01-web-shooter-7/ (closed at hand-off #3)
 - Started by session 8480d6a6-b0e5-4e02-9636-66fd4a76ed68 at 2026-12-01 21:23
 - Hand-off #1 saved 2026-12-01 21:25 by session 8480d6a6-b0e5-4e02-9636-66fd4a76ed68
+- Resumed by session 0c322d2b-8201-486b-aa9d-325dd8cd8365 at 2026-12-01 21:39
+- Hand-off #2 saved 2026-12-01 21:43 by session 0c322d2b-8201-486b-aa9d-325dd8cd8365
 

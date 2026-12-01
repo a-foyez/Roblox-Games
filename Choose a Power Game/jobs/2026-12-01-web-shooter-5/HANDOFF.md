@@ -36,25 +36,26 @@ Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 
 ## Status
-Prompt step 1 (prop) is done and fitted (F15-F17). Step 2 (VFX): art uploaded and set up (F19, F20); ReplicatedStorage.WebFx written (F21) and checked in Play (F22): line, splats and muzzle all render. Open: re-view the line after the width/glow tweak, and settle the spark streak orientation (F23). Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~45-50% of context, so the 50% checkpoint fires on resume. Ignore it until a real stop, and expect about one step per chat.
+Prompt step 1 (prop) is done and fitted (F15-F17). Step 2 (VFX): art uploaded and set up (F19, F20); ReplicatedStorage.WebFx written (F21) and checked in Play (F22): line, splats and muzzle all render. Open: re-view the line after the width/glow tweak, and settle the spark streak orientation (F23); hand-off #1's chat spent 3 captures without a usable view (F24 says why and what to try). Not yet: abilities (step 3), server/client scripts (step 4). The system prompt is ~45-50% of context, so the 50% checkpoint fires on resume. Ignore it until a real stop, and expect about one step per chat.
 
 ## Route so far
 1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
 2. Prop modelled as 4 per-material parts (F11, D3), uploaded (F15), set up in WebAssets (F16), arm fit checked (F17).
 3. VFX art plan (D4); meshes and textures built and viewed (F18), uploaded with Image ids found (F19), WebFx model set up (F20).
 4. WebFx module written (F21), Play check and line tweak (F22); spark orientation open (F23).
+5. Capture attempts for F22/F23 failed: Play view camera can't be read or set, Edit shows no particles (F24).
 
 ## Next action
-1. One Play capture (methods.md "WebFx visual check" step 4, so the player's own camera sees it): line after the F22 tweak, and the muzzle sparks. If the streaks look short/sideways, try Squash +1.6 (or Rotation 0) in WebFx.muzzle and re-capture once. Keep it to 2-3 images.
+1. ONE Play try with effects around the character (methods.md "WebFx visual check" step 4): the 4 spark variants of F23 above the head plus a line between two points beside the character. Pick the variant whose streaks lie along their flight path and set it in WebFx.muzzle (lines 81-82). If that capture misses too, stop chasing it and move on; check sparks and line later on real casts (they fire from the character's own wrist, so they will be in view).
 2. Then step 3/4: CombatConfig.WEB numbers, Registry entry "WebShooter" (Key "Z", OnApply sets the attribute and welds the prop copies with the F17 offsets), ServerScriptService.WebShooter (use(...) with msg kinds swing/zip/shot, validation, SetNerfEnabled stub), StarterPlayerScripts.WebClient (Z/X/C input, swing physics, FOV, poses, calls WebFx).
 
 ## Read first
-1. jobs/2026-12-01-web-shooter-5/findings.md (F9, F16, F17, F19-F23, D2)
+1. jobs/2026-12-01-web-shooter-5/findings.md (F9, F16, F17, F19-F24, D2)
 2. jobs/2026-12-01-web-shooter-5/methods.md ("WebFx visual check", "Playtest via MCP")
 
 ## Leads to re-check
 - F22: braid core width/glow tweak not yet viewed.
-- F23: spark streak orientation (Rotation/Squash).
+- F23: spark streak orientation (Rotation/Squash); 4 variants listed in F23.
 
 ## Results to reuse
 - F9: power file pattern and where each piece lives.
@@ -73,7 +74,8 @@ Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10
 - The stay-in-project hook blocks any path outside the project folder, including the chat's temp image folder, and Bash commands with "../" paths.
 - The project hook blocks Bash commands containing backslashes; write files with Write/Edit. Python is not installed.
 - Images cost a lot of context: view them once, then rely on findings.
-- In Play, screen_capture ignores camera_position and Scriptable cameras (F23); put effects where the player camera already looks.
+- In Play, screen_capture ignores camera_position and Scriptable cameras, and CurrentCamera read via execute_luau doesn't match the view (F24): put test effects around the character. Edit captures show no particles.
+- Studio MCP dropped once right after start_stop_play + an execute_luau with task.wait(3); list_roblox_studios brought it back.
 - Blender renders must be saved inside the project (scene.render.filepath "//name.png" next to the .blend), never render_viewport_to_path.
 - Open Cloud "Decal" uploads: the returned id is the decal; the Image id is in the child operation (methods.md).
 - Studio MCP can drop for a moment after an 8 s execute_luau wait; list_roblox_studios reconnects.
@@ -81,7 +83,7 @@ Reading laser-eyes-2 notes, AbilityRegistry, AbilityService, Mirage (F3, F9, F10
 - To wait in Studio without a sleep, run execute_luau `task.wait(8)`.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v174 (2026-12-01 20:31), after the WebFx tweak. Play stopped; test objects (FxTestNozzle, SparkTest, WebFxLocal, FxTestTarget on Immovable) deleted in the Play session only.
+- Place saved in Studio: yes, v174 (2026-12-01 20:31), after the WebFx tweak. No net change since: the Edit test model SparkTestEdit was made and deleted (checked: no SparkTestEdit, WebFxLocal or FxTestNozzle in workspace). Play stopped.
 - Rojo in sync: not used
 - .blend files: WebShooter.blend and WebFx.blend saved; their .fbx and PNGs exported and uploaded, all in jobs/2026-12-01-web-shooter/assets. Blender unchanged this chat.
 - Only in Studio (not in this folder): all game scripts, including ReplicatedStorage.WebFx, and the WebAssets models (WebShooter, WebFx)
@@ -93,3 +95,5 @@ None
 - Continues jobs/2026-12-01-web-shooter-4/ (closed at hand-off #3)
 - Started by session 2a9fb8e2-ecd2-41cd-92e1-8163ba0eaf96 at 2026-12-01 20:32
 - Hand-off #1 saved 2026-12-01 20:34 by session 2a9fb8e2-ecd2-41cd-92e1-8163ba0eaf96
+- Resumed by session 4fa00782-8014-47fb-840e-edbf73696ef3 at 2026-12-01 20:34
+- Hand-off #2 saved 2026-12-01 20:37 by session 4fa00782-8014-47fb-840e-edbf73696ef3

@@ -28,7 +28,8 @@
 1. start_stop_play(true); on Client: make an anchored part with a NozzleAttachment ~4 studs in front of Dummy1, then call require(ReplicatedStorage.WebFx).line / muzzle / splat (Edit-mode RenderStepped may not run).
 2. To catch short effects, screen_capture right after the call in the same turn, or temporarily slow them down (longer Lifetime / delay) for the check and restore afterwards.
 3. Delete the test part and workspace.WebFxLocal; stop play.
-4. In Play, screen_capture's camera_position is NOT honoured, and setting a Scriptable camera did not help (F23). Instead place test effects in front of where the player's own camera already looks (camera at ~(-2988, 7.3, -100) after TestTeleport, looking +Z), e.g. near dummy "Immovable" (-2985, 3.2, -75), and capture with no camera args. Loop the effect (muzzle every 0.25 s) so a capture catches it.
+4. In Play, screen_capture's camera_position is NOT honoured, a Scriptable camera did not help, and CurrentCamera / root LookVector read from execute_luau do not match the captured view (F24). Place test effects around the character itself (it is always at screen centre): e.g. emitters 3-8 studs above the head, one set flying +X and one +Z so one of them crosses the view. Slow them (Speed 2.5, Lifetime 1.5, Rate 3, Size 1.2) so single streaks show, and capture with no camera args. Keep to 1-2 captures.
+5. Edit-mode captures do not show particles (F24); use them only for meshes/beams.
 
 ## Import the .fbx into Studio (rbx-import-asset)
 DONE 2026-12-01 20:05 (F15, F16). Repeat only for a new model; otherwise reuse asset 79194680136249. The first upload try fails until the user approves the folder.

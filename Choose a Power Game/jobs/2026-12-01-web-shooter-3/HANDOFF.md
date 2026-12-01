@@ -35,7 +35,7 @@ Source: user message, 2026-12-01 19:45
 Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 ## Status
-Started 2026-12-01 20:05 as the continuation of jobs/2026-12-01-web-shooter-2/ (closed at hand-off #3). Prompt step 1 (prop) is done: modelled in Blender (F11), uploaded as asset 79194680136249 (F15), set up in ReplicatedStorage.WebAssets.WebShooter with materials, pivot and NozzleAttachment (F16). Arm offsets worked out and checked by numbers (F17); the final 40 deg rolled fit still needs one screenshot. Not yet: VFX (step 2), abilities (step 3), scripts (step 4). The system prompt alone is ~45% of context, so each chat has room for one big step. Studio MCP disconnected at 20:09 during the fit check.
+Closed at hand-off #3, continued in jobs/2026-12-01-web-shooter-4/
 
 ## Route so far
 1. Power pattern read (F3, F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -89,3 +89,5 @@ None
 - Hand-off #1 saved 2026-12-01 20:06 by session c3ba3c86-c653-4158-93c9-150167690a13
 - Resumed by session e8b1a724-b324-4ee6-8583-542b0cd76fbb at 2026-12-01 20:07
 - Hand-off #2 saved 2026-12-01 20:10 by session e8b1a724-b324-4ee6-8583-542b0cd76fbb
+- Resumed by session b4aced74-71e9-41b5-b11b-514b2b2a75b3 at 2026-12-01 20:12
+- Closed, continued in jobs/2026-12-01-web-shooter-4/

@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 11 (Z swing fails while sprinting: find the cause in play)
+# Hand-off: web-shooter polish 11 (Z swing fails while sprinting: trace added, waiting on the user's playtest)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -31,47 +31,48 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position, first-person web lines and first-person arm (D4, v206) accepted. Stuck left arm fix (F17) still not retested. Open bug: Z does nothing while sprinting (F24); cause not found yet, only code read.
+Cocoon, Z alternation, bands, wrist position, first-person web lines and first-person arm (D4) accepted. Stuck left arm fix (F17) not retested. Open bug F24: Z does nothing while sprinting. Temporary `[F24]` prints are in WebClient (place v207); the user was asked to playtest so the log shows which check fails.
 
 ## Route so far
-1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds, first-person beams accepted.
-2. First-person arm: aim offset (F22) plus showing layered clothing with the posed arm (F23, D4), v206, user: "yes the arm shows".
-3. New bug F24: Z while sprinting. SprintController and the Z input path read; nothing sprint-specific; four hypotheses listed in F24.
+1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds, first-person beams and arm accepted (F23, D4).
+2. F24: SprintController and the Z input path read twice; nothing sprint-specific. Hypotheses a-e in findings F24 (e = keyboard ghosting).
+3. TEMP F24 prints added (InputBegan for Z/X with processed + shift; startSwing start/aim/wind-up refusals), compile OK, saved v207.
 
 ## Next action
-1. Ask the user to start a playtest in the test arena (or start one via MCP only if needed). Add a temporary print inside WebClient (lessons: log inside the script that owns the state) at: InputBegan (KeyCode, processed), startSwing each early return (which check failed), and the post-wait re-check (swingHeld, canAct, reach). Have the user hold Shift + W and press Z at a wall/ceiling, then read the output (get_console_output).
-2. Fix the root cause the log shows (F24 hypotheses a-d). If it is reach after the 0.15 s wind-up, check reach from the current root against the same point; if it is processed, find who sinks Z.
-3. Remove the temporary prints, compile-check (loadstring in Edit), save. Ask the user to retest: Z standing, Z while sprinting, release drops both arms (F17).
+1. Ask the user whether they did the playtest (Shift + W, press Z at a wall/ceiling, also try X while sprinting and Z standing). Then get_console_output and read the `[F24]` lines (methods: Read the F24 trace).
+2. Fix the root cause the log shows. If there is no `[F24] key Z` line at all while sprinting, it is the keyboard (ghosting) or Studio focus, not the code: tell the user and offer a second swing key / gamepad L1 instead.
+3. Remove every `-- TEMP F24` line, compile-check (loadstring in Edit), save. Ask the user to retest: Z standing, Z sprinting, release drops both arms (F17).
 Explain any code in plain English; add the cause to docs/lessons.md.
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-11/findings.md
+- jobs/2026-12-02-web-shooter-polish-11/findings.md (F24)
+- jobs/2026-12-02-web-shooter-polish-11/methods.md (last section: Read the F24 trace)
 
 ## Leads to re-check
-- F24: re-read WebClient startSwing (392-411) and reach (114-124) before editing; line numbers from v206.
+- F24: the TEMP F24 prints are still in WebClient (script_grep "TEMP F24": expect 4 lines).
 
 ## Results to reuse
-- findings F21 code map; methods.md: in-play trace and Edit gadget-fit steps.
+- findings F21 code map (lines shifted ~+3 after line 394 by the prints); methods.md trace steps.
 - SprintController: LeftShift, RenderStepped, WalkSpeed multiplier only.
 
 ## Waiting on me
-None
+The user's playtest of Z while sprinting with the trace (asked 2026-12-02 ~19:20).
 
 ## Don't redo
-Everything in Status as accepted. Reading SprintController and the Z input path (F24: nothing sprint-specific).
+Everything in Status as accepted. Reading SprintController and the Z input path (nothing sprint-specific). Adding the trace.
 
 ## Gotchas
 - In a playtest Z/X do nothing in the lobby unless the player has attribute InTestArena = true (CanFight).
 - A logger bound separately can't see WebClient's locals; log inside WebClient.
-- The stay-in-project hook blocks Bash commands containing `../`, backslash continuations, or arguments starting with `/` (awk/sed patterns too). Python is not installed.
+- The stay-in-project hook blocks Bash commands containing `../`, backslash continuations, or arguments starting with `/`. Python is not installed.
 - A fresh chat on resume is already ~50% context full; one unit of work per chat. Read WebClient in ranges only.
-- script_read with a range needs `end_line_one_indexed_inclusive`; execute_luau returns only the first value; script_grep uses Luau patterns.
+- script_read with a range needs `end_line_one_indexed_inclusive`; execute_luau returns only the first value.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v206 (D4); no change since. Studio is in Edit.
+- Place saved in Studio: yes, v207 (TEMP F24 prints in WebClient). Studio is in Edit.
 - Rojo in sync: not used
 - .blend files: none touched
-- Only in Studio (not in this folder): all script and model changes.
+- Only in Studio (not in this folder): all script and model changes, including the temporary prints.
 
 ## Queue
 None
@@ -79,3 +80,5 @@ None
 ## Chain so far
 - Started by session 443bd24b-7b1c-48aa-81ad-9da7072330bd at 2026-12-02 19:13 (carried over from jobs/2026-12-02-web-shooter-polish-10/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 19:14 by session 443bd24b-7b1c-48aa-81ad-9da7072330bd
+- Resumed by session 3589dfe8-d363-4cca-9c88-ab5a552f9635 at 2026-12-02 19:14
+- Hand-off #2 saved 2026-12-02 19:21 by session 3589dfe8-d363-4cca-9c88-ab5a552f9635

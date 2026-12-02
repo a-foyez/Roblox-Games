@@ -12,6 +12,8 @@ LEAD (may have changed, re-check before relying on it). Older detail: jobs/2026-
   - WebClient InputBegan returns if `processed`; isSwingKey = Z or ButtonL1, no modifier check.
   - startSwing: needs not swing, ready(W.SwingCost) (canAct, W.Gap since lastCast, stamina), aim hit not a body; aimArm; task.wait(0.15); then re-checks swingHeld, canAct, reach(char, root, r.Position, W.SwingRange).
   - reach: ray from root+1 to the point must land within W.Slack-0.5 of it and be <= range.
+    - Session 3589dfe8 re-read the same code (v207): still nothing sprint-specific. Extra hypothesis (e): keyboard ghosting, many keyboards drop Z while Shift+W are held (input never arrives).
+  - TEMP F24 prints added in WebClient v207 (see methods: Read the F24 trace).
   Hypotheses to test in play, in order: (a) `processed` is true for Z while Shift is held (e.g. Shift-lock / ContextActionService sinks it); (b) the 0.15 s wind-up re-check fails at sprint speed (reach from the moved root, or swingHeld); (c) aim() ray differs while sprinting; (d) server refuses (WebShooter sight check from a moved position). Source: script_read, session 443bd24b.
 
 ## Decisions

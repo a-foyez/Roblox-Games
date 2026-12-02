@@ -9,3 +9,5 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-02 17:11 — WebClient arm aim moved to Transform in PreSimulation (blend() with written/base); setC0/restC0/restoreArms removed. Client play check: arm-to-target dot 0.29 -> 0.91, no console errors (F7). Place saved v191.
 - 2026-12-02 17:12 — Hand-off #2 started
 - 2026-12-02 17:13 — Hand-off #2 saved
+- 2026-12-02 17:22 — Resumed by session 505d04b0-99c7-4e13-8dae-766d8b4100f6
+- 2026-12-02 17:30 — Edit test of a strand cocoon (F8); 50% checkpoint. Hand-off #3 started; closed, continued in jobs/2026-12-02-web-shooter-polish-3/

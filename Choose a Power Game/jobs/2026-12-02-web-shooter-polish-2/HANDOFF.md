@@ -16,7 +16,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Item 2 (arm aim) fixed in code and checked with a replica in play (F7), place v191; waiting for the user's retest. Items 1 (cocoon) and 3 (gadget) still fail for the user (F4) and are not started.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-3/
 
 ## Route so far
 1. Old job patched all three (F1, F2, F3), place v190; the user's playtest rejected all three (F4).
@@ -66,3 +66,5 @@ None
 - Hand-off #1 saved 2026-12-02 17:10 by session 1c93983f-dc8f-45c6-b800-ab75660c9e9a
 - Resumed by session 2f90ecba-6ac4-4f74-9356-b05114d0bb17 at 2026-12-02 17:09
 - Hand-off #2 saved 2026-12-02 17:13 by session 2f90ecba-6ac4-4f74-9356-b05114d0bb17
+- Resumed by session 505d04b0-99c7-4e13-8dae-766d8b4100f6 at 2026-12-02 17:22
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-3/

@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 5 (user retest of v197 in; three changes to make)
+# Hand-off: web-shooter polish 5 (Z alternation done; cocoon and gadget changes left)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -23,29 +23,29 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Arm aim confirmed by the user for X tap, X hold, Z hold (F11). Three changes asked (F11), none started. Place saved v197, unchanged. Playtest stopped.
+Arm aim confirmed by the user (F11). Of the three F11 changes: Z alternates arms DONE (F12, not seen in play); cocoon fit and round/boxy gadget NOT started. Place saved v198. Playtest stopped.
 
 ## Route so far
 1. Old jobs patched all three (F1, F2, F3); the user rejected them (F4).
 2. Arm aim moved to Transform in PreSimulation (F5, F7, D2); user confirmed it works (F11).
 3. Strand cocoon (F8, F9) and square gadget (F10) built; user: better, but cocoon floats at head/legs and glows; gadget should match round/boxy arms; Z should alternate arms (F11).
+4. Z alternation done (F12).
 
 ## Next action
-Make the three F11 changes, check each in Edit on at least two rigs (a blocky R15 and a rounded/slim body, e.g. CreateHumanoidModelFromDescription with a bundle's body part ids, or an R15 with MeshPart limbs), then ask the user to retest.
-1. Cocoon (WebClient cocoon(), lines 606-654): stop using one bounding-box ellipse for the whole body. For each ring height, compute the radius from the body parts that span that height (their extents in root space) plus a small gap (~0.1-0.15), so rings hug the head, torso+arms and legs. Not Neon: SmoothPlastic or Fabric, colour ~RGB 215,218,222, low transparency. Use methods step 4 (cocoon-test.lua) to capture.
-2. Z alternates arms: startSwing() hard-codes "R" (aimArm, nozzleOf, line 324/374/381). Add a toggle like webWrap's wrapLeft, send side in the "swing" payload, and make the server (ServerScriptService.WebShooter swing handler, not read yet) validate side ("L"/"R") and forward it; the others' "swing" branch (lines 713-725) must use it too.
-3. Gadget round vs boxy (AbilityRegistry WebShooter.OnApply, lines 65-107; WebAssets.WebShooter): detect the arm's cross-section shape (e.g. raycast the arm at a 45-degree corner vs. its flat side: a round arm's surface sits well inside the box corner), then use a Cylinder cuff/rims for round and the current Block for boxy. Size the cuff from the measured surface, not only arm.Size.
+Make the two remaining F11 changes, check each in Edit on at least two rigs (a blocky R15 and a rounded/slim body, e.g. CreateHumanoidModelFromDescription with a bundle's body part ids, or an R15 with MeshPart limbs), then ask the user to retest all three (including Z: press Z twice, the second swing should fire from the left wrist and the left arm should drop on release).
+1. Cocoon (WebClient cocoon(), around lines 610-660): stop using one bounding-box ellipse for the whole body. For each ring height, compute the radius from the body parts that span that height (their extents in root space) plus a small gap (~0.1-0.15), so rings hug the head, torso+arms and legs. Not Neon: SmoothPlastic or Fabric, colour ~RGB 215,218,222, low transparency. Use methods step 4 (cocoon-test.lua) to capture.
+2. Gadget round vs boxy (AbilityRegistry WebShooter.OnApply, lines 65-107; WebAssets.WebShooter): detect the arm's cross-section shape (e.g. raycast the arm at a 45-degree corner vs. its flat side: a round arm's surface sits well inside the box corner), then use a Cylinder cuff/rims for round and the current Block for boxy. Size the cuff from the measured surface, not only arm.Size.
 Explain any code in plain English.
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-5/findings.md (F10, F11; F9 for the cocoon)
-- WebClient lines 314-384 and 606-725; AbilityRegistry lines 65-107 (script_read with a line range)
+- jobs/2026-12-02-web-shooter-polish-5/findings.md (F10, F11, F12; F9 for the cocoon)
+- WebClient cocoon() and strand() (script_grep "local function cocoon"); AbilityRegistry lines 65-107 (script_read with a line range)
 
 ## Leads to re-check
-- Server swing handler in ServerScriptService.WebShooter: how it validates and forwards "swing" (needed for change 2). Not read yet.
+None
 
 ## Results to reuse
-- StarterPlayerScripts.WebClient: joint, pointAt, PreSimulation pose loop, strand(), cocoon(), webWrap's wrapLeft toggle.
+- StarterPlayerScripts.WebClient: joint, pointAt, PreSimulation pose loop, strand(), cocoon(), wrapLeft/swingLeft toggles.
 - ReplicatedStorage.AbilityRegistry WebShooter.OnApply and ReplicatedStorage.WebAssets.WebShooter template (F10).
 - jobs/2026-12-02-web-shooter-polish-5/cocoon-test.lua and methods steps 1 and 4.
 
@@ -53,7 +53,7 @@ Explain any code in plain English.
 None
 
 ## Don't redo
-Arm aim (F5, F7; user confirmed). The joint() Motor6D/AnimationConstraint fix. The spec's shell cocoon (F4).
+Arm aim (F5, F7; user confirmed). The joint() Motor6D/AnimationConstraint fix. The spec's shell cocoon (F4). Z alternation (F12).
 
 ## Gotchas
 - The stay-in-project hook blocks Bash commands containing `../`, backslash line continuations, or any argument starting with `/` (even a sed address like `/## X/p`); use project-root paths and grep. Python is not installed.
@@ -64,7 +64,7 @@ Arm aim (F5, F7; user confirmed). The joint() Motor6D/AnimationConstraint fix. T
 - execute_luau returns only the first value; script_read needs end_line_one_indexed_inclusive with a range. Studio MCP can time out; retry.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v197. No change since. Studio in Edit mode (playtest stopped).
+- Place saved in Studio: yes, v198 (Z alternation). Studio in Edit mode (playtest stopped).
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes.
@@ -75,3 +75,5 @@ None
 ## Chain so far
 - Started by session 7bca94cb-e9d2-485f-87f4-277a26db8be8 at 2026-12-02 17:59 (carried over from jobs/2026-12-02-web-shooter-polish-4/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 18:00 by session 7bca94cb-e9d2-485f-87f4-277a26db8be8
+- Resumed by session 52dc93c8-de41-4337-8fef-450f7909a09a at 2026-12-02 17:59
+- Hand-off #2 saved 2026-12-02 18:00 by session 52dc93c8-de41-4337-8fef-450f7909a09a

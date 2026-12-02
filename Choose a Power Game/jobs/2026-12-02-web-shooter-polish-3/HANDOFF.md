@@ -16,26 +16,25 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Item 2 (arm aim) fixed and checked in play (F7), place v191, waiting for the user's retest. Item 1 (cocoon): strand design drafted and tested in Edit only (F8), not yet in WebClient. Item 3 (gadget): not started.
+Item 2 (arm aim) fixed and checked in play (F7), place v191, waiting for the user's retest. Item 1 (cocoon): strand design fixed and approved by capture in Edit (F8), not yet pasted into WebClient. Item 3 (gadget): not started.
 
 ## Route so far
 1. Old jobs patched all three (F1, F2, F3), place v190; the user rejected all three (F4).
 2. Only a Transform write in PreSimulation moves the arm in play (F5, D2); WebClient poses moved there, dot 0.29 -> 0.91 (F7). Saved v191.
-3. Strand cocoon draft (jobs/2026-12-02-web-shooter-polish-3/cocoon-test.lua) reads as webbing but sits off-centre and narrow; likely cause the per-ring yaw (F8).
+3. Strand cocoon draft fixed: no per-ring yaw, rx = half-width + 0.25; capture centred and covers the arms (F8).
 
 ## Next action
-Fix F8 in cocoon-test.lua (drop the yaw, keep rx across the shoulders), re-run methods step 4 and look at both captures. When it looks right, replace cocoon() in StarterPlayerScripts.WebClient (lines 606-642; keep the call at line ~691 and the WebFxLocal folder) with the draft, Debris after `time`. Then redesign the WebShooter gadget (ReplicatedStorage.WebAssets.WebShooter and AbilityRegistry WebShooter.OnApply), with a capture. Save the place. Then ask the user to retest X tap, X hold, Z hold (the arm should point at the target), the cocoon and the gadget, and report what they see. Tell them why the arm uses Transform in PreSimulation, not the spec's C0 in RenderStepped (D2), and why the cocoon is strands, not the spec's body shells (F4: they rejected that look).
+Replace cocoon() in StarterPlayerScripts.WebClient (around lines 606-642; script_read it first, keep the call at line ~691 and the WebFxLocal folder) with cocoon() and strand() from jobs/2026-12-02-web-shooter-polish-3/cocoon-test.lua (lines 12-58), Debris after `time`. Check it compiles (execute_luau require-free check or script_read). Then redesign the WebShooter gadget (ReplicatedStorage.WebAssets.WebShooter and AbilityRegistry WebShooter.OnApply), with a capture (methods step 1 rig). Save the place. Then ask the user to retest X tap, X hold, Z hold (the arm should point at the target), the cocoon and the gadget, and report what they see. Tell them why the arm uses Transform in PreSimulation, not the spec's C0 in RenderStepped (D2), and why the cocoon is strands, not the spec's body shells (F4: they rejected that look).
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-3/findings.md (F4, F7, F8)
+- jobs/2026-12-02-web-shooter-polish-3/findings.md (F3, F4, F8)
 - jobs/2026-12-02-web-shooter-polish-3/cocoon-test.lua
-- jobs/2026-12-02-web-shooter-polish-3/methods.md step 4
 
 ## Leads to re-check
-- F8: strand cocoon off-centre and narrow; re-run methods step 4 after dropping the per-ring yaw.
+None
 
 ## Results to reuse
-- jobs/2026-12-02-web-shooter-polish-3/cocoon-test.lua (strand cocoon draft and test rig).
+- jobs/2026-12-02-web-shooter-polish-3/cocoon-test.lua (fixed strand cocoon and test rig).
 - StarterPlayerScripts.WebClient (joint, pointAt aim math, PreSimulation pose loop, cocoon()).
 - ReplicatedStorage.AbilityRegistry WebShooter.OnApply (cuff fit), ReplicatedStorage.WebAssets.WebShooter template.
 
@@ -43,17 +42,18 @@ Fix F8 in cocoon-test.lua (drop the yaw, keep rx across the shoulders), re-run m
 None. The user is waiting on the fixes.
 
 ## Don't redo
-F5 measurement and the F7 arm fix (settled). The joint() Motor6D/AnimationConstraint fix. The gadget thickness/cuff fit (F3), unless the redesign replaces it.
+F5 measurement and the F7 arm fix (settled). The joint() Motor6D/AnimationConstraint fix. The F8 cocoon tuning (settled by capture). The gadget thickness/cuff fit (F3), unless the redesign replaces it.
 
 ## Gotchas
 - The spec's cocoon (body shells + texture) was built and rejected (F4); don't rebuild it.
 - 634287515 (from the spec) is a 3D model, not an image.
-- The stay-in-project hook blocks Bash commands containing `../`; use paths from the project root.
+- The stay-in-project hook blocks Bash commands containing `../`; use paths from the project root. Python is not installed; edit files with the Edit tool.
 - Edit-mode joint checks lie (F5); check poses in play (methods step 3).
-- script_read needs end_line_one_indexed_inclusive with a line range. The Studio MCP can briefly report "no instances connected"; list_roblox_studios then retry.
+- Folder has no GetBoundingBox; execute_luau returns only the first value, so return one string.
+- script_read needs end_line_one_indexed_inclusive with a line range. The Studio MCP can briefly report "no instances connected" or time out; list_roblox_studios then retry.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v191, 2026-12-02 17:11. No place change this session (test rig deleted).
+- Place saved in Studio: yes, v191, 2026-12-02 17:11. No place change since (test rigs deleted).
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes; the cocoon draft is only in this folder
@@ -64,3 +64,5 @@ None
 ## Chain so far
 - Started by session 505d04b0-99c7-4e13-8dae-766d8b4100f6 at 2026-12-02 17:30 (carried over from jobs/2026-12-02-web-shooter-polish-2/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 17:32 by session 505d04b0-99c7-4e13-8dae-766d8b4100f6
+- Resumed by session 16149146-5689-4eca-951a-b6c03c76698c at 2026-12-02 17:33
+- Hand-off #2 saved 2026-12-02 17:34 by session 16149146-5689-4eca-951a-b6c03c76698c

@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 10 (first-person arm offset in, user retest next)
+# Hand-off: web-shooter polish 10 (first-person arm hidden by layered clothing: write fix D4 next)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -29,18 +29,20 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position accepted; first-person web lines work. Stuck left arm fixed (F17) and first-person arm offset added (F22), both in place v205, neither retested by the user yet.
+Cocoon, Z alternation, bands, wrist position accepted; first-person web lines work. Stuck left arm fixed (F17, not yet retested). First-person arm offset (F22, v205) retested: "Arm does not show, only gadget" (user 2026-12-02 ~19:03). Root cause found (F23): the avatar's layered-clothing sweater culls the arm skin, so hiding the sweater hides the arm. Fix D4 is planned but NOT written (Studio was in Play).
 
 ## Route so far
 1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds all accepted.
 2. First-person beams moved out of the character (works); arm un-hide at Camera+1 (F21).
 3. Stuck left arm: both arm timers reset (F17).
 4. Camera ruled out (F19); un-hide works, the problem was the end-on look (F20).
-5. First person aims the arm ~33 deg down and out (F22, D3), v205.
+5. First person aims the arm ~33 deg down and out (F22, D3), v205. Retest: arm still hidden.
+6. Live play measure: arm LTM is 0 but the sweater (WrapLayer) culls its skin (F23). Fix D4 planned.
 
 ## Next action
-1. Ask the user to retest (Studio Play, test arena): (a) Z swing left and right, release: both arms must drop back; (b) first person (zoom all the way in), X tap, X hold and Z: the firing arm and gadget should show in the lower corner on that arm's side while firing, web line from the nozzle to the target, hidden again after, no flicker; (c) third person unchanged. Report: arm visible yes/no, too low/high/far in, anything glitchy.
-2. Tune from the answer: angle numbers 0.55 (down) and 0.35 (out) in fpAim; if the upper arm blocks the view, apply D2 (drop UpperArm from ARM). Save the place after.
+1. Stop the playtest if one is running (ask the user first: it is theirs). In Edit, change setArm in WebClient (~line 209): after the names loop, also set LocalTransparencyModifier = v on every Accessory's Handle in char that has a WrapLayer child (D4). Compile-check (loadstring). Save the place.
+2. Ask the user to retest (Play, test arena, same avatar with the sweater): (a) first person (zoom all the way in), X tap, X hold and Z: the firing arm with its sleeve and gadget in the lower corner on that side while firing, hidden again after, no flicker; (b) Z swing left and right, release: both arms drop back (F17); (c) third person unchanged. Report: arm visible yes/no, does the sweater body block the view, too low/high/far in, anything glitchy.
+3. Tune from the answer: fpAim numbers 0.55 (down) and 0.35 (out); if the garment body blocks the view, consider D2. Save the place after.
 Explain any code in plain English.
 
 ## Read first
@@ -50,14 +52,14 @@ Explain any code in plain English.
 None
 
 ## Results to reuse
-- StarterPlayerScripts.WebClient: fpAim (~244), PreSimulation pose loop (~268), others in F21.
+- StarterPlayerScripts.WebClient: setArm (209-224), WebArmsFirstPerson (226-241), fpAim (~245), PreSimulation pose loop (~268), others in F21.
 - methods.md: in-play trace and Edit gadget-fit steps.
 
 ## Waiting on me
 None
 
 ## Don't redo
-Arm aim, Z alternation, cocoon, round-default bands, fixed-C0 gadget welds, first-person beams (all accepted). Camera hypothesis (ruled out, F19). Tracing the un-hide (works, F20).
+Arm aim, Z alternation, cocoon, round-default bands, fixed-C0 gadget welds, first-person beams (all accepted). Camera hypothesis (ruled out, F19). Tracing the un-hide (works, F20). Finding why the arm hides in first person (layered clothing, F23).
 
 ## Gotchas
 - In a playtest Z/X do nothing in the lobby unless the player has attribute InTestArena = true (CanFight).
@@ -67,7 +69,7 @@ Arm aim, Z alternation, cocoon, round-default bands, fixed-C0 gadget welds, firs
 - script_read with a range needs `end_line_one_indexed_inclusive`; execute_luau returns only the first value; script_grep uses Luau patterns.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v205 (fpAim added). Studio in Edit mode, no playtest running.
+- Place saved in Studio: yes, v205 (fpAim added); no script change since. At hand-off the user's playtest was running (Play mode); the only change made in it was a temporary 8 s sweater-hide test in the client, which has ended and is discarded when play stops.
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes.
@@ -78,3 +80,5 @@ None
 ## Chain so far
 - Started by session 3f747173-3ee0-426a-824f-110a670cc194 at 2026-12-02 18:57 (carried over from jobs/2026-12-02-web-shooter-polish-9/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 18:58 by session 3f747173-3ee0-426a-824f-110a670cc194
+- Resumed by session 927e65c9-4e74-418a-9c1a-5a5c2e4a4a15 at 2026-12-02 19:00
+- Hand-off #2 saved 2026-12-02 19:07 by session 927e65c9-4e74-418a-9c1a-5a5c2e4a4a15

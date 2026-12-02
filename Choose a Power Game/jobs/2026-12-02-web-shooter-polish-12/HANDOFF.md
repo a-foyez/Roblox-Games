@@ -33,6 +33,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-13/
 Cocoon, alternation, bands, wrist, first-person lines and arm accepted. C swing works (user confirmed). Z removed entirely (D6, v210, saved, not retested). Friend's X bug (F27) not investigated. Stuck-arm fix F17 still not retested.
 
 ## Route so far
@@ -82,3 +83,5 @@ Everything in Status as accepted. F25 tracing. D5/D6 key change.
 - Hand-off #1 saved 2026-12-02 19:41 by session 2e7d601e-88ab-4eeb-9507-3de1e3990c79
 - Resumed by session 6cddc8e1-a16a-4d22-a963-676ce2da8459 at 2026-12-02 19:40
 - Hand-off #2 saved 2026-12-02 19:59 by session 6cddc8e1-a16a-4d22-a963-676ce2da8459
+- Resumed by session 2a1e3506-ef1f-4d0b-b08d-d45f04d2c6e8 at 2026-12-02 19:57
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-13/

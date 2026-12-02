@@ -9,3 +9,4 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-02 19:58 — Hand-off #2 started
 - 2026-12-02 19:52 — D6: Z removed, Registry Key and FireServer tags now C, saved v210.
 - 2026-12-02 19:59 — Hand-off #2 saved
+- 2026-12-02 20:05 — Hand-off #3 started; F27 read (see polish-13 F27). Job closed, continued in jobs/2026-12-02-web-shooter-polish-13/

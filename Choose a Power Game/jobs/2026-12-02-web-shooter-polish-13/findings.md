@@ -11,6 +11,8 @@ Current state only, under 8 KB. Each fact has a source and is SETTLED or LEAD. O
   2. Server safe zone: `safe(root.Position)` refuses every cast, but C would fail there too.
   Not code-explained: a keyboard layout where X is not KeyCode.X (e.g. AZERTY maps by layout? unverified).
   Next: ask the user how the friend pressed X (tap or hold, aimed at a player or not). If hold-at-nothing, offer: make X-hold at nothing fall back to a wrap shot (so X always shows a web), or leave as is.
+- F27 update LEAD (session d31490fa, 2026-12-02 20:01): user answer: friend TAPPED X AT A PLAYER. So hold-at-nothing is ruled out. Re-read tap path: InputBegan (needs canAct at press, `processed` false) -> InputEnded webWrap() (ready: canAct, Gap, stamina >= ShotCost) -> server use() wrap branch (Ragdoll, Gap, safe(root), Combat.spend ShotCost) -> FireAllClients "shot" always draws a web, whatever is hit. Nothing per-player or per-target. Silent gates left: (a) character lacks WebPower: only AbilityRegistry line 124 sets it, when that player owns the web power card; in a team test the friend may have had another power (most likely); (b) not CanFight (not in arena / InTestArena); (c) stamina below ShotCost (e.g. drained by sprinting); (d) chat box focused (processed). (a)-(c) also block C, so: ask whether the friend's C swing worked and whether they had the web power card.
+- F28 SETTLED: WebClient line 3 header comment still says "hold Z" (stale since D6). Comment only, no behaviour.
 
 ## Decisions
 - D1-D6 carried (see polish-10, polish-12).

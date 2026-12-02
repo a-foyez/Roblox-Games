@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 13 (friend's X read in code: likely X held at nothing; waiting on user's answer)
+# Hand-off: web-shooter polish 13 (friend tapped X at a player; tap path has no per-player code; asking if friend had the web power)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -34,32 +34,34 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, alternation, bands, wrist, first-person lines and arm accepted. C swing works (user confirmed). Z removed (D6, v210, saved, not retested). F27 (friend's X did nothing) read in code: nothing player-specific; most likely X was held 0.3 s+ at no player (zip does nothing by design). Waiting on the user's answer. F17 still not retested.
+Cocoon, alternation, bands, wrist, first-person lines and arm accepted. C swing works (user confirmed). Z removed (D6, v210, saved, not retested). F27 (friend's X did nothing): user says the friend TAPPED X AT A PLAYER, so hold-at-nothing is ruled out. Tap path (client and server) re-read: no per-player code, the server always answers a wrap with a visible "shot". Remaining silent gates: friend's character had no WebPower (another power card, most likely in a team test), not in the arena (CanFight), stamina below ShotCost, or chat box focused. Waiting on the user's answer. F17 still not retested.
 
 ## Route so far
 1. Old jobs: arm aim, alternation, cocoon, round bands, first-person arm accepted (F23, D4).
 2. F25: Shift+Z never reaches the game; D5 added C, D6 removed Z (v210).
-3. F27: X path read client and server; every gate is shared with C, so the likely cause is X held at nothing.
+3. F27: X path read client and server; every gate is shared with C, so the likely cause was X held at nothing.
+4. F27 update: user says tapped at a player; tap path re-read, no per-player code; WebPower is only set by AbilityRegistry 124 for the web power's owner.
 
 ## Next action
-1. Ask the user (if not already answered): did the friend tap X or hold it, and was a player under the crosshair? Report what X does: tap = web shot (3 hits in the window = cocoon), hold 0.3 s+ = pull a player under the crosshair, nothing if no player.
-2. If held at nothing and the user wants a change: in WebClient zip() (466), when no body is hit, call webWrap-style shot instead of returning (or ask the user which). Compile-check, save, explain in plain English.
-3. Retest with the friend: friend's X wraps/yanks; C swings while sprinting; Z does nothing; power card shows [C/X]; releasing C drops both arms (F17).
+1. Ask the user (if not already answered): did the friend have the Web Shooter power card themselves (it only works for the player who owns it), and did C swing work for the friend in that same test? Were they in the arena?
+2. If the friend had no web power: by design, tell the user; nothing to fix. If they had it and C worked but X didn't: real bug; add one temporary client warn in webWrap()/InputBegan naming which gate failed (canAct parts, Gap, stamina) and ask for a two-player retest with the friend's console (F9 / Developer Console).
+3. Fix F28 (WebClient line 3 comment "hold Z" -> "hold C") with the next code change; save.
+4. Retest with the friend: friend's X wraps/yanks; C swings while sprinting; Z does nothing; power card shows [C/X]; releasing C drops both arms (F17).
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-13/findings.md (F21 code map, F27)
+- jobs/2026-12-02-web-shooter-polish-13/findings.md (F21 code map, F27 update)
 
 ## Leads to re-check
-- F27: the user's answer on how the friend pressed X decides between "by design" and a real bug (keyboard layout, safe zone).
+- F27: the user's answer (friend had the web power? C worked for them?) decides between "by design" and a real bug.
 
 ## Results to reuse
-- F21 code map with line numbers (v210). F27 gate list.
+- F21 code map with line numbers (v210). F27 update gate list (client and server tap path).
 
 ## Waiting on me
-- User: how the friend pressed X (tap or hold, at a player or not).
+- User: did the friend own the web power card, did their C work, were they in the arena.
 
 ## Don't redo
-Everything in Status as accepted. F25 tracing. D5/D6 key change. F27 code read (don't re-read the X path unless code changed).
+Everything in Status as accepted. F25 tracing. D5/D6 key change. F27 code read of tap and hold paths, client and server (don't re-read unless code changed).
 
 ## Gotchas
 - In a playtest X/C do nothing in the lobby unless the player has attribute InTestArena = true (CanFight).
@@ -83,3 +85,5 @@ None.
 ## Chain so far
 - Started by session 2a1e3506-ef1f-4d0b-b08d-d45f04d2c6e8 at 2026-12-02 20:05 (carried over from jobs/2026-12-02-web-shooter-polish-12/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 20:07 by session 2a1e3506-ef1f-4d0b-b08d-d45f04d2c6e8
+- Resumed by session d31490fa-ceb0-4eb1-a687-bde033e9ac01 at 2026-12-02 20:00
+- Hand-off #2 saved 2026-12-02 20:03 by session d31490fa-ceb0-4eb1-a687-bde033e9ac01

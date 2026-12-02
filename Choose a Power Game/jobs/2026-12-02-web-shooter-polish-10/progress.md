@@ -10,3 +10,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-02 19:04 — Root cause found in a live play test: layered-clothing sweater culls the arm skin (F23). Fix planned (D4), not written; Studio was in Play.
 - 2026-12-02 19:06 — Hand-off #2 started
 - 2026-12-02 19:07 — Hand-off #2 saved
+- 2026-12-02 19:10 — D4 written in WebClient render step (garment Handles with WrapLayer get LTM 0 while either arm is posed, camera value once after); compiles; saved v206. Waiting on user retest.
+- 2026-12-02 19:15 — User retest: arm shows in first person (D4 works). New request: Z doesn't work while sprinting.
+- 2026-12-02 19:13 — Hand-off #3 started (50% checkpoint); wraps up to jobs/2026-12-02-web-shooter-polish-11/

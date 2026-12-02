@@ -29,6 +29,8 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-11/
+
 Cocoon, Z alternation, bands, wrist position accepted; first-person web lines work. Stuck left arm fixed (F17, not yet retested). First-person arm offset (F22, v205) retested: "Arm does not show, only gadget" (user 2026-12-02 ~19:03). Root cause found (F23): the avatar's layered-clothing sweater culls the arm skin, so hiding the sweater hides the arm. Fix D4 is planned but NOT written (Studio was in Play).
 
 ## Route so far
@@ -82,3 +84,5 @@ None
 - Hand-off #1 saved 2026-12-02 18:58 by session 3f747173-3ee0-426a-824f-110a670cc194
 - Resumed by session 927e65c9-4e74-418a-9c1a-5a5c2e4a4a15 at 2026-12-02 19:00
 - Hand-off #2 saved 2026-12-02 19:07 by session 927e65c9-4e74-418a-9c1a-5a5c2e4a4a15
+- Resumed by session 443bd24b-7b1c-48aa-81ad-9da7072330bd at 2026-12-02 19:08
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-11/

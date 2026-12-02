@@ -23,7 +23,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Arm aim confirmed by the user (F11). Of the three F11 changes: Z alternates arms DONE (F12, not seen in play); cocoon fit and round/boxy gadget NOT started. Place saved v198. Playtest stopped.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-6/
 
 ## Route so far
 1. Old jobs patched all three (F1, F2, F3); the user rejected them (F4).
@@ -77,3 +77,5 @@ None
 - Hand-off #1 saved 2026-12-02 18:00 by session 7bca94cb-e9d2-485f-87f4-277a26db8be8
 - Resumed by session 52dc93c8-de41-4337-8fef-450f7909a09a at 2026-12-02 17:59
 - Hand-off #2 saved 2026-12-02 18:00 by session 52dc93c8-de41-4337-8fef-450f7909a09a
+- Resumed by session e1618580-704e-4bcd-9a77-04340e704a12 at 2026-12-02 18:01
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-6/

@@ -1,0 +1,6 @@
+# Methods
+
+1. Check a gadget fit in Edit: execute_luau, build a rig with Players:CreateHumanoidModelFromDescription(R15), parent to workspace, call require(AbilityRegistry:Clone()).Powers.WebShooter.OnApply(nil, rig), print part sizes, destroy the rig.
+2. Check an asset is an image: MarketplaceService:GetProductInfo(id).AssetTypeId (1 = Image, 13 = Decal); for a Decal, game:GetObjects("rbxassetid://id")[1].Texture gives the image id.
+3. Measure an arm pose in play: start_stop_play true, then execute_luau in Client: take `rel() = UpperTorso.CFrame:PointToObjectSpace(RightHand.Position)`, apply the pose for 10 Heartbeats, print the change in rel(). Over ~1.5 studs for a 90 deg turn = it works. Stop the playtest after.
+4. Check the cocoon in Edit: set BUNDLE at the top of jobs/2026-12-02-web-shooter-polish-6/cocoon-test.lua (0 blocky, 239 Woman slim/rounded, 389 Rthro), run it with execute_luau (Edit), screen_capture from the front (0, 2001, -8) at (0, 2000, 0) and the side (6, 2001, -5). To test the real WebClient code instead: loadstring its Source between "local function strand" and "\nlocal function bolt" with `local Debris = game:GetService("Debris")` prepended and `return cocoon` appended, then call it on test rigs. Overlap check: workspace:GetPartsInPart(strand, Include = rigs), ignore HumanoidRootPart hits. Destroy rigs and WebCocoon folders after.

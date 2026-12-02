@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 12 (Z while sprinting: cause found, Shift+Z never reaches the game; waiting on the user to pick a second swing key)
+# Hand-off: web-shooter polish 12 (swing key moved from Z to C; next: friend's X did nothing in a Team Test)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -21,6 +21,8 @@ Source: user message 2026-12-02 ~18:35 (after retest: round bands yes, blocky "f
 Source: user message 2026-12-02 ~18:36 (retest of first person: lines visible "yes"; arm shows while pointing "no").
 "yes the arm shows, i realised z doesnt work while sprinting, can you fix this"
 Source: user message 2026-12-02 ~19:15.
+"yes C works, remove Z as a keybind. and my friend was in a team playtest with me"
+Source: user message 2026-12-02 ~19:50. Friend's X: "Nothing happened" (no web at all), user message ~19:55.
 
 ## Done when
 The user playtests and confirms: the cocoon looks like a web, the arm points at the target when firing, the gadget looks sleek.
@@ -31,52 +33,52 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position, first-person web lines and first-person arm (D4) accepted. Stuck left arm fix (F17) not retested. F24 (Z while sprinting) diagnosed as F25: Shift+Z never reaches Roblox (keyboard ghosting or Studio), not a code bug. TEMP prints removed, place saved v208. Waiting on the user to choose a second swing key (D5).
+Cocoon, alternation, bands, wrist, first-person lines and arm accepted. C swing works (user confirmed). Z removed entirely (D6, v210, saved, not retested). Friend's X bug (F27) not investigated. Stuck-arm fix F17 still not retested.
 
 ## Route so far
-1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds, first-person beams and arm accepted (F23, D4).
-2. polish-11: SprintController and the Z path read, nothing sprint-specific; TEMP trace added (v207).
-3. The user playtested; the trace showed Z never arrives with Shift held while X does (F25). Prints removed, saved v208. Lesson added to docs/lessons.md.
+1. Old jobs: arm aim, alternation, cocoon, round bands, first-person arm accepted (F23, D4).
+2. F25: Shift+Z never reaches the game; D5 added C (v209), user confirmed it works.
+3. D6: Z removed; Registry Key/Description and the 4 FireServer tags renamed "Z" -> "C" (v210).
 
 ## Next action
-1. Ask the user (if not answered): which second key should also swing (suggest C; free keys in F26), and whether Shift+Z works in a published Roblox client (if yes, it is Studio swallowing it).
-2. Add it to isSwingKey in WebClient (one line: `or k == Enum.KeyCode.C`), loadstring compile-check, save. Update the key list in docs/lessons.md line 11.
-3. Ask the user to retest: sprint + new key swings; Z standing still swings; releasing drops both arms (F17).
-4. Queue item: ask about the friend and X.
-Explain code in plain English.
+1. Investigate F27 (friend's X did nothing in a 2-player Team Test, while swing worked for them). Read in Edit mode (script_read fails during play): WebClient isCombatKey/InputBegan X path (~526-560) and its target pick, then the WebShooter server X ("wrap"/yank) validation. Look for anything tied to the first player, to `LocalPlayer` vs other players, or to range/target checks.
+2. Fix the root cause, compile-check, save. Explain the code in plain English.
+3. Ask the user to retest with the friend: friend's X wraps/yanks; C swings while sprinting; Z does nothing; power card shows [C/X]; releasing C drops both arms (F17).
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-12/findings.md (F25, F26, D5)
+- jobs/2026-12-02-web-shooter-polish-12/findings.md (F21 code map, D6, F27)
 
 ## Leads to re-check
-- F26: confirm the chosen key is not used elsewhere (script_grep the chosen KeyCode).
+- F27: whether the friend's X can be reproduced or explained from code (read only, no playtest unless needed).
 
 ## Results to reuse
-- F25 trace result (no more tracing needed).
-- findings F21 code map (lines for v208).
+- F21 code map; D6 verification (no "Z" tags or KeyCode.Z left in any script).
 
 ## Waiting on me
-The user's choice of a second swing key (asked 2026-12-02 ~19:41).
+None.
 
 ## Don't redo
-Everything in Status as accepted. Tracing F24 (done, F25). Reading SprintController and the Z input path.
+Everything in Status as accepted. F25 tracing. D5/D6 key change.
 
 ## Gotchas
 - In a playtest Z/X do nothing in the lobby unless the player has attribute InTestArena = true (CanFight).
-- Holding Z is required: a tap released inside the 0.15 s wind-up does nothing (by design).
+- Holding the swing key is required: a tap released inside the 0.15 s wind-up does nothing (by design).
+- script_read / execute_luau Edit fail while Studio is in Play; ask the user to stop the playtest.
+- multi_edit `replace_all` can report success and change nothing: verify counts with execute_luau.
 - The stay-in-project hook blocks Bash commands containing `../`, backslash continuations, regex like `$)`, or arguments starting with `/`. Python is not installed. Use Edit/Write for file edits.
 - A fresh chat on resume is already ~50% context full; one unit of work per chat. Read WebClient in ranges only.
-- script_read with a range needs `end_line_one_indexed_inclusive`; execute_luau returns only the first value.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v208 (TEMP F24 prints removed). Studio is in Edit.
+- Place saved in Studio: yes, v210. Studio is in Edit.
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes.
 
 ## Queue
-- "Also another bug is that it didnt let my friend use the X ability, only Z" (user message 2026-12-02, after hand-off #2 of polish-11). The local trace showed X arriving fine for this user; ask whether the friend was in the arena (InTestArena), sprinting, or on another device/keyboard.
+- Friend's X bug (now F27, Next action 1).
 
 ## Chain so far
 - Started by session 2e7d601e-88ab-4eeb-9507-3de1e3990c79 at 2026-12-02 19:40 (carried over from jobs/2026-12-02-web-shooter-polish-11/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 19:41 by session 2e7d601e-88ab-4eeb-9507-3de1e3990c79
+- Resumed by session 6cddc8e1-a16a-4d22-a963-676ce2da8459 at 2026-12-02 19:40
+- Hand-off #2 saved 2026-12-02 19:59 by session 6cddc8e1-a16a-4d22-a963-676ce2da8459

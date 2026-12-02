@@ -16,6 +16,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-5/
 All three items built. Arm aim checked in play (F7). Strand cocoon in WebClient, compiles, not seen in play (F9). Gadget redesigned and checked by Edit captures, not seen in play (F10). Place saved v197. Waiting on the user's retest.
 
 ## Route so far
@@ -67,3 +68,5 @@ None
 - Hand-off #1 saved 2026-12-02 17:39 by session 887f2997-33da-482c-b6a0-3c6a2a57c3d1
 - Resumed by session ef238f24-9074-4c68-91b3-43ab40825b47 at 2026-12-02 17:45
 - Hand-off #2 saved 2026-12-02 17:57 by session ef238f24-9074-4c68-91b3-43ab40825b47
+- Resumed by session 7bca94cb-e9d2-485f-87f4-277a26db8be8 at 2026-12-02 17:58
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-5/

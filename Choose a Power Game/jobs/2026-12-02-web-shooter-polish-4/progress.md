@@ -9,3 +9,5 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-02 17:55 — Gadget redesigned (F10): square skin-tight band, front nozzle, red plates; captures front/back OK; place saved v197
 - 2026-12-02 17:56 — Hand-off #2 started
 - 2026-12-02 17:57 — Hand-off #2 saved
+- 2026-12-02 17:58 — Resumed by session 7bca94cb-e9d2-485f-87f4-277a26db8be8; user retest of v197 came back (logged as F11 in polish-5); playtest stopped
+- 2026-12-02 17:59 — Hand-off #3 started; closed, continued in jobs/2026-12-02-web-shooter-polish-5/

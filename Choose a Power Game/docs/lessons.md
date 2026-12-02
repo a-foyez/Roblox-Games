@@ -54,3 +54,4 @@ correct something you made. Update a rule instead of adding a near-copy. Keep th
 - When an outside spec says "strict", follow it but skip the one part that breaks a mechanic and say why (auto-aim on the Z swing would snap to players, and a swing refuses bodies). (user, web power 2026-12-02)
 - A wind-up delay before a hold ability must re-check the key is still held after the wait, or a quick tap starts a swing that never ends. (web power 2026-12-02)
 - When the user gives a guide ("use it as a guide but do what you think is best"), decide and record the choice as a D-entry; don't stall asking.
+- Fit worn props and body VFX to each body's real part shapes and sizes (round vs boxy limbs, slim/wide body types, head and legs), not to a blocky R15 template; test on more than one rig. (user, web-shooter polish F11)

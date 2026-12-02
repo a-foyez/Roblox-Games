@@ -16,7 +16,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Item 2 (arm aim) fixed and checked in play (F7), place v191, waiting for the user's retest. Item 1 (cocoon): strand design fixed and approved by capture in Edit (F8), not yet pasted into WebClient. Item 3 (gadget): not started.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-4/
 
 ## Route so far
 1. Old jobs patched all three (F1, F2, F3), place v190; the user rejected all three (F4).
@@ -66,3 +66,5 @@ None
 - Hand-off #1 saved 2026-12-02 17:32 by session 505d04b0-99c7-4e13-8dae-766d8b4100f6
 - Resumed by session 16149146-5689-4eca-951a-b6c03c76698c at 2026-12-02 17:33
 - Hand-off #2 saved 2026-12-02 17:34 by session 16149146-5689-4eca-951a-b6c03c76698c
+- Resumed by session 887f2997-33da-482c-b6a0-3c6a2a57c3d1 at 2026-12-02 17:35
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-4/

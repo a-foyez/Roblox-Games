@@ -8,3 +8,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-02 20:01 — Resumed by session d31490fa-ceb0-4eb1-a687-bde033e9ac01. User: friend tapped X at a player. Tap path re-read client+server: no per-player code; silent gates left are WebPower missing, not CanFight, low stamina, chat focused (F27 update). F28 stale "hold Z" comment.
 - 2026-12-02 20:02 — Hand-off #2 started
 - 2026-12-02 20:03 — Hand-off #2 saved
+- 2026-12-02 20:05 — Resumed by session 94c94ef7-7e59-45b2-bed6-a0a9d7919128. User: friend OWNED the web power. Added temporary [WebX] trace warns (WebClient + WebShooter server), fixed F28 comment, saved v212.
+- 2026-12-02 20:07 — Hand-off #3 started: closed, continued in jobs/2026-12-02-web-shooter-polish-14/
+- 2026-12-02 20:08 — Hand-off #3: closed, continued in jobs/2026-12-02-web-shooter-polish-14/

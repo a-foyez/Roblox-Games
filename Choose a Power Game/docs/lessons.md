@@ -65,3 +65,4 @@ correct something you made. Update a rule instead of adding a near-copy. Keep th
 - Studio MCP multi_edit `replace_all: true` can report success and change nothing: after any bulk rename, count the old and new strings with execute_luau (`src:gsub`) and redo misses as explicit single edits. (polish-12, FireServer("Z") rename)
 - Renaming a power's key means renaming its Registry `Key` too: AbilityService routes by `power.Key == key` from the client's FireServer first argument, and the HUD/test arena show it. Change Key, Description and every FireServer tag together. (polish-12 D6)
 - Studio MCP script_read with a line range: set should_read_entire_file=false AND end_line_one_indexed_inclusive (the name ends in _inclusive), or it errors. (polish-13)
+- Studio MCP execute_luau shows only the first returned value: return one string.format(...) with every result you need, or later values are silently lost. (polish-13)

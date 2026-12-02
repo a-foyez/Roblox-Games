@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 13 (friend tapped X at a player; tap path has no per-player code; asking if friend had the web power)
+﻿# Hand-off: web-shooter polish 13 (friend tapped X at a player; tap path has no per-player code; asking if friend had the web power)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -34,7 +34,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, alternation, bands, wrist, first-person lines and arm accepted. C swing works (user confirmed). Z removed (D6, v210, saved, not retested). F27 (friend's X did nothing): user says the friend TAPPED X AT A PLAYER, so hold-at-nothing is ruled out. Tap path (client and server) re-read: no per-player code, the server always answers a wrap with a visible "shot". Remaining silent gates: friend's character had no WebPower (another power card, most likely in a team test), not in the arena (CanFight), stamina below ShotCost, or chat box focused. Waiting on the user's answer. F17 still not retested.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-14/
 
 ## Route so far
 1. Old jobs: arm aim, alternation, cocoon, round bands, first-person arm accepted (F23, D4).
@@ -87,3 +87,6 @@ None.
 - Hand-off #1 saved 2026-12-02 20:07 by session 2a1e3506-ef1f-4d0b-b08d-d45f04d2c6e8
 - Resumed by session d31490fa-ceb0-4eb1-a687-bde033e9ac01 at 2026-12-02 20:00
 - Hand-off #2 saved 2026-12-02 20:03 by session d31490fa-ceb0-4eb1-a687-bde033e9ac01
+- Resumed by session 94c94ef7-7e59-45b2-bed6-a0a9d7919128 at 2026-12-02 20:05
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-14/
+

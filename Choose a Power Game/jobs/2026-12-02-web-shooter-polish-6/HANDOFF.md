@@ -23,7 +23,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-All three F11 changes built: Z alternation (F12), cocoon hug (F13), round/boxy gadget (F14). None seen in play yet. Place saved v201. Studio in Edit, no playtest, test rigs deleted.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-7/
 
 ## Route so far
 1. Old jobs patched all three spec items (F1, F10); the user rejected them (F4).
@@ -83,3 +83,5 @@ None
 - Hand-off #1 saved 2026-12-02 18:20 by session e1618580-704e-4bcd-9a77-04340e704a12
 - Resumed by session 39f07d28-df88-4730-92df-08b750d0d093 at 2026-12-02 18:11
 - Hand-off #2 saved 2026-12-02 18:15 by session 39f07d28-df88-4730-92df-08b750d0d093
+- Resumed by session d6e779a9-123f-4542-a0d3-a7c2e290367a at 2026-12-02 18:16
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-7/

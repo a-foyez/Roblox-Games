@@ -1,0 +1,54 @@
+# Lessons Learned & Anti-Patterns
+
+Read before writing or changing any Luau, model or map. One rule per line: the rule, then why and where it came from.
+Add a rule when you fix a bug, hit a Roblox/Studio quirk, refactor a system, or the user asks you to change or
+correct something you made. Update a rule instead of adding a near-copy. Keep this file under 150 lines.
+
+## Architecture cheat sheet (from job notes; check with script_read before relying on a detail)
+
+- Powers: Registry entry (Id, Name, Description "[Key] ...", Cooldown, Key?, NerfPool, OnApply?, NerfsPending?, Hold?); OnApply sets a character attribute; server module `ServerScriptService.<Power>.use(...)` called from an AbilityService Actions entry; numbers in `CombatConfig.<POWER>` with asserts; client `StarterPlayerScripts.<Power>Client` fires `Remotes.Ability`. Stamina via `Combat.spend`, damage via `e.hit`. (web-shooter F9, F10)
+- Registry Key is one string; a power with several keys routes them itself through msg kinds (TheBeast, WebShooter). (web-shooter F10)
+- Keys taken: Q dash, E LaserEyes (hold), F Teleport, R Ballista, T Beast, G Mirage, Z/X WebShooter (+ gamepad L1/R1), LeftShift sprint, A/D dodge, LMB sword. Keys must be unique: the test arena stacks powers. (web-shooter F5)
+- Draft offers every Registry power; AbilityService.Equip/Describe index `Registry.Powers[id]` with no nil check, so only pass real ids. Unfinished powers set NerfsPending = true. (power-draft F5, F9)
+- Arenas: TableManager clones a template to `pivot + (0, 10000, slot * 50000)` in `workspace.Arenas` and destroys it after the match. (custom-arenas F9)
+- Lethal hits set Health = 1 and end the round; MatchInstance polls fighters every 0.2 s. A KillZone only needs Health = 0. (melee-combat D4, F4)
+- Client UI reads table attributes; no server-to-client state remote. (table-lobby D1)
+- `workspace.StreamingEnabled = true`. (test-arena-terminal F7)
+
+## Roblox / Studio quirks
+
+- `Model:ScaleTo` also scales Humanoid WalkSpeed/JumpPower/JumpHeight: save them before and restore after. (Juggernaut bug, v18)
+- Setting `AssemblyLinearVelocity` on a grounded Humanoid barely moves it (friction eats it): use a short-lived LinearVelocity with high MaxForce for knockback/yank. (web-shooter F31)
+- Humanoid Freefall air control brakes horizontal speed: swings/launches must keep driving velocity, not set it once. (web-shooter F36)
+- Signals are deferred: `LoadCharacter` fires CharacterAdded later, so record the expected new character and ignore stale handlers instead of setting state right after. (test-arena D5)
+- StreamingEnabled is on: the client must not assume far parts exist; use events (e.g. ProximityPromptService.PromptTriggered) or WaitForChild with a timeout. (test-arena-terminal F7)
+- Other creators' animation ids don't load in this place and AI animation failed; rig joints are AnimationConstraints, not Motor6D C0. Use procedural poses. (melee-combat D2)
+- ParticleEmitters never show in MCP screen captures (Beams do), and Play captures ignore camera args: judge particles in a real playtest. (web-shooter F24)
+- After a server-side fix, stop and restart the playtest before re-testing; an old server makes a working fix look broken. (ffa-table F10)
+- If a pose/CFrame write doesn't stick even though the math is right, look for another script writing the same joint later in the frame before re-tuning numbers. (web-shooter F42)
+- Aim arms by turning the shoulder's C0 (save the rest, put it back after), not Transform: MeleeController/MoveFx rewrite Transform later in the frame. This place's R15 joints are AnimationConstraints, so "C0" is `Attachment0.CFrame`; code that only accepts Motor6D silently does nothing. (web-shooter F42; user report 2026-12-02: arms never moved)
+- Check an asset id's type before using it as an image (GetProductInfo / game:GetObjects): a spec's "web texture" 634287515 was a 3D model, and a Decal id needs its inner image id. (user spec 2026-12-02, cocoon)
+
+## Building and placement
+
+- Read a function's type signature before calling it (e.g. `WebFx.line` wants the nozzle Attachment, not a Vector3). (web-shooter F25)
+- Before changing a config number, grep the config's self-check asserts for it: CombatConfig asserted WEB.Gap > 0, so Gap = 0 broke every require. (web power, 2026-12-02)
+- When raising a range, check everything tied to distance still works at the new range (the pull's 0.3 s yank cap moved a 300-stud target ~21 studs). (web power, 2026-12-02)
+- Every VFX instance (Beam, Attachment, anchor part) also goes to Debris with a max life, so a missed cleanup or a dropped "release" message can never leave it in the world; send "release"-type messages before other early returns. (user report 2026-12-02: permanent webs)
+- Place props on uneven terrain by raycasting down to the real surface, not at a planned height; check big models' scale against the area. (custom-arenas F13: floating trees)
+- Clamp geometry that depends on the map (e.g. rope length vs anchor height) so edge cases don't put arcs underground. (web-shooter F35)
+- Camera-relative movement for dodges/aim, not character facing: default camera turns the character. (melee-combat D2)
+- One uploaded asset per thing: record ids in findings and never re-upload; ask before any upload. (web-shooter F15, F19)
+
+## Testing
+
+- Check the test setup before calling something a bug (spawn facing, floor bounds, target in range). (teleport L1, F8)
+- After each change, re-check the exact case that failed and write down what was observed. Check it with execute_luau in Edit where possible; for feel or visual checks, ask the user to playtest (steps + what to report) instead of running an MCP playtest. (user request 2026-12-02: MCP playtests are slow and Studio looks frozen)
+
+## User preferences and corrections
+
+- Only remove map parts the user named; invisible perimeter Barriers are not decoration. (custom-arenas F18: removed by mistake)
+- Punch/swing animations: keep arcs readable and grounded; a big vertical arm arc with the other arm raised read as "a weird slap/dab combo". Show a capture before tuning further. (melee-combat F5)
+- When an outside spec says "strict", follow it but skip the one part that breaks a mechanic and say why (auto-aim on the Z swing would snap to players, and a swing refuses bodies). (user, web power 2026-12-02)
+- A wind-up delay before a hold ability must re-check the key is still held after the wait, or a quick tap starts a swing that never ends. (web power 2026-12-02)
+- When the user gives a guide ("use it as a guide but do what you think is best"), decide and record the choice as a D-entry; don't stall asking.

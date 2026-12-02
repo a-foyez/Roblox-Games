@@ -1,0 +1,8 @@
+# Findings: web-shooter polish
+## Facts
+- F1 SETTLED: RightShoulder on this place's R15 rigs (fresh CreateHumanoidModelFromDescription rig and all TestArena dummies) is an AnimationConstraint. WebClient.joint() only accepted Motor6D, so arm aim did nothing. Fixed: joint() takes both; c0Of/setC0 use Motor6D.C0 or Attachment0.CFrame. Check: rotating Attachment0 by 90 deg moved the hand 2.42 studs. Source: execute_luau 2026-12-02 16:45-16:55
+- F2 SETTLED (code) / LEAD (look): cocoon() clones each torso/limb part, ClearAllChildren, 1.1x size, Neon white, Transparency 0.6, a Texture on all 6 faces, WeldConstraint to the limb, Debris after the server's time (WrapTime). Texture = rbxassetid://172810494, the image inside free decal 172810495 "Spider Web Texture"; the spec's 634287515 is a SolidModel (GetProductInfo). Not yet seen in game. Source: execute_luau 2026-12-02 16:50
+- F3 SETTLED: Template WS_Armor1-3 Y 0.07 -> 0.05, WS_Housing 0.09 -> 0.05 (Plate was 0.05). OnApply fits the cuff to max(arm X,Z) * 1.05 and moves plates/nozzle with the surface. On a default rig: cuff 1.05 wide (was 1.42) on a 1.0 arm. Source: execute_luau 2026-12-02 16:55
+
+## Decisions
+- D1: Kept the existing rotation-between-vectors math in the shoulder's own frame instead of CFrame.lookAt from UpperTorso. Why: same result, already accounts for the shoulder offset and the arm's -Y axis; lookAt from the torso centre would aim the arm slightly off. Loop moved from PreSimulation to RenderStepped as asked; the blend weight eases to 0 and then the rest C0 is put back. Rejected: Transform (other scripts overwrite it, F42 of web-shooter-11).

@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 7 (round-default bands and fixed welds built; user retest next)
+# Hand-off: web-shooter polish 7 (first-person arms and lines built; user retest next)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -15,6 +15,8 @@ Retest changes (word for word):
 Source: user message 2026-12-02 ~17:58.
 "the arm bands were square for a round character. can you make round the default and select square when a square character is detected, since i think roblox would be better at this. also a weird bug was that for one of the players, one of the web shooter wasnt at wrist, but randomly sticking out near the elbow area"
 Source: user message 2026-12-02 ~18:20 (retest answer 3; answers 1 and 2: cocoon "fine for now", Z "yes").
+"a final change is that can you make the lines and if possible arms visible when using the webshooters in first person view"
+Source: user message 2026-12-02 ~18:35 (after retest: round bands yes, blocky "fine to assume it works for now", gadgets "attached fine this time").
 
 ## Done when
 The user playtests and confirms: the cocoon looks like a web, the arm points at the target when firing, the gadget looks sleek.
@@ -25,47 +27,47 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon and Z accepted by the user (F12, F13). Round-default bands and fixed-C0 gadget welds built (F15), place saved v202, not seen in play yet. Elbow bug cause not proven (F15b LEAD).
+Cocoon, Z alternation, round/square bands and wrist position all accepted by the user (F12, F13, F15, F15b). The user's "final change", first-person web lines and arms, is built and saved (F16, place v203), not seen in play yet.
 
 ## Route so far
 1. Old jobs: arm aim works (user confirmed); cocoon, Z alternation done (F12, F13).
-2. Mesh-read band shape worked in Edit but was refused live, so round avatars got square (F14).
-3. Round is now the default, square only for the blocky arm id 0 or a mesh read that says square; welds use a fixed C0 (F15, D1, D2).
+2. Round-default bands and fixed-C0 gadget welds; user retest OK (F15, F15b).
+3. First person: beams moved out of the character, posed arms un-hidden after the camera's pass (F16).
 
 ## Next action
-1. Ask the user to retest in Studio (Play) with a round avatar and a blocky one, and report:
-   - Round arms: round band? Blocky arms: square band?
-   - Is any gadget away from the wrist (near the elbow)? If so: which avatar, which arm, and did it happen at round start or later (e.g. after a power that resizes the body)?
-2. If the elbow bug is still there and tied to resizing, refit the gadget when the arm's Size changes (arm:GetPropertyChangedSignal("Size") -> rebuild that side).
+1. Ask the user to retest in Studio (Play), zoom fully into first person, and use Z (swing) and X (tap wrap, hold pull/zip). Report:
+   - Can you see the web lines leave your wrist?
+   - Does the firing arm (with its web shooter) show while it points, then disappear again after?
+   - Anything odd: arm blocking the view, arm staying visible, flicker?
+2. If all good, the job is done: set Status to closed and say so. If the arm blocks the view, show only LowerArm, Hand and the gadget (drop UpperArm from ARM in WebClient).
 Explain any code in plain English.
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-7/findings.md (F14, F15, the F15b LEAD)
+- jobs/2026-12-02-web-shooter-polish-7/findings.md (F16)
 
 ## Leads to re-check
-- F15b: the elbow gadget; needs the user's retest.
+- F16: needs the user's first-person retest.
 
 ## Results to reuse
-- ReplicatedStorage.AbilityRegistry: armShape(arm, y, blocky) above Powers; WebShooter.OnApply (desc lookup, Weld with C0 = offset).
-- jobs/2026-12-02-web-shooter-polish-7/methods.md step 1 (gadget fit check in Edit); cocoon-test.lua.
-- Test bundles: 239 Woman (round limbs), 238 Man, 389 Pilot Opal (Rthro), 0 = default blocky.
+- StarterPlayerScripts.WebClient: ARM table, setArm, BindToRenderStep "WebArmsFirstPerson" (above the PreSimulation pose loop).
+- ReplicatedStorage.WebFx.line: beams parented to folder() (workspace.WebFxLocal).
+- jobs/2026-12-02-web-shooter-polish-7/methods.md (gadget fit, pose and cocoon checks).
 
 ## Waiting on me
 None
 
 ## Don't redo
-Arm aim (user confirmed). Z alternation (F12, confirmed). Cocoon (F13, "fine for now"). Mesh-read shape (F14). Round default (F15a).
+Arm aim, Z alternation, cocoon, round-default bands, fixed-C0 welds (all accepted). Mesh-read shape (F14).
 
 ## Gotchas
 - The stay-in-project hook blocks Bash commands containing `../`, backslash line continuations, or any argument starting with `/`. Python is not installed.
 - Edit-mode joint checks lie; check poses in play (methods step 3).
-- CreateEditableMeshAsync works in Edit but is refused in a live game for these avatar meshes: the F15 fallback path can only be seen in play.
-- Gadget template parts must stay axis-aligned: OnApply mirrors the left copy by position only.
+- The camera rewrites LocalTransparencyModifier only when its own value changes; F16 relies on that.
 - A fresh chat on resume is already ~50% context full; aim for one unit of work per chat.
-- execute_luau returns only the first value; script_read needs end_line_one_indexed_inclusive with a range.
+- execute_luau returns only the first value; script_read needs end_line_one_indexed_inclusive with a range; script_grep uses Luau patterns (no `|`).
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v202. Studio in Edit mode, no playtest; test rigs destroyed.
+- Place saved in Studio: yes, v203. Studio in Edit mode, no playtest.
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes.
@@ -76,3 +78,5 @@ None
 ## Chain so far
 - Started by session d6e779a9-123f-4542-a0d3-a7c2e290367a at 2026-12-02 18:26 (carried over from jobs/2026-12-02-web-shooter-polish-6/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 18:27 by session d6e779a9-123f-4542-a0d3-a7c2e290367a
+- Resumed by session 9711d361-b3ea-4c7d-ac57-fd68ee796150 at 2026-12-02 18:28
+- Hand-off #2 saved 2026-12-02 18:42 by session 9711d361-b3ea-4c7d-ac57-fd68ee796150

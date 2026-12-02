@@ -16,43 +16,45 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-All three patches are in Studio and the place is saved (v190). Waiting for the user's playtest.
+v190 playtested by the user: all three still fail (F4). No edits since. Arm fix lead found (F5).
 
 ## Route so far
-1. Found the arm never moved: shoulder joints are AnimationConstraints, WebClient only took Motor6D (see findings: F1).
-2. Arm aim now drives Attachment0.CFrame (the C0 equivalent), loop moved to RenderStepped (see findings: F1, D1).
-3. Cocoon rebuilt as cloned limb shells with a web Texture (see findings: F2).
-4. Gadget slimmed: template thinner, cuff fitted to the arm at equip (see findings: F3).
+1. Hand-off #1 patched all three (F1, F2, F3, D1), place v190.
+2. User playtest: cocoon reads as white clothing, arm never moves, gadget design still bad (F4).
+3. Found MeleeController's PreSimulation Transform write is the only arm pose proven in play (F5).
 
 ## Next action
-Read the user's playtest report and fix what they flag.
+Arm first: make WebClient's pose loop work like MeleeController (write the aim into Transform in PreSimulation, after the Animator), check it with a short Client playtest print of the shoulder, then ask the user to retest. Then redesign the cocoon as strands (not body shells) and the gadget; show captures of each before asking the user.
 
 ## Read first
 - jobs/2026-12-02-web-shooter-polish/findings.md
+- docs/lessons.md (the two newest rules on arm aim and cocoon)
+- StarterPlayerScripts.MeleeController lines 112-146, WebClient lines 126-267 (poses) and 630-666 (cocoon)
 
 ## Leads to re-check
-- F2: the web image 172810494 has not been seen in game.
+- F5: why the Attachment0.CFrame write does nothing in play (print RightShoulder class and Attachment0 in Client while holding Z).
 
 ## Results to reuse
-- StarterPlayerScripts.WebClient (joint/c0Of/setC0/pointAt, RenderStepped pose loop, cocoon()).
-- ReplicatedStorage.AbilityRegistry WebShooter.OnApply (cuff fit).
-- ReplicatedStorage.WebAssets.WebShooter template (thinner armor and nozzle).
+- StarterPlayerScripts.WebClient (joint/c0Of/setC0/pointAt, pose loop, cocoon()).
+- MeleeController's PreSimulation Transform pattern (written/base tables).
+- ReplicatedStorage.AbilityRegistry WebShooter.OnApply (cuff fit), ReplicatedStorage.WebAssets.WebShooter template.
 
 ## Waiting on me
-The user's playtest: X-tap a dummy (cocoon), fire X/Z and watch the arm, look at the wrist gadget.
+Nothing yet; the user is waiting on the fixes.
 
 ## Don't redo
-The three patches above; Edit-mode checks in findings F1-F3.
+The F1 Motor6D/AnimationConstraint fix in joint(); the gadget thickness/cuff fit (F3), unless the redesign replaces it.
 
 ## Gotchas
 - 634287515 (from the spec) is a 3D model, not an image.
 - The stay-in-project hook blocks Bash commands containing backslash-escaped quotes; use Edit/Write.
+- Spec item 2 says "C0 in RenderStepped"; that did nothing in play. If the fix uses Transform in PreSimulation instead, say why to the user (lessons: follow strict specs but skip the part that breaks a mechanic).
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v190, 2026-12-02 16:55
+- Place saved in Studio: yes, v190, 2026-12-02 16:55 (no changes since)
 - Rojo in sync: not used
 - .blend files: none touched
-- Only in Studio (not in this folder): all script and model changes above
+- Only in Studio (not in this folder): all script and model changes
 
 ## Queue
 None
@@ -60,3 +62,5 @@ None
 ## Chain so far
 - Started by session 796dd7ac-ca4b-4938-af5f-a739785a922a at 2026-12-02 16:30
 - Hand-off #1 saved 2026-12-02 17:00 by session 796dd7ac-ca4b-4938-af5f-a739785a922a
+- Resumed by session 09d1c0b2-dadb-4a94-84a3-fd66ae4c1235 at 2026-12-02 17:04
+- Hand-off #2 saved 2026-12-02 17:12 by session 09d1c0b2-dadb-4a94-84a3-fd66ae4c1235

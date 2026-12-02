@@ -4,3 +4,7 @@
 - 2026-12-02 16:55 — All three patches in Studio, Edit checks pass, place saved v190
 - 2026-12-02 16:58 — Hand-off #1 started
 - 2026-12-02 17:00 — Hand-off #1 saved
+- 2026-12-02 17:04 — Resumed by session 09d1c0b2; user playtest: all three still fail (F4)
+- 2026-12-02 17:08 — Arm lead F5 found (MeleeController's PreSimulation Transform works); no edits made
+- 2026-12-02 17:10 — Hand-off #2 started
+- 2026-12-02 17:12 — Hand-off #2 saved

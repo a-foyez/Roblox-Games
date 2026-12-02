@@ -13,3 +13,6 @@ Carried over from jobs/2026-12-02-web-shooter-polish/ (same F numbers). Current 
 ## Decisions
 - D1 (old job): aim math = rotation between -Y and the target direction in the shoulder's own frame. Keep it; only where it is written changes (Transform in PreSimulation, not C0).
 - D2: Spec item 2 asks for C0 in RenderStepped; F5 shows that cannot move the arm in play. Use Transform in PreSimulation and tell the user why. Why: lessons rule on strict specs (skip the one part that breaks the mechanic). Rejected: C0 via Attachment0 (0.16 studs), RenderStepped Transform (0.02).
+
+## Fix log
+- F7 SETTLED: WebClient poses now use blend(m, target, w) in RunService.PreSimulation (written/base tables, like MeleeController); pointAt reads c0 only. No setC0/restC0/restoreArms/RenderStepped pose code left (line 667 RenderStepped is a different effect). Client playtest replica of the aim: arm direction dot with target 0.29 before -> 0.91 after 15 frames; console clean. Not yet checked through the real X/Z key path. Source: execute_luau Client playtest 2026-12-02 17:11. Place v191.

@@ -16,18 +16,20 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Arm cause found and measured (F5): no edits yet. Place still v190. All three items still fail for the user (F4).
+Item 2 (arm aim) fixed in code and checked with a replica in play (F7), place v191; waiting for the user's retest. Items 1 (cocoon) and 3 (gadget) still fail for the user (F4) and are not started.
 
 ## Route so far
 1. Old job patched all three (F1, F2, F3), place v190; the user's playtest rejected all three (F4).
 2. Measured in a Client playtest: only a Transform write in PreSimulation moves the arm (F5, D2). Other Transform writers listed (F6).
+3. WebClient poses moved to blend() in PreSimulation; replica check dot 0.29 -> 0.91 (F7). Saved v191.
 
 ## Next action
-In StarterPlayerScripts.WebClient, move the pose loop (line 222, `RunService.RenderStepped`) to `RunService.PreSimulation`, and make pointAt write the aim into Transform instead of C0: `j.Transform = base[j]:Lerp(CFrame.fromRotationBetweenVectors(-Vector3.yAxis, d.Unit), w)` with MeleeController's written/base tables (F5), computing d in the rest frame `p0.CFrame * c0` (c0 read only, never set). Remove setC0/restC0/restoreArms (no C0 is changed any more). Do the same written/base step in bend(). Check with methods.md step 3 while firing (or by calling the aim on the character), then ask the user to retest X tap, X hold, Z hold. Then redesign the cocoon as strands (not body shells) and the gadget; show captures of each before asking the user.
+Redesign the cocoon (WebClient cocoon(), grep "cocoon") as web strands, not body shells (lessons rule): e.g. thin white Neon cylinders or Beams wrapped diagonally around the target's bounding box at several heights, welded, Debris after WrapTime. Then redesign the WebShooter gadget (ReplicatedStorage.WebAssets.WebShooter and AbilityRegistry OnApply). Show screen captures of each before asking the user. Then ask the user to retest X tap, X hold, Z hold (the arm should point at the target), the cocoon and the gadget, and report what they see. Tell them why the arm uses Transform in PreSimulation, not the spec's C0 in RenderStepped (D2).
 
 ## Read first
 - jobs/2026-12-02-web-shooter-polish-2/findings.md
-- StarterPlayerScripts.WebClient lines 126-267 (poses) and 630-666 (cocoon); MeleeController lines 112-146
+- StarterPlayerScripts.WebClient cocoon() (grep "cocoon")
+- ReplicatedStorage.WebAssets.WebShooter template and AbilityRegistry WebShooter.OnApply
 
 ## Leads to re-check
 None
@@ -42,7 +44,7 @@ None
 None. The user is waiting on the fixes.
 
 ## Don't redo
-F5 measurement (settled). The joint() Motor6D/AnimationConstraint fix. The gadget thickness/cuff fit (F3), unless the redesign replaces it.
+F5 measurement and the F7 arm fix (settled). The joint() Motor6D/AnimationConstraint fix. The gadget thickness/cuff fit (F3), unless the redesign replaces it.
 
 ## Gotchas
 - 634287515 (from the spec) is a 3D model, not an image.
@@ -51,7 +53,7 @@ F5 measurement (settled). The joint() Motor6D/AnimationConstraint fix. The gadge
 - Tell the user why the arm uses Transform in PreSimulation instead of the spec's C0 in RenderStepped (D2).
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v190, 2026-12-02 16:55 (no changes since; the 17:08 playtest changed nothing)
+- Place saved in Studio: yes, v191, 2026-12-02 17:11
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes
@@ -62,3 +64,5 @@ None
 ## Chain so far
 - Started by session 1c93983f-dc8f-45c6-b800-ab75660c9e9a at 2026-12-02 17:09
 - Hand-off #1 saved 2026-12-02 17:10 by session 1c93983f-dc8f-45c6-b800-ab75660c9e9a
+- Resumed by session 2f90ecba-6ac4-4f74-9356-b05114d0bb17 at 2026-12-02 17:09
+- Hand-off #2 saved 2026-12-02 17:13 by session 2f90ecba-6ac4-4f74-9356-b05114d0bb17

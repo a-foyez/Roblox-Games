@@ -16,7 +16,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-v190 playtested by the user: all three still fail (F4). No edits since. Arm fix lead found (F5).
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-2/
 
 ## Route so far
 1. Hand-off #1 patched all three (F1, F2, F3, D1), place v190.
@@ -64,3 +64,5 @@ None
 - Hand-off #1 saved 2026-12-02 17:00 by session 796dd7ac-ca4b-4938-af5f-a739785a922a
 - Resumed by session 09d1c0b2-dadb-4a94-84a3-fd66ae4c1235 at 2026-12-02 17:04
 - Hand-off #2 saved 2026-12-02 17:12 by session 09d1c0b2-dadb-4a94-84a3-fd66ae4c1235
+- Resumed by session 1c93983f-dc8f-45c6-b800-ab75660c9e9a at 2026-12-02 17:06
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-2/

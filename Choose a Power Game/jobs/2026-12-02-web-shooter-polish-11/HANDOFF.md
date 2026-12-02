@@ -31,7 +31,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position, first-person web lines and first-person arm (D4) accepted. Stuck left arm fix (F17) not retested. Open bug F24: Z does nothing while sprinting. Temporary `[F24]` prints are in WebClient (place v207); the user was asked to playtest so the log shows which check fails.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-12/
 
 ## Route so far
 1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds, first-person beams and arm accepted (F23, D4).
@@ -75,10 +75,12 @@ Everything in Status as accepted. Reading SprintController and the Z input path 
 - Only in Studio (not in this folder): all script and model changes, including the temporary prints.
 
 ## Queue
-None
+- "Also another bug is that it didnt let my friend use the X ability, only Z" (user message 2026-12-02, after hand-off #2). Unclear yet whether the friend was sprinting, in the arena (InTestArena), or on a different keyboard/device; ask, and check the `[F24] key X` trace lines for that player. Likely tied to F24.
 
 ## Chain so far
 - Started by session 443bd24b-7b1c-48aa-81ad-9da7072330bd at 2026-12-02 19:13 (carried over from jobs/2026-12-02-web-shooter-polish-10/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 19:14 by session 443bd24b-7b1c-48aa-81ad-9da7072330bd
 - Resumed by session 3589dfe8-d363-4cca-9c88-ab5a552f9635 at 2026-12-02 19:14
 - Hand-off #2 saved 2026-12-02 19:21 by session 3589dfe8-d363-4cca-9c88-ab5a552f9635
+- Resumed by session 2e7d601e-88ab-4eeb-9507-3de1e3990c79 at 2026-12-02 19:35
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-12/

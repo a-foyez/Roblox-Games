@@ -18,3 +18,4 @@ LEAD (may have changed, re-check before relying on it). Older detail: jobs/2026-
 
 ## Decisions
 - D1-D4 carried (see polish-10).
+- F25 SETTLED: F24 cause found from the user's trace (place v207, 2026-12-02 ~19:35, session 2e7d601e): across ~100 Z presses InputBegan never once saw Z with LeftShift down, while X arrived with Shift down ~70 times. So Shift+Z never reaches the game (keyboard ghosting or a Studio shortcut swallowing Shift+Z); `processed` was always false. Not a code bug. Other refusals seen were normal: aim hit nil (nothing in range), reach false at 173-219 studs (out of range), held false (Z tapped and released inside the 0.15 s wind-up). TEMP F24 prints removed, compile OK, saved v208.

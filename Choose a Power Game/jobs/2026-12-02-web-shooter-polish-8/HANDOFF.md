@@ -29,24 +29,25 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position accepted. First-person web lines work. Stuck left arm after Z fixed (F17, v204, not retested). First-person arms still hidden, only gadgets show, "glitchy" (F18, cause not found yet).
+Cocoon, Z alternation, bands, wrist position accepted. First-person web lines work. Stuck left arm after Z fixed (F17, v204, not retested). First-person arms still hidden, only gadgets show, "glitchy" (F18). Camera/engine ruled out: LTM 0 sticks and the posed arm renders (F19); the bug is in WebClient's local fire path. No code changed this chat.
 
 ## Route so far
 1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds all accepted (polish-7 F12-F15b).
 2. First person: beams moved out of the character (works); arm un-hide at Camera+1 does not work (polish-7 F16, F18).
 3. Stuck left arm: endSwing reset only the right arm's timer; now both (F17).
+4. Playtest: no PlayerModule; LTM 0 at Camera+1 is not overwritten; posed arm renders in first person (F19).
 
 ## Next action
-1. Find why the arms stay hidden (F18): run methods step 5 in a short MCP playtest (allowed: needed to read LTM per frame), or read the running PlayerModule TransparencyController. Fix the cause, don't stack guesses.
+1. Find why WebClient's local path doesn't show the arm (F19): read WebClient lines ~355-470 (local Z/X fire, aimArm at 364/422/438/459) and the WebArmsFirstPerson step (~226); if not clear from reading, run methods step 6 (real fire in first person). Also: gadgets show even when not posed in first person (camera never hides them) — likely the "glitchy" floating look; decide whether to hide gadgets while not posed (setArm to head LTM when not on). Fix the cause, don't stack guesses.
 2. Ask the user to retest: Z left and right (arm must drop after release), and first person with Z and X (arm and gadget visible while pointing, hidden after, no flicker).
 Explain any code in plain English.
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-8/findings.md (F17, F18)
-- jobs/2026-12-02-web-shooter-polish-8/methods.md step 5
+- jobs/2026-12-02-web-shooter-polish-8/findings.md (F17, F18, F19)
+- jobs/2026-12-02-web-shooter-polish-8/methods.md step 6
 
 ## Leads to re-check
-- F18: what hides the posed arms in first person while the gadget shows.
+- F19: is setArm(char, names, 0) reached for my own character when I fire Z/X, and for how long.
 
 ## Results to reuse
 - StarterPlayerScripts.WebClient: ARM table and setArm (~line 208), BindToRenderStep "WebArmsFirstPerson" at Camera+1 (~line 226), PreSimulation pose loop (~line 244), endSwing (~line 320).
@@ -65,7 +66,7 @@ Arm aim, Z alternation, cocoon, round-default bands, fixed-C0 welds, first-perso
 - execute_luau returns only the first value; script_read needs end_line_one_indexed_inclusive with a range; script_grep uses Luau patterns (no `|`).
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v204. Studio in Edit mode, no playtest.
+- Place saved in Studio: yes, v204 (no edits this chat). Studio in Edit mode, playtest stopped.
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes.
@@ -76,3 +77,5 @@ None
 ## Chain so far
 - Started by session fe3692d0-0a48-405a-ac21-fec75f0b3f05 at 2026-12-02 18:39 (carried over from jobs/2026-12-02-web-shooter-polish-7/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 18:41 by session fe3692d0-0a48-405a-ac21-fec75f0b3f05
+- Resumed by session a05bfaaa-4fc0-45fd-aa9e-265b482b8951 at 2026-12-02 18:41
+- Hand-off #2 saved 2026-12-02 18:53 by session a05bfaaa-4fc0-45fd-aa9e-265b482b8951

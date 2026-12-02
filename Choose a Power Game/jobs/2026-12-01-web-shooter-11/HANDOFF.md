@@ -36,7 +36,8 @@ Source: user message, 2026-12-01 19:45; CLAUDE.md
 
 
 ## Status
-Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull (F32) with its web line now following the yanked body (F40), X zip (F34), C shot (F33), Z swing from the ground (F35), open-air pendulum (F36, D5), release boost (F37), bad input (F38). Place v183. Open: arm aim pose barely moves the shoulder (F41), F23 sparks unchecked, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
+CLOSED 2026-12-02 14:50 at the user's request ("prioritize completion, so leave out skippable steps and leave the playtesting for now. the power needs some major improvements so ill do that after the job is completed", 2026-12-02 14:47). Skipped, left for the user's improvement pass: F41/F42 arm aim pose fix, F23 spark check, final visual check. Scripts compile-checked, place saved v184.
+Earlier status: Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Playtested OK: welds (F30), X pull (F32) with its web line now following the yanked body (F40), X zip (F34), C shot (F33), Z swing from the ground (F35), open-air pendulum (F36, D5), release boost (F37), bad input (F38). Place v183. Open: arm aim pose barely moves the shoulder (F41), F23 sparks unchecked, final visual check. The system prompt is ~50% of context, so the 50% checkpoint fires at once; ignore it until a real stop.
 
 ## Route so far
 1. Power pattern read (F4, F9, F10); keys Z swing / X zip / C shot (D1); file layout chosen (D2).
@@ -48,6 +49,7 @@ Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Play
 7. Arm aim measured on C shots: shoulder Transform peaks at 27 deg, not ~90 (F41).
 
 ## Next action
+None: job closed. If resumed, the open items were:
 1. Ask the user to keep Studio as the front window (F39).
 2. Diagnose F41 (methods "Arm aim test"): read RightShoulder C0/C1 in Edit; check whether the Animator overwrites Transform after PreSimulation (log Transform right after our lerp vs at Heartbeat). Fix in WebClient pointAt (line 123) / PreSimulation loop (line 141); compile-check; re-run the arm aim test and a capture during a Z swing (arm held toward the anchor).
 3. F23 sparks on a real cast (C shot capture straight after the keyPress).
@@ -58,7 +60,7 @@ Steps 1 (prop) and 2 (VFX) done (F15-F22). Steps 3/4 written in full (F28). Play
 2. jobs/2026-12-01-web-shooter-11/methods.md ("Playtest via MCP" steps 1-3 and 5, "Arm aim test")
 
 ## Leads to re-check
-- F41: arm aim pose too weak (shoulder 27 deg peak); re-run the arm aim test before changing code.
+- F41: arm aim pose too weak (shoulder 27 deg peak). Re-checked 23:10 as F42: the pose loop runs, but its shoulder write is lost. Next step is in F42.
 - F23: spark orientation; check on the first real cast.
 
 ## Results to reuse
@@ -90,7 +92,7 @@ Modelling, uploading or fitting the prop (F11, F15-F17); building or uploading V
 - Setting CurrentCamera.CFrame to a side view gets re-orbited by the Custom camera before a keyPress lands; an offset camera also makes X miss Dummy3: use the step 3 camera exactly.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v183 (2026-12-01 22:52), with the F40 fix in WebClient. Not in Play. Test loggers were Play-only (gone).
+- Place saved in Studio: yes, v184 (2026-12-02 14:49), F42 debug line confirmed removed; WebClient, WebShooter, WebFx compile. Not in Play. Test loggers were Play-only (gone).
 - Rojo in sync: not used
 - .blend files: WebShooter.blend and WebFx.blend saved; .fbx and PNGs exported and uploaded, in jobs/2026-12-01-web-shooter/assets. Blender unchanged.
 - Only in Studio (not in this folder): all game scripts, including ReplicatedStorage.WebFx, ReplicatedStorage.CombatConfig, ServerScriptService.WebShooter, StarterPlayerScripts.WebClient, and the WebAssets models
@@ -102,3 +104,6 @@ None
 - Continues jobs/2026-12-01-web-shooter-10/ (closed at hand-off #3)
 - Started by session 0442197e-2be6-423e-81e6-b0b94480cc56 at 2026-12-01 22:53
 - Hand-off #1 saved 2026-12-01 22:54 by session 0442197e-2be6-423e-81e6-b0b94480cc56
+- Resumed by session 1cb88461-3f10-4f6b-8a89-9a2260f9939c at 2026-12-01 22:55
+- Resumed by session 3ef22ccb-de03-424e-bec1-ce028d924fb2 at 2026-12-02 14:47
+- Closed 2026-12-02 14:50 by session 3ef22ccb-de03-424e-bec1-ce028d924fb2 (user asked to finish without playtesting)

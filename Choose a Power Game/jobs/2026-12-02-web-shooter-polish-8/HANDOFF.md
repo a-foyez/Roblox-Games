@@ -1,4 +1,4 @@
-# Hand-off: web-shooter polish 8 (first-person arms hidden; stuck left arm fixed)
+﻿# Hand-off: web-shooter polish 8 (first-person arms hidden; stuck left arm fixed)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -29,7 +29,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position accepted. First-person web lines work. Stuck left arm after Z fixed (F17, v204, not retested). First-person arms still hidden, only gadgets show, "glitchy" (F18). Camera/engine ruled out: LTM 0 sticks and the posed arm renders (F19); the bug is in WebClient's local fire path. No code changed this chat.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-9/
 
 ## Route so far
 1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds all accepted (polish-7 F12-F15b).
@@ -79,3 +79,5 @@ None
 - Hand-off #1 saved 2026-12-02 18:41 by session fe3692d0-0a48-405a-ac21-fec75f0b3f05
 - Resumed by session a05bfaaa-4fc0-45fd-aa9e-265b482b8951 at 2026-12-02 18:41
 - Hand-off #2 saved 2026-12-02 18:53 by session a05bfaaa-4fc0-45fd-aa9e-265b482b8951
+- Resumed by session 587d2a6f-a5a3-4c69-96a6-d2e66ad0bf6f at 2026-12-02 18:54
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-9/

@@ -1,0 +1,7 @@
+# Progress: web-shooter polish 9
+
+Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
+
+- 2026-12-02 18:58 — Job started by session 587d2a6f-a5a3-4c69-96a6-d2e66ad0bf6f (carried over from jobs/2026-12-02-web-shooter-polish-8/, closed at hand-off #3). In-play trace F20: arm seen end-on as a big cylinder after X; logger at Last saw LTM 1 throughout (fire unconfirmed). No code changed.
+- 2026-12-02 18:59 — Hand-off #1 started
+- 2026-12-02 19:00 — Hand-off #1 saved

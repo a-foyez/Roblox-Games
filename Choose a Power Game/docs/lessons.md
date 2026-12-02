@@ -49,6 +49,8 @@ correct something you made. Update a rule instead of adding a near-copy. Keep th
 - Check the test setup before calling something a bug (spawn facing, floor bounds, target in range). (teleport L1, F8)
 - After each change, re-check the exact case that failed and write down what was observed. Check it with execute_luau in Edit where possible; for feel or visual checks, ask the user to playtest (steps + what to report) instead of running an MCP playtest. (user request 2026-12-02: MCP playtests are slow and Studio looks frozen)
 
+- In an MCP playtest, powers do nothing in the lobby until the player has `InTestArena = true` (CanFight); set it on the server with the power's OnApply, or a "no effect" result means nothing. (polish-9 F20, 2026-12-02)
+
 ## User preferences and corrections
 
 - Only remove map parts the user named; invisible perimeter Barriers are not decoration. (custom-arenas F18: removed by mistake)

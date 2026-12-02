@@ -29,7 +29,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, Z alternation, bands, wrist position accepted; first-person web lines work. Stuck left arm fixed (F17, v204, not retested). First-person arm: F20 SETTLED, the arm and gadget are un-hidden on a real X/Z fire; what's left is the look (arm points down the view line, band seen end-on, "glitchy"). No code changed since v204.
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-10/
 
 ## Route so far
 1. Old jobs: arm aim, Z alternation, cocoon, round bands, fixed-C0 welds all accepted (polish-7).
@@ -81,3 +81,6 @@ None
 - Hand-off #1 saved 2026-12-02 19:00 by session 587d2a6f-a5a3-4c69-96a6-d2e66ad0bf6f
 - Resumed by session b4579adb-7612-4188-bb9c-bc6849aee05a at 2026-12-02 18:54
 - Hand-off #2 saved 2026-12-02 18:57 by session b4579adb-7612-4188-bb9c-bc6849aee05a
+- Resumed by session 3f747173-3ee0-426a-824f-110a670cc194 at 2026-12-02 18:56
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-10/
+

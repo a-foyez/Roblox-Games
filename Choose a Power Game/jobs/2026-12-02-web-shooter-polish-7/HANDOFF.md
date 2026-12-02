@@ -27,6 +27,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
+Closed at hand-off #3, continued in jobs/2026-12-02-web-shooter-polish-8/
 Cocoon, Z alternation, round/square bands and wrist position all accepted by the user (F12, F13, F15, F15b). The user's "final change", first-person web lines and arms, is built and saved (F16, place v203), not seen in play yet.
 
 ## Route so far
@@ -80,3 +81,5 @@ None
 - Hand-off #1 saved 2026-12-02 18:27 by session d6e779a9-123f-4542-a0d3-a7c2e290367a
 - Resumed by session 9711d361-b3ea-4c7d-ac57-fd68ee796150 at 2026-12-02 18:28
 - Hand-off #2 saved 2026-12-02 18:42 by session 9711d361-b3ea-4c7d-ac57-fd68ee796150
+- Resumed by session fe3692d0-0a48-405a-ac21-fec75f0b3f05 at 2026-12-02 18:35
+- Closed, continued in jobs/2026-12-02-web-shooter-polish-8/

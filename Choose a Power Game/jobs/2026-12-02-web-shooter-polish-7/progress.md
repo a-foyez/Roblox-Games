@@ -10,3 +10,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-02 18:40 — Built F16 (beams out of the character, arms shown while posed in first person), place v203.
 - 2026-12-02 18:41 — Hand-off #2 started
 - 2026-12-02 18:42 — Hand-off #2 saved
+- 2026-12-02 18:36 — Resumed by session fe3692d0-0a48-405a-ac21-fec75f0b3f05. User retest of F16: lines show; arms do NOT show in first person (only web shooters, "glitchy"); left arm stuck pointing after a Z swing.
+- 2026-12-02 18:38 — Fixed the stuck arm (F17), place v204. First-person arms still open (F18 LEAD).
+- 2026-12-02 18:39 — Hand-off #3 started; closing this job, continued in jobs/2026-12-02-web-shooter-polish-8/

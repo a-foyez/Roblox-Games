@@ -37,6 +37,7 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
+CLOSED 2026-12-03 20:10 at the user's request: "can you close the jobs for now, ill reopen or make a new one if the X issue persists. the other mechanics are good". F27 (friend's X) left open, no retest done; the [WebX] trace is still in the place (v231) so a reopened job can use it straight away, or delete it per methods.md step 4. Earlier status:
 Cocoon, alternation, bands, wrist, first-person lines and arm, C swing accepted. Z removed (v210, not retested). F27: friend owned the web power yet tapping X at a player did nothing. No code reason found, so v212 adds a temporary [WebX] trace (F29, D7) on client and server. C swing now catches the nearest edge when aimed into the sky (F30, D8, built and math-checked, not playtested). Place saved v231. Waiting on a two-player retest.
 
 ## Route so far
@@ -94,3 +95,5 @@ None.
 - Resumed by session 8286236f-c873-424b-90e5-68b5e03d85b8 at 2026-12-02 20:09
 - Resumed by session 2515061f-abc2-46f9-9d55-240fa2092ace at 2026-12-03 20:00 (new request F30, not a resume of the retest)
 - Hand-off #2 saved 2026-12-03 20:04 by session 2515061f-abc2-46f9-9d55-240fa2092ace
+- Resumed by session ad533145-5609-43c2-8c02-3d2748860aa1 at 2026-12-03 20:05
+- Closed 2026-12-03 20:10 by session ad533145-5609-43c2-8c02-3d2748860aa1 (user request; F27 open)

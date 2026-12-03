@@ -9,3 +9,5 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-03 20:00 — Session 2515061f: user asked "for the web shooters, can you make it target the closest edge the player is looking at if theyre looking into space". Added edgeAim to WebClient (C swing fallback, F30), compile + edge math checked in Edit, lesson added, saved v231.
 - 2026-12-03 20:03 — Hand-off #2 started
 - 2026-12-03 20:04 — Hand-off #2 saved
+- 2026-12-03 20:05 — Resumed by session ad533145; F29/F30 re-checked in Studio, waiting on user retest
+- 2026-12-03 20:10 — Job closed at user request (other mechanics good; X issue F27 to be reopened if it persists)

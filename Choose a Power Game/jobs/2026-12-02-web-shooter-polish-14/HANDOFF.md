@@ -1,4 +1,4 @@
-﻿# Hand-off: web-shooter polish 14 (friend owned web power, X did nothing; [WebX] trace added v212, waiting on two-player retest)
+﻿# Hand-off: web-shooter polish 14 (friend owned web power, X did nothing; [WebX] trace added v212, waiting on two-player retest; C swing edge aim added v231)
 
 ## Goal
 You must patch the existing script with these EXACT technical implementations. Do not take shortcuts:
@@ -24,6 +24,8 @@ Source: user message 2026-12-02 ~19:15.
 "yes C works, remove Z as a keybind. and my friend was in a team playtest with me"
 Source: user message 2026-12-02 ~19:50. Friend's X: "Nothing happened" (no web at all), user message ~19:55.
 User answer 2026-12-02 ~20:05: friend owned the web power ("Yes, they owned it").
+"for the web shooters, can you make it target the closest edge the player is looking at if theyre looking into space"
+Source: user message 2026-12-03 ~20:00 (done as F30, not playtested).
 Carried over from jobs/2026-12-02-web-shooter-polish-13/ (closed at hand-off #3), and -12 before it.
 
 ## Done when
@@ -35,36 +37,38 @@ Do not take shortcuts.
 Source: same message.
 
 ## Status
-Cocoon, alternation, bands, wrist, first-person lines and arm, C swing accepted. Z removed (v210, not retested). F27: friend owned the web power yet tapping X at a player did nothing. No code reason found, so v212 adds a temporary [WebX] trace (F29, D7) on client and server. Place saved v212. Waiting on a two-player retest.
+Cocoon, alternation, bands, wrist, first-person lines and arm, C swing accepted. Z removed (v210, not retested). F27: friend owned the web power yet tapping X at a player did nothing. No code reason found, so v212 adds a temporary [WebX] trace (F29, D7) on client and server. C swing now catches the nearest edge when aimed into the sky (F30, D8, built and math-checked, not playtested). Place saved v231. Waiting on a two-player retest.
 
 ## Route so far
 1. Old jobs: arm aim, alternation, cocoon, round bands, first-person arm accepted (F23, D4).
 2. F25: Shift+Z never reaches the game; D5 added C, D6 removed Z (v210).
 3. F27: X tap path has no per-player code; user confirmed the friend owned the power.
 4. D7/F29: temporary [WebX] warns added (v212); F28 comment fixed.
+5. F30/D8: C swing edge aim (WebClient edgeAim), saved v231.
 
 ## Next action
 1. Ask the user for a Team Test: friend in the arena taps X at a player with F9 open (Client tab); the user checks the Server tab. Ask them to copy every line starting [WebX] and say whether C worked for the friend.
 2. Read the trace with methods.md "Read the [WebX] trace" and fix the gate it names.
 3. Remove all [WebX] warns and whyNot, compile-check, save.
-4. Retest: friend's X wraps; C swings while sprinting; Z does nothing; releasing C drops both arms (F17).
+4. Retest: aim C into the sky just past a roof or wall edge: the web should catch that edge; aiming at open sky with nothing within 30 deg does nothing. Friend's X wraps; C swings while sprinting; Z does nothing; releasing C drops both arms (F17).
 
 ## Read first
-- jobs/2026-12-02-web-shooter-polish-14/findings.md (F21, F27, F29)
+- jobs/2026-12-02-web-shooter-polish-14/findings.md (F21, F27, F29, F30)
 - jobs/2026-12-02-web-shooter-polish-14/methods.md ("Read the [WebX] trace" only)
 
 ## Leads to re-check
 - F27: the [WebX] trace output from the friend's retest decides the cause.
 - F29: confirm with script_grep "WebX" that the 6 warns + whyNot are still in v212 before the retest.
+- F30: playtest feel not checked; user retest decides whether 30 deg is too wide or narrow (EDGE_MAX in WebClient).
 
 ## Results to reuse
 - F21 code map (v212). F27 gate list. F29 trace and how to read it (methods.md).
 
 ## Waiting on me
-- User: two-player retest with F9 open and the [WebX] lines copied back; did C work for the friend.
+- User: two-player retest with F9 open and the [WebX] lines copied back; did C work for the friend; does C catch edges when aimed into the sky.
 
 ## Don't redo
-Everything accepted in Status. F25 tracing. D5/D6. F27 code reads of tap/hold paths client and server, and the grep for other X binds (none).
+Everything accepted in Status. F25 tracing. D5/D6. F30 edgeAim build and Edit math check. F27 code reads of tap/hold paths client and server, and the grep for other X binds (none).
 
 ## Gotchas
 - In a playtest X/C do nothing in the lobby unless the player has attribute InTestArena = true (CanFight).
@@ -76,7 +80,7 @@ Everything accepted in Status. F25 tracing. D5/D6. F27 code reads of tap/hold pa
 - A fresh chat on resume is ~50% context full; one unit of work per chat. Read WebClient in ranges only.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v212 (Team Create). Studio is in Edit.
+- Place saved in Studio: yes, v231 (Team Create). Studio is in Edit.
 - Rojo in sync: not used
 - .blend files: none touched
 - Only in Studio (not in this folder): all script and model changes, including the temporary [WebX] trace.
@@ -87,3 +91,6 @@ None.
 ## Chain so far
 - Started by session 94c94ef7-7e59-45b2-bed6-a0a9d7919128 at 2026-12-02 20:07 (carried over from jobs/2026-12-02-web-shooter-polish-13/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-02 20:08 by session 94c94ef7-7e59-45b2-bed6-a0a9d7919128
+- Resumed by session 8286236f-c873-424b-90e5-68b5e03d85b8 at 2026-12-02 20:09
+- Resumed by session 2515061f-abc2-46f9-9d55-240fa2092ace at 2026-12-03 20:00 (new request F30, not a resume of the retest)
+- Hand-off #2 saved 2026-12-03 20:04 by session 2515061f-abc2-46f9-9d55-240fa2092ace

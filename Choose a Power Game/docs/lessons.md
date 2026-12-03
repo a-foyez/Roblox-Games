@@ -11,6 +11,7 @@ correct something you made. Update a rule instead of adding a near-copy. Keep th
 - Keys taken: Q dash, E LaserEyes (hold), F Teleport, R Ballista, T Beast, G Mirage, C/X WebShooter (C swing, replaced Z for Shift+Z ghosting; + gamepad L1/R1), LeftShift sprint, A/D dodge, LMB sword. Keys must be unique: the test arena stacks powers. (web-shooter F5)
 - Draft offers every Registry power; AbilityService.Equip/Describe index `Registry.Powers[id]` with no nil check, so only pass real ids. Unfinished powers set NerfsPending = true. (power-draft F5, F9)
 - Arenas: TableManager clones a template to `pivot + (0, 10000, slot * 50000)` in `workspace.Arenas` and destroys it after the match. (custom-arenas F9)
+- Test maps (terminal MAPS list): TestArena clones one shared copy per map at `pivot + (0, 10000, -index * 50000)` (negative Z, never clashing with match slots), named `Test_<map>`, destroyed when the last player leaves it; any return to the pad (death, Apply, Reset) frees it. Map picks reuse `Remotes.TestTeleport` with a string. (user 2026-12-03)
 - Lethal hits set Health = 1 and end the round; MatchInstance polls fighters every 0.2 s. A KillZone only needs Health = 0. (melee-combat D4, F4)
 - Client UI reads table attributes; no server-to-client state remote. (table-lobby D1)
 - `workspace.StreamingEnabled = true`. (test-arena-terminal F7)

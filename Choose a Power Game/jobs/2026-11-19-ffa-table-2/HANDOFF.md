@@ -15,7 +15,7 @@ None given. Carried over from jobs/2026-11-19-table-lobby/: Do not build the sup
 Source: user message (pasted), 2026-11-19 ~22:30
 
 ## Status
-Done. All features built and confirmed by the user, including the hidden overhead health bar (F8).
+CLOSED 2026-12-03 20:12 at the user's request. Done. All features built and confirmed by the user, including the hidden overhead health bar (F8).
 
 ## Route so far
 1. Part 1 (jobs/2026-11-19-ffa-table/): Table3, 2-4 player TableManager/MatchInstance/TableClient, grass, hidden spawn, death animation, spectator mode (F1-F6).
@@ -65,3 +65,4 @@ None
 - Hand-off #1 saved 2026-11-19 23:35 by session 75757495-6f14-43e6-87a3-a7844a9a4502
 - Resumed by session 0eb94565-c48c-40d4-8869-902cdc35c417 at 2026-11-19 23:36
 - Hand-off #2 saved 2026-11-19 23:45 by session 0eb94565-c48c-40d4-8869-902cdc35c417
+- Closed 2026-12-03 20:12 by session ad533145-5609-43c2-8c02-3d2748860aa1 (user request)

@@ -8,3 +8,4 @@
 - 2026-12-03 20:20 — User change: map click only selects (highlight like powers), Apply teleports; Apply/Reset moved below MAPS. Compile-checked, saved v233
 - 2026-12-03 20:21 — Hand-off #2 started
 - 2026-12-03 20:22 — Hand-off #2 saved
+- 2026-12-03 20:24 — Job closed at user request (v233 playtest not done)

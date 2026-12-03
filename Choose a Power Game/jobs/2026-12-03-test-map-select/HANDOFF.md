@@ -13,7 +13,7 @@ None
 Source: user message, 2026-12-03 20:08
 
 ## Status
-Built and saved (place v233), including the user's change from 20:19: "it should only teleport you once you click apply. move the apply and reset button below the map selection aswell. and when you click a map it should have the same highlight as the other selections". It compiles. Waiting on the user's playtest (solo and 2 players).
+CLOSED 2026-12-03 20:24 at the user's request: "its fine close the job". The v233 playtest was not done. Earlier status: Built and saved (place v233), including the user's change from 20:19: "it should only teleport you once you click apply. move the apply and reset button below the map selection aswell. and when you click a map it should have the same highlight as the other selections". It compiles. Waiting on the user's playtest (solo and 2 players).
 
 ## Route so far
 1. Found terminal UI (TestArenaClient) and server (TestArena); see findings: F1.
@@ -57,3 +57,5 @@ None
 - Hand-off #1 saved 2026-12-03 20:16 by session b8493621-16cc-45ff-a3e6-a2ecb62483b6
 - Resumed by session 5f565a72-d58a-4b00-aeea-df1f74a3dd71 at 2026-12-03 20:18
 - Hand-off #2 saved 2026-12-03 20:22 by session 5f565a72-d58a-4b00-aeea-df1f74a3dd71
+- Resumed by session cbed92b3-d6b3-4584-b1eb-f9e1529b869a at 2026-12-03 20:24
+- Closed 2026-12-03 20:24 by session cbed92b3-d6b3-4584-b1eb-f9e1529b869a (user request; v233 playtest not done)

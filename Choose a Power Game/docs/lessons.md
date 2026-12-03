@@ -40,10 +40,13 @@ correct something you made. Update a rule instead of adding a near-copy. Keep th
 - Before changing a config number, grep the config's self-check asserts for it: CombatConfig asserted WEB.Gap > 0, so Gap = 0 broke every require. (web power, 2026-12-02)
 - When raising a range, check everything tied to distance still works at the new range (the pull's 0.3 s yank cap moved a 300-stud target ~21 studs). (web power, 2026-12-02)
 - Every VFX instance (Beam, Attachment, anchor part) also goes to Debris with a max life, so a missed cleanup or a dropped "release" message can never leave it in the world; send "release"-type messages before other early returns. (user report 2026-12-02: permanent webs)
+- Never sanity-check a position against the world origin (`pos.Magnitude < 1e5`): arenas and test maps sit 50,000-350,000 studs out, so the laser silently dropped every aim update on all maps but Beach ("locks onto a random spot" on MoonBase). Check distance from the player's root instead. (user 2026-12-03, laser eyes)
 - Place props on uneven terrain by raycasting down to the real surface, not at a planned height; check big models' scale against the area. (custom-arenas F13: floating trees)
 - Clamp geometry that depends on the map (e.g. rope length vs anchor height) so edge cases don't put arcs underground. (web-shooter F35)
 - Camera-relative movement for dodges/aim, not character facing: default camera turns the character. (melee-combat D2)
 - One uploaded asset per thing: record ids in findings and never re-upload; ask before any upload. (web-shooter F15, F19)
+
+- "N dps" from the user may mean the damage number shown per hit, not per second: for tick-based powers ask, naming the tick rate and the resulting per-second total. (user 2026-12-03: laser "15dps" meant 15 per tick)
 
 ## Testing
 

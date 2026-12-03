@@ -17,7 +17,7 @@ None stated.
 Source: user message, 2026-12-03 21:30
 
 ## Status
-All four changes made in Studio and saved (place v246). Awaiting the user's playtest.
+Closed 2026-12-03 22:35 at the user's request ("close the job no need to handoff"). User confirmed all four changes work; later tweaks (first-person beam from top of screen, impact fire ~25% smaller) are in and saved by the user, not playtested.
 
 ## Route so far
 1. Found the moon-map cause: the server's aim check rejected points far from the world origin (see findings: F1).
@@ -46,10 +46,10 @@ The four edits above; compile and Edit-mode Start/Update/Stop checks passed (met
 
 ## Gotchas
 - ParticleEmitters don't show in MCP captures: the user must judge flames.
-- First-person beam start is cam.CFrame * (0, -0.9, 0.2), not the head (F3).
+- First-person beam start is cam.CFrame * (0, 0.9, 0.2) (top of screen), not the head (F3).
 
 ## Studio/Blender state
-- Place saved in Studio: yes, 2026-12-03 22:06, version 246
+- Place saved in Studio: yes, 2026-12-03 ~22:35 by the user (Ctrl+S after MCP save hit Roblox HTTP 500)
 - Rojo in sync: not used
 - .blend files: none
 - Only in Studio (not in this folder): all script changes (AbilityService, LaserFx)
@@ -60,3 +60,5 @@ None
 ## Chain so far
 - Started by session 7e3162f8-09b2-403b-bb00-d42e5472c326 at 2026-12-03 21:30
 - Hand-off #1 saved 2026-12-03 22:08 by session 7e3162f8-09b2-403b-bb00-d42e5472c326
+- Resumed by session 2367a56f-080a-46e9-b42c-4c439ba0f58b at 2026-12-03 22:14
+- Closed 2026-12-03 22:35 by session 2367a56f-080a-46e9-b42c-4c439ba0f58b (user request)

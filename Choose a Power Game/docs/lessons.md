@@ -47,6 +47,8 @@ correct something you made. Update a rule instead of adding a near-copy. Keep th
 - One uploaded asset per thing: record ids in findings and never re-upload; ask before any upload. (web-shooter F15, F19)
 
 - "N dps" from the user may mean the damage number shown per hit, not per second: for tick-based powers ask, naming the tick rate and the resulting per-second total. (user 2026-12-03: laser "15dps" meant 15 per tick)
+- First-person eye beams start just above the camera (`cam.CFrame * CFrame.new(0, 0.9, 0.2)`) so they run from the top of the screen to the aim; starting below read wrong to the user. (user 2026-12-03, laser eyes)
+- MCP save_place can fail with "Server Save Failure ... HTTP 500 Unknown Error" (Roblox-side, see get_console_output): don't loop retries; ask the user to Ctrl+S a bit later. (2026-12-03, laser eyes)
 
 ## Testing
 

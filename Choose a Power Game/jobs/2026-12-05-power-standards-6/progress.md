@@ -9,3 +9,5 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-05 18:24 — Blender MCP not reachable (localhost:9876); web-shooter notes hold no build steps, so the .blend must be opened
 - 2026-12-05 18:24 — Hand-off #2 started (50% checkpoint)
 - 2026-12-05 18:25 — Hand-off #2 saved
+- 2026-12-05 18:26 — Resumed by session 4a9ee917-7fdf-4117-979f-444f51e3c08a; F1 unchanged; Blender still not reachable
+- 2026-12-05 18:30 — Section 8 checklist written; section 6 build method written from the FBX header (grep -a) and F8; to-do note removed. Job done.

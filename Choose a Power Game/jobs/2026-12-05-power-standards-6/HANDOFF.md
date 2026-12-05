@@ -23,7 +23,7 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-docs/power-standards.md: sections 1-7 done except the Blender build method line in section 6 (F19 settled and fixed). Left: Blender build method (needs Blender open, F20), section 8 checklist.
+Done 2026-12-05 18:30: docs/power-standards.md sections 1-8 complete. Section 6 build method came from the FBX header, not the .blend (Blender closed): modifier stacks still unknown.
 
 ## Route so far
 1. Old jobs: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
@@ -76,3 +76,4 @@ None
 - Hand-off #1 saved 2026-12-05 18:24 by session 69cf8e4e-a64c-4b47-9a5c-2c676ecd95c0
 - Resumed by session 96c7f4da-0cd5-46ed-9b50-83f9aad5463d at 2026-12-05 18:24
 - Hand-off #2 saved 2026-12-05 18:25 by session 96c7f4da-0cd5-46ed-9b50-83f9aad5463d
+- Resumed by session 4a9ee917-7fdf-4117-979f-444f51e3c08a at 2026-12-05 18:26

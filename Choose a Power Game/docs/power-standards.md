@@ -1,7 +1,6 @@
 # Power standards: how every power in "Choose a Power, GET NERFED!" is built
 
 Rules to follow when building a new power. Learned from the live place (job jobs/2026-12-05-power-standards/).
-Sections marked TODO are filled as later script groups are read.
 
 ## 1 Code structure (one power = 4 pieces)
 
@@ -294,8 +293,21 @@ From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) an
 - Numbers are the user's (Mahfuz's) call: record each change with the old value in a comment.
 
 ## 6 Models and Blender
-Source: execute_luau inspection of all 14 ReplicatedStorage power models, 2026-12-05. Blender build method: TODO
-(WebShooter.blend, next chat).
+Source: execute_luau inspection of all 14 ReplicatedStorage power models, 2026-12-05; build method from
+jobs/2026-12-01-web-shooter (HANDOFF Goal, WebShooter.fbx header). The .blend itself was not opened (Blender closed):
+modifier stacks and modelling steps are unknown.
+
+Blender build method (as far as the files show):
+- Blender 5.x, binary FBX via the stock exporter ("Blender (stable FBX IO)"), one `.blend` + `.fbx` per power, plus
+  renders (`render_v1.png`, `top.png`, `bottom.png`) for a look check before import. Keep them in the job's `assets/`.
+- **One object per material zone**, each with one material named by its colour/role (web-shooter: objects
+  `WS_Cuff/Plates/Metal/Core`, materials `WS_Charcoal/Crimson/Silver/CyanCore`); in Studio each object becomes one
+  MeshPart, renamed `<Group>_<Zone>_<HEX>`.
+- Every object UV-unwrapped (`UVMap`) with smoothing exported, transforms applied; ~2,000 tris for a wearable
+  (web-shooter 2,104 tris, 4 objects).
+- "Quality-First Directive" (the prompt the user drove it with): custom meshes, never stacked primitives; PBR-ready
+  material zones; Neon/SurfaceAppearance only for accents; render-check in Blender, then in Studio on an R15 rig.
+- Studio import: upload the FBX (asset id recorded in the job), keep it anchored in ReplicatedStorage (rules below).
 
 What every existing model has in common:
 - **All custom MeshParts from Blender, no Roblox primitives.** The only Parts are the old primitive web-shooter
@@ -355,4 +367,52 @@ What every existing model has in common:
 | Laser Eyes (B; id LaserEyes, no module, Hold) | "start", aim Vector3 ~10/s (camera centre, 160), "stop" | `e.beam`; `Combat.drainBy` Drain/s; Heartbeat loop: after LASER_CHARGE 0.45 s, every LASER_TICK 0.1 s ray from head*EYE_OFFSET, range 120, LASER_HIT 15 (150/s); `Combat.threat` so a Guardian blocks; `Combat.from` = eyes; FireAllClients("Laser", who, endPos, hitSurface) feeds LaserFx; ends at 0 stamina; `laserNerf` stub (CrossEyed, NearSighted, Overheating) | LASER: Drain 1; tick numbers are locals in AbilityService (exception to "all numbers in CombatConfig") |
 
 ## 8 New-power checklist
-TODO (group E).
+Tick every line before calling a power done. Section numbers point at the rule.
+
+Registry and numbers (1, 3, 5)
+- [ ] `AbilityRegistry.Powers.<Id>`: Id = key, Name, plain Description with input + cost + key numbers, Rarity
+      C-SS matched to the table in 5, `Cooldown = 0`, an unused `Key` (none if passive), `NerfsPending = true`,
+      `OnApply` stamping `<Name>Power` only; comment line + `(Mahfuz, <date>)`.
+- [ ] `CombatConfig.<NAME>`: every number, units in comments, shared formulas as functions, asserts at the bottom
+      (Cost <= STAMINA_MAX, DPS caps).
+- [ ] Power level fits its rarity and has visible counterplay (charge, tell, drain, cancel, overheat).
+
+Server module (2, 3)
+- [ ] `ServerScriptService.<Name>`, `--!strict`, header comment (what, date, what the client may send, broadcasts,
+      attributes, `Numbers: CombatConfig.<NAME>`).
+- [ ] Every msg validated: typeof, NaN, distance from the root, client positions only within Reach/Slack; server
+      recasts rays.
+- [ ] Use gate: `<Name>Power`, not Ragdoll, alive, WalkSpeed > 0, not in safe zone; Gap pattern; stamina spent last
+      (`Combat.spend` / `drainBy` + KICK); `Combat.onAttack` run.
+- [ ] Damage only through the passed `hit`; `Combat.from` / `Combat.threat` for ranged; mates and safe zone skipped;
+      per-victim `task.spawn`/`pcall`; delayed hits re-check the target.
+- [ ] Per-player state cleared on PlayerRemoving; `X.clear(player)` for anything outliving the character; every phase
+      has a timeout; `X.debug()` read-out.
+- [ ] AbilityService: one `require`, one `Actions.<Id>` entry, `init` if it acts later, `clear` in Unequip.
+- [ ] Own RemoteEvent only for fast streams, rate-limited (releases always pass).
+
+Client (2, 4)
+- [ ] `StarterPlayerScripts.<Name>Client`: acts only while `Equipped == <Id>`; LMB bound at priority 3000 returning
+      Sink, unbound otherwise; keys via one InputBegan that skips gameProcessed.
+- [ ] Never decides outcomes; applies server-approved movement to its own character only.
+- [ ] `PowerBar.COST` entry.
+
+VFX and audio (4)
+- [ ] `<Name>Fx` module or client-side effects, local-only runtime parts, non-colliding, out of the character,
+      double cleanup (Debris + state Stop on `char.Destroying`).
+- [ ] One signature colour matching the model's accent; white core + coloured glow; Quad Out tweens 0.12-0.45 s;
+      impact layers; bursts with `Rate = 0` + `:Emit`.
+- [ ] `SOUND` table + `sound()` helper, pitch jitter, low volumes, ids commented with source/date; FAR cull;
+      shake honours `NoShake`; FOV restores the lens another script set.
+- [ ] Body clips baked into `MoveAnims` as `<Power><Action>` (never hand-edit), start/end at rest.
+
+Model (6)
+- [ ] Custom Blender MeshParts only, one flat colour per zone, named `<Group>_<Zone>_<HEX>` (R15 limb or moving group).
+- [ ] Zone budget (10-25 prop, 50-75 body/NPC, 2-9 FX), dark-base palette + one accent, Neon only for glow (Plastic
+      if the client toggles it), scale checked beside an R15 rig.
+- [ ] Stored in ReplicatedStorage anchored, no PrimaryPart/welds/effects; code welds and animates at run time.
+
+Nerfs and tests (5, 3)
+- [ ] No nerfs built unless asked; `NerfsPending = true`.
+- [ ] Self-checks pass at load (asserts for pure maths, warns for Config checks in AbilityService-required modules);
+      play-tested in TestMode against dummies.

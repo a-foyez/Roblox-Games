@@ -200,7 +200,7 @@ Rules:
 
 ## 4 VFX and audio
 From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) and the clients' sound helpers
-(TeslaClient read as the sample). Still to do: input (ContextActionService/UserInputService), Highlight, LoadAnimation.
+(TeslaClient read as the sample), plus greps for input and animation across all clients.
 
 - Where: a `ReplicatedStorage.<Name>Fx` ModuleScript (`--!strict`) with a short API (`Start/Update/Stop`,
   `Play(char, from, to, move?)`, `muzzle/line/splat`), called from the power's client on server broadcasts. It runs
@@ -255,6 +255,21 @@ From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) an
 - Neon line helpers: a beam or bolt is a thin Neon core Part plus a 2.5x wider glow Part at Transparency 0.6
   (Tesla `jagged()` builds lightning from such segments with sideways jitter); `task.delay(life, p.Destroy, p)`.
 - Other players' moves arrive by the server relay (`Remotes.MoveFx`, MoveFxRelay) and go through `MoveFx.remote(char, kind)`.
+- Input: keys go through one `UserInputService.InputBegan` handler per client that returns on `gameProcessed`.
+  The left click is taken only while the power is equipped: on `CharacterAdded` and on the character's `Equipped`
+  attribute change, `ContextActionService:BindActionAtPriority("<Name><Verb>", fn, false, 3000,
+  Enum.UserInputType.MouseButton1)` returning `Sink` (so MeleeController's punch does not fire), else `UnbindAction`
+  (ShuttleClient 485-507; same in Ballista, Beast, Turret, ComboBoxer, Shield, Shockwave, Missile). Blocking keys while
+  airborne or stunned uses the same call on Space/Q (MissileAir, ShockwaveStunned).
+- Body animation: no Animation assets for powers. Clips are baked in Blender (`build_moves.py bake()` +
+  `pack_moves.js`, not in this repo) into `ReplicatedStorage.MoveAnims` (BUILT FILE, never edit by hand: 60 fps,
+  per-joint quaternion x,y,z, optional RootPos, `Loop`). Clients play them with `MoveFx.clip(char, name)`,
+  `MoveFx.loop(char, name|nil, speed?)` and `MoveFx.letGo(char, name)`; names are `<Power><Action>` (WolfClawL,
+  ShieldThrust, MissileHover). MoveFx self-check: every clip starts and ends at rest (or its power's stance), loops end
+  where they start, every clip has a PRIORITY. Prop clips (Turret Deploy/Fire/Overheat/PackAway, Tesla) are in
+  `MoveAnims.Props.<Power>` and posed locally from the model's `State`/`StateAt` attributes (server time).
+  `LoadAnimation` is used only by Animate, MeleeController, TeleportFx, TestDummies and Mirage's clone NPCs.
+- Highlights: none made with `Instance.new("Highlight")` in power code except as described above for character fades.
 
 ## 5 Balance and nerfs
 

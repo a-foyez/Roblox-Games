@@ -23,32 +23,32 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-docs/power-standards.md: sections 1-3, 5, 7 done; section 4 nearly done (FX modules, MoveFx, audio, shake, rules). Left: input/Highlight/anim grep for section 4, models (section 6), checklist (section 8).
+docs/power-standards.md: sections 1-5 and 7 done. Left: models (section 6), checklist (section 8).
 
 ## Route so far
 1. Old jobs: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
 2. Group B (all server modules) into sections 3 and 7 (F10-F14).
-3. Group C: LaserFx, TeleportFx, WebFx (F15); MoveFx + client sounds (F16) into section 4.
+3. Group C: LaserFx, TeleportFx, WebFx (F15); MoveFx + client sounds (F16); input + baked animation clips (F17): section 4 done.
 
 ## Next action
-Get the Studio id with list_roblox_studios. Finish section 4 with greps only: "ContextActionService", "UserInputService.InputBegan", "Highlight", "LoadAnimation", "MoveAnims.Props" across clients; read short ranges only where a pattern needs it, then drop the "Still to do" line at the top of section 4. Then group D: methods "Inspect a power model" for the 14 models in F5 (one execute_luau per 3-4 models), write section 6; then WebShooter.blend (methods). Hand off after ~2,500 lines read.
+Get the Studio id with list_roblox_studios. Group D: methods "Inspect a power model" for the 14 models in F5 (one execute_luau per 3-4 models, return one compact string, no screenshots unless needed), write section 6 as you go; then WebShooter.blend (methods) into section 6; then section 8 checklist from sections 1-7. Hand off at the next checkpoint.
 
 ## Read first
-1. docs/power-standards.md section 4 (sections 1-3, 5, 7 only if needed)
-2. jobs/2026-12-05-power-standards-4/findings.md
-3. jobs/2026-12-05-power-standards-4/methods.md
+1. jobs/2026-12-05-power-standards-5/findings.md (F5, F6, F8, D3)
+2. jobs/2026-12-05-power-standards-4/methods.md ("Inspect a power model", "Inspect the web-shooter .blend")
+3. docs/power-standards.md section 6 heading only (lines ~295-300)
 
 ## Leads to re-check
-F1 (Studio id): re-run list_roblox_studios. F2-F5 (script list and models): re-run the line-count execute_luau only if a script path fails to read.
+F1 (Studio id): re-run list_roblox_studios. F5 (models): the inspect script lists them; re-count only if a path fails.
 
 ## Results to reuse
-docs/power-standards.md sections 1-3, 5, 7 and section 4 part 1.
+docs/power-standards.md sections 1-5 and 7.
 
 ## Waiting on me
 None
 
 ## Don't redo
-Inventory (F2-F5). Groups A, B, Laser/Teleport rows (F9-F14). LaserFx, TeleportFx, WebFx, MoveFx sounds/shake/rules, TeslaClient sound helper (F15-F16). Their content is in docs/power-standards.md.
+Inventory (F2-F5). Groups A, B, Laser/Teleport rows (F9-F14). LaserFx, TeleportFx, WebFx, MoveFx sounds/shake/rules, TeslaClient sound helper (F15-F16). Input/animation greps (F17). Their content is in docs/power-standards.md.
 
 ## Gotchas
 - Bash: no backslash line continuations; the stay-in-project hook blocks sed address ranges: use Grep or line numbers. Multi-step node code goes in a .js file in the job folder. No Python.
@@ -69,3 +69,5 @@ None
 ## Chain so far
 - Started by session e01e9c59-01c7-44df-a565-3bf1b8787b70 at 2026-12-05 18:20 (continues jobs/2026-12-05-power-standards-4/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-05 18:20 by session e01e9c59-01c7-44df-a565-3bf1b8787b70
+- Resumed by session 99243a7b-ffc4-44f2-bbc8-735427651646 at 2026-12-05 18:20
+- Hand-off #2 saved 2026-12-05 18:20 by session 99243a7b-ffc4-44f2-bbc8-735427651646

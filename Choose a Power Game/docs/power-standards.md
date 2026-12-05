@@ -115,6 +115,43 @@ Rules:
   exactly what the client may send, every broadcast message and attribute, and `Numbers: CombatConfig.<NAME>`.
 - Stun: character attribute `Stunned` blocks punches and powers. Ragdoll: `Ragdoll` attribute / `Combat.throw`.
 - Player health 800 (`C.PLAYER_HEALTH`); plain punch 20, every 3rd hit 40.
+- `init` for things that act later (traps, structures, passive loops): `X.init(hitFor, inSafe)` where `hitFor(player)`
+  returns that player's hit rule or nil (may not fight now). Placed things keep the hit rule from placing time and call
+  `hit(body, dmg, true)` (true = a structure: still lands while its owner is knocked out). Clear them in `X.clear`.
+- Placing at the feet (BearTrap, Tesla): raycast down `HipHeight + root.Size.Y/2 + 2`, bodies filtered,
+  `RespectCanCollide = true` (zone boxes are not ground), refuse if no hit or `Normal.Y < 0.7`; refuse within
+  `SPACING = 6` studs of another one with `FireClient(player, "<Name>", "tooClose")` before taking stamina. Face the
+  root's flat look. No count limit; they last until destroyed or the round ends.
+- Hidden from enemies: an armed trap is only a row in a server table (no instance), and "place" goes to the owner only
+  (`FireClient`). Never broadcast what enemies must not know (Missile's dive aim).
+- Structures with health (Tesla, like Guardian): a Model in its own workspace folder, attributes `Owner` (UserId),
+  `Origin`, `State`, `StateAt` (server time), `Heavy`; mesh parts cloned from the ReplicatedStorage template (their
+  `Rig`/`Offset` attributes); an invisible `HumanoidRootPart` hitbox and a `Head` for the health tag; a Humanoid
+  (`DisplayDistanceType None`, FallingDown and Ragdoll states disabled, WalkSpeed 0); a hidden `ForceField` while it
+  must not be hurt (Combat.deal refuses). Moving parts are drawn only by the client from `MoveAnims.Props.<Name>` clips;
+  the server times its states with the clips' `Length`. On `Died`: state "Destroyed", destroy after 1 s. Offer
+  `X.foes(attacker, isFoe)`, `X.strike(...)` and `X.push(...)` so other powers can target and hit it.
+- Holds and stuns: anchor the root, save `wasAnchored`, pin its CFrame and re-pin every 0.1 s (a `shortcut:` comment:
+  an exploiter could unanchor locally). Never touch a body with `PlatformStand` (knocked out) or one another hold owns
+  (`Trapped`). Attributes: `Trapped = true`, `Stunned = <server end time>` plus CollectionService tag "Stunned".
+  Reuse `Shockwave.stun(body, seconds)`; only players and test dummies are stunned, never summons.
+- Blocking: `table.insert(Combat.blockers, function(from, victim, amount): boolean ... end)`; judge by `from` (front arc:
+  Side/Up degrees). Side effects (stun, push) only when damage really landed: compare Health before and after the hit.
+- Pushing a body: `Guardian.push(body, vec)` first; a player gets `FireClient(p, "Knockback", vec)`; anything else gets
+  `AssemblyLinearVelocity += vec` if not anchored.
+- Client-owned flights (Shockwave leap, Missile): stamina is taken at the start message; the server keeps the timeline
+  (os.clock) and works out heights/times itself, never from the client. A client "land" spot is believed only within
+  `Reach` of the server's view and within what the physics could cover (Config formula x elapsed + Reach); else the
+  server's spot. Too-early landings wait (MIN_AIR, or half the flight time). Every phase has a `task.delay` timeout
+  that ends it ("fizzle": no damage, stamina stays spent) so a lost message never hangs it. A refused start sends
+  "fizzle" to the owner so their client stops flying. Drain powers pay a short `KICK` up front so a tap is never free.
+- Round area hits: query a box `2R x height x 2R` with `ComboBoxer.victims`, then skip roots whose flat distance is
+  more than `R + 1`.
+- Loops: one `RunService.Heartbeat` per module that adds dt and acts every `POLL`/`TICK` (0.05-0.1 s); build the
+  per-owner victim list once per tick. `Combat.plainNumber = true` around a hit that must never show a yellow critical.
+- Testing hooks: `X.debug()` returns a server-only read-out (counts, states) for play-test checks.
+- Powers live only while Equipped (Backfire shield) check `Equipped == "<Id>"` themselves; a hotbar swap keeps state,
+  `X.clear` (Unequip) drops it.
 
 ## 4 VFX and audio
 TODO (group C: clients, LaserFx, WebFx, TeleportFx, MoveFx).
@@ -154,7 +191,13 @@ TODO (group D).
 | Web-Shooters (B) | `{kind, point, side}` swing/zip/wrap/release | swing anchors to a surface; zip pulls a body (PullDamage, slow, yank); WrapHits shots in WrapWindow = cocoon | WEB |
 | The Beast (S) | "toggle", Vector3 claw | grows (ScaleTo), half damage taken, drain 7 st/s, Min stamina to start, claws after Time, box 10x12x16 | BEAST |
 
-TODO: BearTrap, Shield, Shockwave, Guardian, Tesla, Turret, Mirage, Missile (rest of group B); Laser/Teleport (in AbilityService).
+| Bear Trap (C) | nothing ("V") | trap at feet, Cost 30, seen by owner only; enemy/dummy on it: Damage 10 + held Hold s; lasts till round end | BEAR_TRAP |
+| Backfire / Hex Shield (B; id Shield) | "discharge" | while equipped blocks the front arc and stores the damage (Cap); discharge = Rolling Wall box Zone dealing the whole store for Cost; sprinting > ChargeSpeed bashes (Bash, push, Rebash) | SHIELD |
+| Shockwave (A) | "leap", `{kind="land", at}` | Cost 45 at leap; landing hits Radius 15 for Damage 80 and stuns 2 s whoever took damage | SHOCKWAVE + `C.shockwaveLeap(g)` |
+| Human Missile (A) | "launch", "stop", `{kind="dive"/"land", at}` | rise drains stamina (MaxHold); height h sets damage 20-500, radius and tier; hit while hovering cancels | MISSILE + `C.missileDamage/Radius/Reach/Tier(h)` |
+| Tesla (A) | nothing ("Z") | Cost 60; hidden coil (ForceField) rises when an enemy is in Range with a clear line, zaps the nearest Rate/s, sinks after SinkAfter; has Health | TESLA |
+
+TODO: Turret, Mirage, Guardian (rest of group B); Laser/Teleport (in AbilityService).
 
 ## 8 New-power checklist
 TODO (group E).

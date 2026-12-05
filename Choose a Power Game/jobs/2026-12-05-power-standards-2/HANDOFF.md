@@ -23,14 +23,15 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-Continues jobs/2026-12-05-power-standards/ (closed at its hand-off #3). docs/power-standards.md: sections 1-3, 5 done; section 7 has 6 of 16 powers (F10). Sections 4, 6, 8 not written.
+Continues jobs/2026-12-05-power-standards/ (closed at its hand-off #3). docs/power-standards.md: sections 1-3, 5 done; section 7 has 11 of 16 powers (F10, F11). Sections 4, 6, 8 not written.
 
 ## Route so far
 1. Old job: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
 2. This job: group B part 1 (Meditation, Shuttle, Ballista, ComboBoxer, WebShooter, Beast) into section 3 and section 7 (F10).
+3. Group B part 2 (BearTrap, Shield, Shockwave, Missile, Tesla) into section 3 and section 7 (F11).
 
 ## Next action
-Read the rest of group B with methods.md "Read a group": BearTrap 250, Shield 262, Shockwave 268, Missile 351, Tesla 424, Turret 479, Mirage 492, then skim Guardian 1017 last. Add their rows to section 7 (replace its "rest of group B" line) and only NEW patterns to section 3. Hand off after ~2,500 lines; the next hand-off is #2 of this folder.
+Read the rest of group B with methods.md "Read a group": Turret 479, Mirage 492, then skim Guardian 1017 (read in 2-3 ranges). Add their rows to section 7 (replace its line listing Turret, Mirage, Guardian as still to do) and only NEW patterns to section 3 (it is already long: check before adding). Then find Laser Eyes and Teleport inside AbilityService (script_grep "Laser"/"Teleport") for their rows. Then group C. Hand off after ~2,500 lines; the next hand-off is #3 of this folder, so it closes this folder and starts a new one.
 
 ## Read first
 1. docs/power-standards.md (do not re-read scripts already covered)
@@ -41,13 +42,13 @@ Read the rest of group B with methods.md "Read a group": BearTrap 250, Shield 26
 F2-F5 (script list and models): re-run the line-count execute_luau only if a script path fails to read.
 
 ## Results to reuse
-docs/power-standards.md sections 1-3, 5 and 7 (6 rows).
+docs/power-standards.md sections 1-3, 5 and 7 (11 rows).
 
 ## Waiting on me
 None
 
 ## Don't redo
-Inventory (F2-F5). Group A (F9) and group B part 1 (F10) scripts: their content is in docs/power-standards.md.
+Inventory (F2-F5). Group A (F9), group B part 1 (F10) and part 2 (F11) scripts: their content is in docs/power-standards.md.
 
 ## Gotchas
 - Bash: run from the project root with project-relative or literal paths; temp files go in the job folder (the hook blocks $TEMP and ../..; rm of $VAR/* is blocked). No Python: use node.
@@ -67,3 +68,5 @@ None
 ## Chain so far
 - Started by session e0f91018-b078-49f7-a551-84d7fc9fd52a at 2026-12-05 17:58 (continues jobs/2026-12-05-power-standards/)
 - Hand-off #1 saved 2026-12-05 17:58 by session e0f91018-b078-49f7-a551-84d7fc9fd52a
+- Resumed by session a285342c-129a-4e40-b2e7-9e35a17e1947 at 2026-12-05 17:58
+- Hand-off #2 saved 2026-12-05 18:11 by session a285342c-129a-4e40-b2e7-9e35a17e1947

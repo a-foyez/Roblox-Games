@@ -23,7 +23,7 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-Group A (core) read and written into docs/power-standards.md sections 1-3 and 5 (F9). Sections 4, 6, 7, 8 are not written yet.
+Closed at hand-off #3, continued in jobs/2026-12-05-power-standards-2/
 
 ## Route so far
 1. Read docs/lessons.md (F7) and web-shooter job notes on the Blender pipeline (F6, F8).
@@ -70,3 +70,5 @@ None
 - Hand-off #1 saved 2026-12-05 17:52 by session 097dc30c-c0c2-49b7-bf30-b959d3fa539c
 - Resumed by session 6ca6b3ab-76bb-4c37-b199-2a63c870c264 at 2026-12-05 17:53
 - Hand-off #2 saved 2026-12-05 17:51 by session 6ca6b3ab-76bb-4c37-b199-2a63c870c264
+- Resumed by session e0f91018-b078-49f7-a551-84d7fc9fd52a at 2026-12-05 17:52
+- Closed, continued in jobs/2026-12-05-power-standards-2/

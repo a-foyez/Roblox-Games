@@ -74,7 +74,45 @@ Rules:
 - Check `inSafeZone(pos)` before hurting or placing; skip teammates with `C.mates(a, b)`.
 - Hitboxes seen so far: server raycasts (laser, teleport), boxes in front of the root aimed by the camera's flat
   look (`C.punchBox`-style; Beast 10x12x16, Combo Boxer 10x8x12, Shield zone 8x8x20), radius around a landing
-  (Shockwave 15, Missile 12-30), line radius (Ballista 3). TODO: confirm patterns in group B.
+  (Shockwave 15, Missile 12-30), line radius (Ballista 3).
+- Box hitbox recipe (Beast, ComboBoxer): client sends a Vector3 look; server keeps only its flat part and refuses
+  `flat.Magnitude` outside 0.01-2 (also kills NaN); `box = CFrame.lookAlong(root.Position, dir) * CFrame.new(0,0,-Size.Z/2)`;
+  `GetPartBoundsInBox` with the owner filtered out; skip parts inside an `Accessory`; one entry per body; then a wall
+  ray from the root to each body's root (all bodies filtered, `RespectCanCollide = true`): walls stop it, bodies
+  don't shield each other. Reuse `ComboBoxer.victims(player, char, root, box, size, safe, origin?)`: it also skips
+  mates and rewinds targets by the attacker's ping (+0.1 s, max 0.25 s, at most 32 studs/s) so runners can be hit.
+- Target list: reuse `Ballista.bodies()` (players' characters, TestArena.Dummies, workspace Mirages, Guardians,
+  Teslas). Skip own summons by `Owner == userId` / `MirageOwner == userId`, a `State == "Hidden"` Tesla, and players
+  whose `Fighting`/`TestMode` is not true. `bodyOf(part)` walks up Models to the one with a Humanoid.
+- Line shots (Ballista): pierce bodies, stop at the first CanCollide surface, then everyone whose root is within
+  Radius of the line is a victim; no stuck-in prop on a surface with Transparency 1. Auto-aim (Shuttle): the server
+  picks the nearest living valid body in Range with a clear line; the client only clicks.
+- Per-victim damage: `task.spawn(hit, body, dmg)` or `pcall(hit, ...)` with a warn: one body's error must not spare
+  the rest. Shots and pulls check `Combat.blocked(from, body, 0)` (Guardian blade). Delayed damage (`task.delay`
+  for flight time) re-checks: target still parented, alive, not in the safe zone.
+- Use gate in every server module: the `<Name>Power` attribute is on the character; refuse if `Ragdoll`, Health <= 0,
+  `WalkSpeed <= 0` (knocked out/trapped), or the owner stands in the safe zone. Spend stamina only after every
+  check passes (no target = no cost). Then run `for _, fn in Combat.onAttack do fn(player) end` (enemy Guardian
+  queues the attacker, Mirage copies end, Meditation stops).
+- Gap pattern: `GAP_SLACK = 0.9`, refuse `now - last < Gap * GAP_SLACK`, then `last = math.max(now, last + Gap)`
+  (jitter absorbed once, never a faster stream). Spam guard for refused clicks: `TRY_GAP = 0.1`. Toggles: 0.5 s.
+  Use `os.clock()` for server-only timers; `workspace:GetServerTimeNow()` for anything stored in an attribute.
+- Per-player state: `{ [Player]: State }` with `character` inside; a different character means a fresh state.
+  Clear it in `Players.PlayerRemoving`. Per-body tables use weak keys (`__mode = "k"`).
+- Status effects are character attributes holding a server-time end (`WebSlowUntil`, `WebWrapUntil`, `Beast` = claws
+  ready time, `BoxCombo`/`BoxComboAt`, `Meditating`). Players' own clients enforce slows/roots; dummies (no client)
+  get Humanoid values set on the server and restored only if unchanged.
+- Moving a dummy: hold a `LinearVelocity` (MaxForce huge) for the travel time, then destroy it and brake
+  (`*= Vector3.new(0.15, 0.5, 0.15)`); a one-off velocity is eaten by ground friction. Players: send a message and
+  let their client move them.
+- Transformations (Beast): save the original scale/speed/jump, `ScaleTo` once (only on a real change: each call
+  writes the server's late position into the body), re-set speed/jump after it; restore only values still equal to
+  what we set (a knock-out's 0 stays). Run the watch loop inside `pcall` so the form always ends (drain set to 0).
+- Self-checks: pure maths may `assert` at module load (ComboBoxer combo maths); checks on CombatConfig values in a
+  module AbilityService requires should `warn`, not error, or every power stops (Shuttle).
+- Broadcast shape: `remote:FireAllClients("<Name>", ownerUserId, <verb or side>, ...)`; side "L"/"R" alternates per use.
+- Module header comment: what it is, `(Mahfuz, <date>)`, "AbilityService hands it ... once its own gate has passed",
+  exactly what the client may send, every broadcast message and attribute, and `Numbers: CombatConfig.<NAME>`.
 - Stun: character attribute `Stunned` blocks punches and powers. Ragdoll: `Ragdoll` attribute / `Combat.throw`.
 - Player health 800 (`C.PLAYER_HEALTH`); plain punch 20, every 3rd hit 40.
 
@@ -107,7 +145,16 @@ TODO (group C: clients, LaserFx, WebFx, TeleportFx, MoveFx).
 TODO (group D).
 
 ## 7 Per-power table
-TODO (filled from groups B-D).
+| Power (rarity) | Client sends | Server does | Numbers (CombatConfig) |
+|---|---|---|---|
+| Meditation (C, passive) | nothing | still for Delay s (server drift check, not MoveDirection) -> `Meditating`, heals Heal/s; any action ends it; hits don't | MEDITATION |
+| Shuttle (C) | "smash" | auto-targets nearest valid body in Range, homing; damage after Contact + flight | SHUTTLE: Damage 10, Cost 3, Gap |
+| Mana Ballista (S) | target Model | 70 st, 3 s charge above the head (Guardian threat), piercing line radius 3, 400 dmg; "charge"/"shot"/"cancel" | BALLISTA |
+| Combo Boxer (B) | Vector3 look | box 10x8x12, 30 x 1.3^combo, combo +1 if hit within Window of last hit; no stamina, Gap only | COMBO_BOXER |
+| Web-Shooters (B) | `{kind, point, side}` swing/zip/wrap/release | swing anchors to a surface; zip pulls a body (PullDamage, slow, yank); WrapHits shots in WrapWindow = cocoon | WEB |
+| The Beast (S) | "toggle", Vector3 claw | grows (ScaleTo), half damage taken, drain 7 st/s, Min stamina to start, claws after Time, box 10x12x16 | BEAST |
+
+TODO: BearTrap, Shield, Shockwave, Guardian, Tesla, Turret, Mirage, Missile (rest of group B); Laser/Teleport (in AbilityService).
 
 ## 8 New-power checklist
 TODO (group E).

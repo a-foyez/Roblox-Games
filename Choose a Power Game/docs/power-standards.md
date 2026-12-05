@@ -177,6 +177,24 @@ Rules:
 - Guardian-style AI: decide every 0.1 s; straight MoveTo when a run is clear (chest and knee rays + ground every 4
   studs), else PathfindingService (KillZone tag gets a PathfindingModifier with cost math.huge; recompute at most every
   0.5 s, never warp); AlignOrientation caps turn speed; clients pose armour from `GuardianAnims` by `Act`/`ActAt`.
+- Summon placement (Guardian): refuse if seated, knocked out, Beast or Ragdoll; spot = root + flat look x Distance;
+  not in the safe zone; ground ray finds Normal.Y >= 0.7; no wall ray from the root to the spot; head room ray up the
+  model's height; nobody (`Ballista.bodies()` Include box) where it lands. Spend stamina last; a recast clears the old one.
+- Building an NPC body in code: invisible Parts in its own CollisionGroup welded (WeldConstraint) to the root; one heavy
+  Hull (`CustomPhysicalProperties` density 20, so players can't shove it) and Massless rest; Humanoid R15 with
+  HipHeight, `RequiresNeck = false`, `BreakJointsOnDeath = false`, `AutoRotate = false`, jump copied from the owner;
+  disable FallingDown/Ragdoll (a Humanoid made while anchored starts FallingDown). Anchored + hidden ForceField during the
+  Summon clip, then unanchor and `SetNetworkOwner(nil)`. Attribute `Heavy` = half pushes, never ragdolled.
+- An NPC's own swing: hits run at clip times (`task.delay(t, strike)` per entry in `Attack.Hits`), each checking reach
+  (+1), height (6), front arc (`Arc` degrees) and the safe zone; wrap with `Combat.from, Combat.proxy = pos, true`
+  (proxy: not counted as the owner's own attack/rage). Attack tables in CombatConfig: Reach, Arc, Damage, Lock, Hits,
+  Push, Lift.
+- Aggro: an NPC keeps a queue of enemies, fed by `Combat.onAttack` (attacks near the owner) and `Combat.onDealt`
+  (hits on the owner); dropped when gone or outside `Exit` for `ExitTime`. It dies with its owner (`standing()`
+  false) or when it leaves workspace. On death: state "Dead", stop colliding, anchor, destroy after DeathTime.
+- Blocking with a prop (Guardian blade): ray-vs-rectangle test in the NPC's frame; a big hit (>= BigHit) staggers it;
+  throws (amount nil) always pass; impact looks rate-limited (IMPACT_GAP), broadcast ("block", at, big).
+
 - Powers live only while Equipped (Backfire shield) check `Equipped == "<Id>"` themselves; a hotbar swap keeps state,
   `X.clear` (Unequip) drops it.
 
@@ -226,9 +244,9 @@ TODO (group D).
 
 | Deployable Unit (S; id Turret) | "Y" deploy; then Remotes.Turret ("aim", yaw, pitch), ("fire", bool) | Cost; turret Distance ahead on flat ground; anyone sits (H); Damage per bullet at Rate, never critical; Heat/Lock overheat; front-arc shield (ShieldSide/Up) for the gunner | TURRET |
 | Mirage (A) | "cast", then Vector3 where the body is | Cost 80; owner hidden Blink s, then Copies 1-HP avatar copies run/dash/jump at random for Last s; any attack ends them | MIRAGE + MovementConfig |
-| Guardian (SS) | "U" summon only | Cost 100; 7-stud knight NPC (2000 HP) escorts, blocks threats with its blade, attacks queued enemies (Slash/Sweep/Shove) | GUARDIAN (lines 340-1017 of the module not read yet) |
+| Guardian (SS) | "U" summon only | Cost 100; 7-stud knight NPC (2000 HP) escorts, blocks threats with its blade, attacks queued enemies (Slash/Sweep/Shove) | GUARDIAN: Cost 100, Health 2000, Slash (one foe, < 2 near), Sweep (planted, many), Shove (foe at the owner, pushed away), BigHit stagger |
 
-TODO: finish Guardian 340-1017; Laser/Teleport (in AbilityService).
+TODO: Laser/Teleport rows (they live in AbilityService: script_grep "Laser" and "Teleport").
 
 ## 8 New-power checklist
 TODO (group E).

@@ -23,15 +23,16 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-Continues jobs/2026-12-05-power-standards-2/ (closed at its hand-off #3). docs/power-standards.md: sections 1-3, 5 done; section 7 has 14 of 16 powers, Guardian row partial (F10-F12). Sections 4, 6, 8 not written.
+Continues jobs/2026-12-05-power-standards-2/ (closed at its hand-off #3). docs/power-standards.md: sections 1-3, 5 done; section 7 has 15 of 16 power rows (Laser, Teleport missing). Sections 4, 6, 8 not written.
 
 ## Route so far
 1. Old jobs: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
 2. Group B parts 1-2 into sections 3 and 7 (F10, F11).
 3. Group B part 3: Turret, Mirage, Guardian lines 1-340 (F12).
+4. Guardian lines 340-1017 into sections 3 and 7 (F13).
 
 ## Next action
-Read Guardian lines 340-1017 (methods "Read a group", 2 ranges); add only NEW patterns to section 3 (summoned NPCs and Guardian AI are already there) and finish the Guardian row in section 7 (Cost, HP, attacks, block rule; drop "not read yet"). Then script_grep "Laser" and "Teleport" in AbilityService for their rows and delete the to-do line under section 7. Then group C (clients + FX modules) into section 4. Hand off after ~2,500 lines.
+script_grep "Laser" and "Teleport" in game.ServerScriptService.AbilityService (read only the matching ranges) and add their rows to section 7, then delete the to-do line under it. Then group C (clients + LaserFx/WebFx/TeleportFx/MoveFx) into section 4: grep for patterns rather than reading whole files. Hand off after ~2,500 lines.
 
 ## Read first
 1. docs/power-standards.md (do not re-read scripts already covered)
@@ -42,13 +43,13 @@ Read Guardian lines 340-1017 (methods "Read a group", 2 ranges); add only NEW pa
 F2-F5 (script list and models): re-run the line-count execute_luau only if a script path fails to read.
 
 ## Results to reuse
-docs/power-standards.md sections 1-3, 5 and 7 (11 rows).
+docs/power-standards.md sections 1-3, 5 and 7 (15 rows).
 
 ## Waiting on me
 None
 
 ## Don't redo
-Inventory (F2-F5). Group A (F9), group B parts 1-3 (F10-F12) incl. Guardian lines 1-340: their content is in docs/power-standards.md.
+Inventory (F2-F5). Group A (F9), group B parts 1-3 (F10-F13) incl. all of Guardian: their content is in docs/power-standards.md.
 
 ## Gotchas
 - Bash: no backslash line continuations (the stay-in-project hook reads "\\" as a path); put multi-step node code in a .js file in the job folder.
@@ -69,3 +70,5 @@ None
 ## Chain so far
 - Started by session 50a6ae52-8eae-436c-aa7f-4ac9408a41aa at 2026-12-05 18:00 (continues jobs/2026-12-05-power-standards-2/)
 - Hand-off #1 saved 2026-12-05 18:00 by session 50a6ae52-8eae-436c-aa7f-4ac9408a41aa
+- Resumed by session e2c4f811-47ae-491b-bafe-ca047909b550 at 2026-12-05 18:09
+- Hand-off #2 saved 2026-12-05 18:17 by session e2c4f811-47ae-491b-bafe-ca047909b550

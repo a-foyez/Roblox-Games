@@ -294,7 +294,40 @@ From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) an
 - Numbers are the user's (Mahfuz's) call: record each change with the old value in a comment.
 
 ## 6 Models and Blender
-TODO (group D).
+Source: execute_luau inspection of all 14 ReplicatedStorage power models, 2026-12-05. Blender build method: TODO
+(WebShooter.blend, next chat).
+
+What every existing model has in common:
+- **All custom MeshParts from Blender, no Roblox primitives.** The only Parts are the old primitive web-shooter
+  (`WebAssets` nested Models) that the FBX version replaced. No SurfaceAppearance, no TextureID, no UV textures:
+  the look comes from **many material zones, each its own MeshPart with one flat colour**.
+- **Name = `<Group>_<Zone>_<HEX>`**, the hex being the part's colour (e.g. `Pitch_Barrel_2A2F36`,
+  `Head_Visor_ff1f1f`). Group is what the piece moves or attaches with:
+  - body/wearable models use the **R15 limb name** (`LeftUpperArm_Pauldron_2b2f36`, `UpperTorso_Mane_54453d`) so code
+    welds each piece to that limb (Werewolf 54 parts, Guardian 72);
+  - machines use the **moving group** (`Base_`, `Yaw_`, `Pitch_` turret; `Base_`, `DoorL_`, `DoorR_`, `Lift_`,
+    `Ring1-3_` Tesla; `Base_`, `JawL_`, `JawR_` bear trap; `Left_`/`Right_` gloves; `Racket_`/`Shuttle_`);
+  - repeated rows get an index (`Cell_R01`..`R13` HexBarrier); FX kits have no group (`ShockRing_FFFFFF`).
+- **Zone count is the detail budget**: 10-25 zones for a prop (Turret 24, Tesla 33, Gloves 20, Trap 10, Racket 12),
+  50-75 for a full-body transform/NPC (Werewolf 54, Guardian 72), 2-9 for an FX kit. Typical zones: main body, a
+  darker under/back layer, trim/edges, rivets/bolts, a glow seam, small detail (laces, eyelets, teeth, cushions).
+- **Materials**: SmoothPlastic (most models) or Plastic for the body; **Neon only for glow zones** (eyes, claws,
+  visor, coil band, seams, cores, FX); Metal only on the web-shooter; Glass (t 0.5) for the turret window. Some
+  models store glow zones as Plastic (HexBarrier, HumanMissile, Gloves `Glow_Ring`): LEAD, check whether the
+  client sets Neon at run time before copying that.
+- **Palette**: 3-5 shades of one dark base (e.g. Guardian 16171b/1e2126/2b2f36/3a3f48/555c67) + one saturated
+  accent used sparingly for glow (Guardian red ff1f1f, Tesla cyan 3FF0FF, Werewolf amber ffb81f, HexBarrier pink
+  FF4FD8, Turret orange FF7A1A). Each power owns one accent colour, matched by its VFX.
+- **Scale vs R15** (avatar ~5.5 studs tall): wearables fit the limb (gloves 1.7x2.3x1.9, racket 2.1x3.1, shooter
+  cuff 1.6); transformations/NPCs ~7.5-7.8 tall (Werewolf, Guardian); deployables ~1.3-1.8x the avatar (Turret
+  5.6x7.1x9.3, Tesla 9.7 tall extended); traps flat (BearTrap 8.7x0.7x3.3); shields torso-sized (HexBarrier 2.9x4.1).
+- **Storage state**: every part Anchored, no PrimaryPart, no welds/attachments/emitters/lights stored: code
+  clones, welds or animates the groups and adds effects at run time (sections 3-4). Collision is on only for big
+  solid zones (turret shield/barrel/frame), off for small detail.
+- **FX kits are models too**: EnragedShockwave, ManaBallista (it also holds the greatsword/limb pieces), PhantomFist,
+  HumanMissile, Meditation, WebAssets `FX_*` hold mesh pieces (rings, shards, stars, ribbons, dust, flame shells)
+  that the client clones, scales and tweens instead of using only particles. White Neon core + coloured Neon edge
+  pairs (`ShockRing` + `ShockRingEdge`, `HitStar` + `HitStarEdge`) are the standard hit/ring look.
 
 ## 7 Per-power table
 | Power (rarity) | Client sends | Server does | Numbers (CombatConfig) |

@@ -23,7 +23,7 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-docs/power-standards.md: sections 1-5 and 7 done. Left: models (section 6), checklist (section 8).
+Closed at hand-off #3, continued in jobs/2026-12-05-power-standards-6/
 
 ## Route so far
 1. Old jobs: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
@@ -71,3 +71,5 @@ None
 - Hand-off #1 saved 2026-12-05 18:20 by session e01e9c59-01c7-44df-a565-3bf1b8787b70
 - Resumed by session 99243a7b-ffc4-44f2-bbc8-735427651646 at 2026-12-05 18:20
 - Hand-off #2 saved 2026-12-05 18:20 by session 99243a7b-ffc4-44f2-bbc8-735427651646
+- Resumed by session 69cf8e4e-a64c-4b47-9a5c-2c676ecd95c0 at 2026-12-05 18:21
+- Closed, continued in jobs/2026-12-05-power-standards-6/

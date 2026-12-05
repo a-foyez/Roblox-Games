@@ -23,7 +23,7 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-Continues jobs/2026-12-05-power-standards/ (closed at its hand-off #3). docs/power-standards.md: sections 1-3, 5 done; section 7 has 11 of 16 powers (F10, F11). Sections 4, 6, 8 not written.
+Closed at hand-off #3, continued in jobs/2026-12-05-power-standards-3/
 
 ## Route so far
 1. Old job: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
@@ -70,3 +70,5 @@ None
 - Hand-off #1 saved 2026-12-05 17:58 by session e0f91018-b078-49f7-a551-84d7fc9fd52a
 - Resumed by session a285342c-129a-4e40-b2e7-9e35a17e1947 at 2026-12-05 17:58
 - Hand-off #2 saved 2026-12-05 18:11 by session a285342c-129a-4e40-b2e7-9e35a17e1947
+- Resumed by session 50a6ae52-8eae-436c-aa7f-4ac9408a41aa at 2026-12-05 18:12
+- Closed, continued in jobs/2026-12-05-power-standards-3/

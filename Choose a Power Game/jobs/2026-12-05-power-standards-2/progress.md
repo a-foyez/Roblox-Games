@@ -9,3 +9,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-05 18:10 — Read BearTrap, Shield, Shockwave, Missile, Tesla; added patterns to doc section 3 and 5 rows to section 7
 - 2026-12-05 18:10 — Hand-off #2 started (60% checkpoint)
 - 2026-12-05 18:11 — Hand-off #2 saved
+- 2026-12-05 18:00 — Read Turret, Mirage, Guardian 1-340; added patterns to doc section 3 and 3 rows to section 7
+- 2026-12-05 18:00 — Hand-off #3 started (50%/60% checkpoint); closing this folder
+- 2026-12-05 18:00 — Closed, continued in jobs/2026-12-05-power-standards-3/

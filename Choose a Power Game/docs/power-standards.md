@@ -150,6 +150,33 @@ Rules:
 - Loops: one `RunService.Heartbeat` per module that adds dt and acts every `POLL`/`TICK` (0.05-0.1 s); build the
   per-owner victim list once per tick. `Combat.plainNumber = true` around a hit that must never show a yellow critical.
 - Testing hooks: `X.debug()` returns a server-only read-out (counts, states) for play-test checks.
+- A power's own RemoteEvent (Turret, Guardian) only for a fast stream of input or server-to-client looks: made at
+  module load if missing (`Remotes:FindFirstChild(name)` or `Instance.new`). Rate-limit it per player
+  (`MSG_PER_SEC = 30`, count reset each second) but always let a release ("fire", false) through. Only the seat's
+  occupant may send; check `hum.SeatPart` maps to that unit.
+- Aim streams (Turret): finite-number check (`x == x and |x| < 1e6`); turning is paid from a bank that fills at
+  TurnSpeed and holds at most 0.25 s, so more messages never turn faster. Steady fire rate with no catch-up burst:
+  `nextShot = max(nextShot, now - 0.5/Rate) + 1/Rate`. Overheat: Heat += per shot, at 1 lock for Lock s.
+- Gun rays: one wall ray (bodies and own model filtered, RespectCanCollide) from the gun pivot (inside the shield),
+  then an Include ray over the bodies only, cut at the wall distance. Broadcast ("shot", model, muzzle, hitPos).
+- Rigged deployables (Turret): template MeshParts carry `Rig` (Base/Yaw/Pitch) and `Offset` (CFrame in that rig's
+  frame); server poses them at rest + the aim; clients animate from `MoveAnims.Props.<Name>`. Clip times as server-time
+  attributes (`Deployed`, `Packing`) so late joiners skip clips already over; use is blocked until the Deploy clip's
+  Length; on removal disable it at once, destroy after the PackAway Length. A new deploy replaces the old one.
+- Model attributes clients draw from (Heat, Locked, Yaw, Pitch, State, Act + ActAt): set only on change (Heat only when
+  it moves >= 0.02) to save traffic.
+- ProximityPrompt use (Turret seat, key H): `HoldDuration 0`, starts disabled; the server re-checks distance
+  (+2 slack), a wall ray, alive, not Stunned, may fight (`hitFor(p)`). Seats get `CanTouch = false` (no grabbing mid-fight).
+- Summoned NPCs (Mirage copies, Guardian): server-made and `SetNetworkOwner(nil)`; own CollisionGroups (copies pass
+  through players and each other); the server plays their animations (copies run no scripts); a
+  `CreateHumanoidModelFromDescriptionAsync` avatar is built once per character, early when the `<Name>Power` attribute
+  appears, and freed on CharacterRemoving. Heartbeat loop connected only while something is alive, disconnected when
+  empty; each unit's tick inside `pcall`. Lifetime cap (`Last`) so nothing hides forever. `hum.Died` removes at once.
+- Particles from the server are not seen: broadcast (`FireAllClients("<Name>", "poof", pos)`) and let clients emit.
+- Hiding a body: save only what you changed (Transparency < 1), restore only parts still at 1.
+- Guardian-style AI: decide every 0.1 s; straight MoveTo when a run is clear (chest and knee rays + ground every 4
+  studs), else PathfindingService (KillZone tag gets a PathfindingModifier with cost math.huge; recompute at most every
+  0.5 s, never warp); AlignOrientation caps turn speed; clients pose armour from `GuardianAnims` by `Act`/`ActAt`.
 - Powers live only while Equipped (Backfire shield) check `Equipped == "<Id>"` themselves; a hotbar swap keeps state,
   `X.clear` (Unequip) drops it.
 
@@ -197,7 +224,11 @@ TODO (group D).
 | Human Missile (A) | "launch", "stop", `{kind="dive"/"land", at}` | rise drains stamina (MaxHold); height h sets damage 20-500, radius and tier; hit while hovering cancels | MISSILE + `C.missileDamage/Radius/Reach/Tier(h)` |
 | Tesla (A) | nothing ("Z") | Cost 60; hidden coil (ForceField) rises when an enemy is in Range with a clear line, zaps the nearest Rate/s, sinks after SinkAfter; has Health | TESLA |
 
-TODO: Turret, Mirage, Guardian (rest of group B); Laser/Teleport (in AbilityService).
+| Deployable Unit (S; id Turret) | "Y" deploy; then Remotes.Turret ("aim", yaw, pitch), ("fire", bool) | Cost; turret Distance ahead on flat ground; anyone sits (H); Damage per bullet at Rate, never critical; Heat/Lock overheat; front-arc shield (ShieldSide/Up) for the gunner | TURRET |
+| Mirage (A) | "cast", then Vector3 where the body is | Cost 80; owner hidden Blink s, then Copies 1-HP avatar copies run/dash/jump at random for Last s; any attack ends them | MIRAGE + MovementConfig |
+| Guardian (SS) | "U" summon only | Cost 100; 7-stud knight NPC (2000 HP) escorts, blocks threats with its blade, attacks queued enemies (Slash/Sweep/Shove) | GUARDIAN (lines 340-1017 of the module not read yet) |
+
+TODO: finish Guardian 340-1017; Laser/Teleport (in AbilityService).
 
 ## 8 New-power checklist
 TODO (group E).

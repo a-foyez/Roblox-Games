@@ -23,7 +23,7 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-Continues jobs/2026-12-05-power-standards-2/ (closed at its hand-off #3). docs/power-standards.md: sections 1-3, 5 done; section 7 has 15 of 16 power rows (Laser, Teleport missing). Sections 4, 6, 8 not written.
+Closed at hand-off #3, continued in jobs/2026-12-05-power-standards-4/
 
 ## Route so far
 1. Old jobs: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
@@ -72,3 +72,5 @@ None
 - Hand-off #1 saved 2026-12-05 18:00 by session 50a6ae52-8eae-436c-aa7f-4ac9408a41aa
 - Resumed by session e2c4f811-47ae-491b-bafe-ca047909b550 at 2026-12-05 18:09
 - Hand-off #2 saved 2026-12-05 18:17 by session e2c4f811-47ae-491b-bafe-ca047909b550
+- Resumed by session 3a34d939-2877-499f-9f06-5077ec806b94 at 2026-12-05 18:13
+- Closed, continued in jobs/2026-12-05-power-standards-4/

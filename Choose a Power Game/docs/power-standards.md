@@ -246,7 +246,8 @@ TODO (group D).
 | Mirage (A) | "cast", then Vector3 where the body is | Cost 80; owner hidden Blink s, then Copies 1-HP avatar copies run/dash/jump at random for Last s; any attack ends them | MIRAGE + MovementConfig |
 | Guardian (SS) | "U" summon only | Cost 100; 7-stud knight NPC (2000 HP) escorts, blocks threats with its blade, attacks queued enemies (Slash/Sweep/Shove) | GUARDIAN: Cost 100, Health 2000, Slash (one foe, < 2 near), Sweep (planted, many), Shove (foe at the owner, pushed away), BigHit stagger |
 
-TODO: Laser/Teleport rows (they live in AbilityService: script_grep "Laser" and "Teleport").
+| Teleportation (C; id Teleport, no module) | camera-centre aim Vector3 (client pre-checks 250) | in `AbilityService.Actions`: aim finite and within TELEPORT_RANGE 250 (+5); server re-casts from the root past the aim; wall/barrier face or Normal.Y < 0.5 = step back WALL_STEP 3 then drop to ground; never on a barrier or in a safe zone; spend Cost; FireAllClients("Teleport", who, from, destCFrame) and the owner's client moves itself (client owns physics); `applyNerfs` stub | TELEPORT: Cost 60 |
+| Laser Eyes (B; id LaserEyes, no module, Hold) | "start", aim Vector3 ~10/s (camera centre, 160), "stop" | `e.beam`; `Combat.drainBy` Drain/s; Heartbeat loop: after LASER_CHARGE 0.45 s, every LASER_TICK 0.1 s ray from head*EYE_OFFSET, range 120, LASER_HIT 15 (150/s); `Combat.threat` so a Guardian blocks; `Combat.from` = eyes; FireAllClients("Laser", who, endPos, hitSurface) feeds LaserFx; ends at 0 stamina; `laserNerf` stub (CrossEyed, NearSighted, Overheating) | LASER: Drain 1; tick numbers are locals in AbilityService (exception to "all numbers in CombatConfig") |
 
 ## 8 New-power checklist
 TODO (group E).

@@ -199,7 +199,38 @@ Rules:
   `X.clear` (Unequip) drops it.
 
 ## 4 VFX and audio
-TODO (group C: clients, LaserFx, WebFx, TeleportFx, MoveFx).
+Part 1 from the FX modules LaserFx, TeleportFx, WebFx. Part 1 is done; still to do: MoveFx and client scripts (sounds, camera, input).
+
+- Where: a `ReplicatedStorage.<Name>Fx` ModuleScript (`--!strict`) with a short API (`Start/Update/Stop`,
+  `Play(char, from, to, move?)`, `muzzle/line/splat`), called from the power's client on server broadcasts. It runs
+  on every client for every character; only the owner passes the extra bit (`move` callback, camera effects).
+- Everything is local-only and built at runtime: `Instance.new` Parts/Attachments/Beams/ParticleEmitters/Lights,
+  nothing required in the rig. FX parts: `Anchored, CanCollide, CanQuery, CanTouch = true, false, false, false`
+  (plus `CastShadow = false`), Transparency 1 when only a holder. Put them in `workspace` or a local folder
+  (`workspace.WebFxLocal`), never in the character: first person hides the character's parts and what they hold.
+- Cleanup twice: one-shots go to `Debris:AddItem(x, life)`; long effects keep a state table per character
+  (`{ [Model]: State }` with a `parts` list) and a `Stop` that disconnects and destroys, also hooked to
+  `char.Destroying`. A `line()` returns its own cleanup function and is also on Debris as a safety cap.
+- Optional art with fallback: look for `ReplicatedStorage.<Name>Assets.<Item>` (MeshPart, ParticleEmitter,
+  Animation); if missing, build the same look from Parts. Art made in Blender is a flat MeshPart (face normal +Y;
+  WebFx `FX_Ring`, `FX_Splat`) cloned, coloured and tweened in size.
+- Textures: Roblox's built-in `rbxasset://textures/particles/fire_main.dds`, `fire_sparks_main.dds`, `smoke_main.dds`
+  (always load, no upload) first; uploaded images (`rbxassetid://`) only for special shapes (web streak, starburst).
+- Colours: one signature colour per power as a module constant (Laser HOT 255,60,30 + CORE 255,235,200; Teleport
+  150,110,255; Web cyan 00E5FF + white). Glow = `LightEmission 1, LightInfluence 0`; a white-hot core inside a wider
+  faint coloured layer (two Beams per line: 0.2 core / 0.7 glow; web 0.1 / 0.05). Neon parts for cores and rings,
+  Glass for the refracting Teleport shell.
+- Motion: `TweenService` with Quad Out by default; Back In/Out for snappy pops (fold, splat); Linear to glide a
+  server-fed point between ticks (tween time = server tick, 0.1 s). Short times: 0.12-0.45 s per beat.
+- Layers for an impact: core flash + flames/sparks + smoke + a PointLight (Range 8-12, Brightness 4-6, tween to 0)
+  + an expanding ring that fades (`Size` up and `Transparency = 1` in one tween). Bursts use `Rate = 0` and `:Emit(n)`.
+- Character effects: tween `LocalTransparencyModifier` on BaseParts/Decals to fade a body; a `Highlight` in the
+  signature colour faded over the beat; tilt the head by tweening the Neck Motor6D `C0` (R15 Head / R6 Torso) and
+  restore the saved C0.
+- Owner-only extras: camera FieldOfView kick (+15 then Back Out back), first-person fixes (Laser moves its eye
+  holder to `cam.CFrame * (0, 0.9, 0.2)` and thins the beams when the camera is within 1 stud of the head),
+  animations (played only by the owner: animations on your own character replicate).
+- Match server timings with a comment (`CHARGE = 0.45 -- same as AbilityService LASER_CHARGE`).
 
 ## 5 Balance and nerfs
 

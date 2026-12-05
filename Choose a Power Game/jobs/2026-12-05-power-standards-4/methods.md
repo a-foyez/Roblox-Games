@@ -1,7 +1,7 @@
 # Methods: power-standards-4 (carried over)
 
 ## Read a group of scripts (Edit mode, read-only)
-1. script_read each path with studio_id from findings F1 (whole file; for files > 600 lines read in 2-3 ranges with should_read_entire_file=false and end_line_one_indexed_inclusive).
+1. script_read each path with studio_id from list_roblox_studios (F1 may be stale) (whole file; for files > 600 lines read in 2-3 ranges with should_read_entire_file=false and end_line_one_indexed_inclusive).
 2. Write the patterns seen straight into docs/power-standards.md under the right heading, citing the script, before reading the next group.
 3. Note per power in the doc's power table: key/inputs, remote messages, cooldown, damage, range, stamina, model, nerfs (NerfPool).
 

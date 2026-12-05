@@ -313,8 +313,10 @@ What every existing model has in common:
   darker under/back layer, trim/edges, rivets/bolts, a glow seam, small detail (laces, eyelets, teeth, cushions).
 - **Materials**: SmoothPlastic (most models) or Plastic for the body; **Neon only for glow zones** (eyes, claws,
   visor, coil band, seams, cores, FX); Metal only on the web-shooter; Glass (t 0.5) for the turret window. Some
-  models store glow zones as Plastic (HexBarrier, HumanMissile, Gloves `Glow_Ring`): LEAD, check whether the
-  client sets Neon at run time before copying that.
+  models store glow zones as Plastic (HexBarrier, HumanMissile, Gloves `Glow_Ring`) on purpose: the client switches
+  them to Neon at run time (ShieldClient 185 by hex `FF4FD8`, MissileClient 155 `GLOW[name]`, ComboBoxerClient 222
+  only while the combo is `hot`). Store glow as Neon unless the glow must turn on and off; BallistaClient 63-67 dims
+  Neon by darkening its colour.
 - **Palette**: 3-5 shades of one dark base (e.g. Guardian 16171b/1e2126/2b2f36/3a3f48/555c67) + one saturated
   accent used sparingly for glow (Guardian red ff1f1f, Tesla cyan 3FF0FF, Werewolf amber ffb81f, HexBarrier pink
   FF4FD8, Turret orange FF7A1A). Each power owns one accent colour, matched by its VFX.

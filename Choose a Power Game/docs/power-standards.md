@@ -199,7 +199,8 @@ Rules:
   `X.clear` (Unequip) drops it.
 
 ## 4 VFX and audio
-Part 1 from the FX modules LaserFx, TeleportFx, WebFx. Part 1 is done; still to do: MoveFx and client scripts (sounds, camera, input).
+From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) and the clients' sound helpers
+(TeslaClient read as the sample). Still to do: input (ContextActionService/UserInputService), Highlight, LoadAnimation.
 
 - Where: a `ReplicatedStorage.<Name>Fx` ModuleScript (`--!strict`) with a short API (`Start/Update/Stop`,
   `Play(char, from, to, move?)`, `muzzle/line/splat`), called from the power's client on server broadcasts. It runs
@@ -231,6 +232,29 @@ Part 1 from the FX modules LaserFx, TeleportFx, WebFx. Part 1 is done; still to 
   holder to `cam.CFrame * (0, 0.9, 0.2)` and thins the beams when the camera is within 1 stud of the head),
   animations (played only by the owner: animations on your own character replicate).
 - Match server timings with a comment (`CHARGE = 0.45 -- same as AbilityService LASER_CHARGE`).
+- Audio lives in the client, never the server: each `<Name>Client` has a `SOUND = { name = { id, volume } }` table
+  at the top (MoveFx adds `speed`) and a `sound(name, parent, looped?)` / `soundAt` helper: `Instance.new("Sound")`,
+  pitch jitter `PlaybackSpeed = 0.95-1.05` (MoveFx 0.94-1.06 x speed: "never the same pitch twice"),
+  `RollOffMaxDistance` 150-200 (MoveFx InverseTapered, min 12), destroy on `Ended` plus a 5 s safety
+  (or parent to an Attachment on `Debris` 3 s). Loops (`hum`) use `Looped` and are destroyed with the prop.
+- Sound ids: Roblox's own ProSoundEffects library (`rbxassetid://91xxxxxxxx`) or ids the place already plays,
+  so they load for everyone. Keep volumes low (0.2-0.4 for moves, up to 0.7-0.8 for big impacts); reuse one id
+  at a lower speed for a heavier variant (Uppercut = hit sound at speed 0.55). One sound per move.
+  The user picks sounds by ear: comment where an id came from, the date, and why an earlier one was replaced.
+- Distance cull: MoveFx shows and plays nothing past `FAR = 150` studs from the camera; TeslaClient poses
+  props only within 250.
+- Camera shake: `hum.CameraOffset` jitter shrinking to 0 over the time (0.2 studs, 0.12-0.14 s), local
+  character only, skipped when the player's `NoShake` attribute (Settings) is true; shake around and restore
+  any offset another script set. FOV kicks also save the lens another script set and tween back to it
+  (MoveFx dash +3 deg, 0.07 s out, 0.3 s back; Teleport +15; Web eases FOV toward a goal each frame).
+- Basic moves stay quiet (MoveFx rules): at most 2 layers and 1 sound per move, nothing wider than ~1.5 studs,
+  pale dust `239,232,216` half see-through with no glow, one warm accent `244,184,96` only on a landed hit, gone
+  within 0.25 s. Powers may be louder and brighter, but in their own signature colour.
+- Reuse emitters: make one ParticleEmitter per layer once, move its Attachment to each use and `:Emit(n)`
+  (MoveFx `layer()`); flipbook smoke `rbxassetid://12131540394` (ToonSmoke 8x8, OneShot) is shared by MoveFx and Tesla.
+- Neon line helpers: a beam or bolt is a thin Neon core Part plus a 2.5x wider glow Part at Transparency 0.6
+  (Tesla `jagged()` builds lightning from such segments with sideways jitter); `task.delay(life, p.Destroy, p)`.
+- Other players' moves arrive by the server relay (`Remotes.MoveFx`, MoveFxRelay) and go through `MoveFx.remote(char, kind)`.
 
 ## 5 Balance and nerfs
 

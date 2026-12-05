@@ -23,7 +23,7 @@ Source: user message (pasted prompt), 2026-12-05 17:43
 Source: user message (pasted prompt), 2026-12-05 17:43
 
 ## Status
-docs/power-standards.md: sections 1-3, 5, 7 done (all 16 power rows); section 4 part 1 done (FX modules). Section 4 part 2 (MoveFx, clients, audio), 6 and 8 not written yet.
+Closed at hand-off #3, continued in jobs/2026-12-05-power-standards-5/
 
 ## Route so far
 1. Old jobs: inventory (F2-F5), plan (D1-D3), group A into sections 1-3, 5 (F9).
@@ -71,3 +71,5 @@ None
 - Hand-off #1 saved 2026-12-05 18:22 by session 3a34d939-2877-499f-9f06-5077ec806b94
 - Resumed by session 4c1583fe-e595-44fa-ab1e-84a6a5b3212e at 2026-12-05 18:25
 - Hand-off #2 saved 2026-12-05 18:34 by session 4c1583fe-e595-44fa-ab1e-84a6a5b3212e
+- Resumed by session e01e9c59-01c7-44df-a565-3bf1b8787b70 at 2026-12-05 18:18
+- Closed, continued in jobs/2026-12-05-power-standards-5/

@@ -9,3 +9,5 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-05 18:32 — Studio reconnected (new id 078e31a2-aa16-4a33-a44e-e3ff786c0d97); read LaserFx, TeleportFx, WebFx; section 4 part 1 written
 - 2026-12-05 18:33 — Hand-off #2 started (50% checkpoint)
 - 2026-12-05 18:34 — Hand-off #2 saved
+- 2026-12-05 18:20 — Resumed by session e01e9c59; MoveFx + client sound helpers read, section 4 part 2 written
+- 2026-12-05 18:20 — Hand-off #3 started (50% checkpoint): closed, continued in jobs/2026-12-05-power-standards-5/

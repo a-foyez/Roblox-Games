@@ -1,4 +1,4 @@
-# Hand-off: Samurai power, part 8 (playtest and fixes)
+﻿# Hand-off: Samurai power, part 8 (playtest and fixes)
 
 ## Goal
 "I want you to create a Samurai ability for the game. You should create a sword following the attached schematic using blender. Then in Roblox, this is how it should work. The Player unsheaths the sword the first time they equip it, and at no other point during the round. The unsheath should look very cool and realistic, while also keeping it fairly quick. Then while the player is standing still, they should be in a sortof Ko Gasumi pose. they will hold the katana with two hands at all times besides unsheathing. Then when they run, it should mainly be with their legs and have their sword in a sortof guard position. Then there should be a few attacks that the player cycles through. A right to left slash, a left to right slash, and a up to down slash, maybe have a random cycle or make it look natural. then if the player is slightly out of range for these attacks, the player should do a sortof lunge and stabbing motion with the sword aiming to penetrate the player to deal damage. if anything is unclear ask, and follow the design methodology i fed you earlier"
@@ -14,8 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Owner reported "when i choose samurai, it does nothing": MoveFx crashed at load, which killed every power's client. Fixed and saved v456 (F19). Next: owner playtest vs dummies (step 5), then fix what they report.
-
+Done 2026-12-06 23:20: owner playtested vs dummies, all good; trail smoothed (F20) and accepted ("the trail is good for now you can close the job"). Place saved v457. Nerfs not added (NerfsPending stays true). Follow-up idea (not started): E-key flaming sword ability with burn on hit, reusing SetAblaze burn and WebClient E handling; to be its own job with an interview.
 ## Route so far
 1. samurai/: docs, interview D1-D8, design P1 approved (D9).
 2. samurai-2/: katana built (F8, F9), approved and exported (D10), uploaded and repaired in Studio (D11, F10).
@@ -41,8 +40,7 @@ None.
 - MoveFx fresh-load probe (F19, lessons): loadstring(MoveFx.Source) with setfenv giving `script` = MoveFx and a `require` that clones each ReplicatedStorage module before requiring it.
 
 ## Waiting on me
-Owner playtest report vs dummies (step 5).
-
+None
 ## Don't redo
 Everything through samurai-7: docs, interview, P1, katana, clips, splice, Registry, CombatConfig, ServerScriptService.Samurai and its AbilityService wiring, SamuraiClient, PowerBar.COST, the MoveFx crash fix (F15-F19). Do not re-read samurai-clips.luau, ComboBoxer, LucilleClient or MoveFx whole.
 
@@ -66,3 +64,4 @@ None
 ## Chain so far
 - Started by session 13871caf-26f6-46cc-b761-67e68c1de8a8 at 2026-12-06 23:02 (continues jobs/2026-12-06-samurai-7/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 23:04 by session 13871caf-26f6-46cc-b761-67e68c1de8a8
+- Resumed by session 0c305453-1ec1-4223-bed2-43d739c66dad at 2026-12-06 23:07

@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 3a DONE: Registry Samurai + CombatConfig.SAMURAI in the place, saved v452 (F16). Next: server module, AbilityService wiring, client, PowerBar.COST.
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-7/
 
 ## Route so far
 1. samurai/: docs, interview D1-D8, design P1 approved (D9).
@@ -68,3 +68,6 @@ None
 - Hand-off #1 saved 2026-12-06 22:57 by session 49d5241c-b3c3-434d-b783-f0d1193eac94
 - Resumed by session 8071a45a-81e6-4a6d-9d64-88f2d1952a83 at 2026-12-06 22:45
 - Hand-off #2 saved 2026-12-06 22:47 by session 8071a45a-81e6-4a6d-9d64-88f2d1952a83
+- Resumed by session ef10d06d-75bb-433a-8dd7-4cda85d71a2f at 2026-12-06 22:47
+- Closed, continued in jobs/2026-12-06-samurai-7/
+

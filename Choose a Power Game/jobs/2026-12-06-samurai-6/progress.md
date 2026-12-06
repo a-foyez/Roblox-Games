@@ -7,3 +7,6 @@
 - 2026-12-06 22:46 — Step 3a done: Registry Samurai + CombatConfig.SAMURAI + asserts, place saved v452 (F16)
 - 2026-12-06 22:46 — Hand-off #2 started (resume alone reached 63% context)
 - 2026-12-06 22:47 — Hand-off #2 saved
+- 2026-12-06 22:52 — Resumed by session ef10d06d
+- 2026-12-06 22:58 — Step 3b done: ServerScriptService.Samurai + AbilityService wiring + CombatConfig.SAMURAI.DashTime, place saved v453 (F17)
+- 2026-12-06 22:59 — Hand-off #3 started: closing, continued in jobs/2026-12-06-samurai-7/

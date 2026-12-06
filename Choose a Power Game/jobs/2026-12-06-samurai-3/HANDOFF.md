@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 1 done: katana + saya built (F9), approved (D10), uploaded once each and in ReplicatedStorage with colours/yaw repaired, place saved v445 (F10). Step 2 (clips): pipeline read and planned (F11, methods.md "Clip pipeline"); no clip keyed yet.
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-4/ (step 2a done: live MoveAnims/MoveFx/Lucille weld formats and the full clip design in methods.md items 9-11).
 
 ## Route so far
 1. Part 1 (jobs/2026-12-06-samurai/): docs read (F1-F7), interview D1-D8, design P1, approved D9.
@@ -62,3 +62,5 @@ None
 - Hand-off #1 saved 2026-12-06 21:00 by session 5f533bfc-2ccb-4c30-ad36-206416e011c6
 - Resumed by session 781ebdf6-a399-4a80-b2d8-0cbf887879a9 at 2026-12-06 21:01
 - Hand-off #2 saved 2026-12-06 21:04 by session 781ebdf6-a399-4a80-b2d8-0cbf887879a9
+- Resumed by session 4626f990-57f1-4e35-ba2c-994693e5d5e4 at 2026-12-06 21:05
+- Closed, continued in jobs/2026-12-06-samurai-4/

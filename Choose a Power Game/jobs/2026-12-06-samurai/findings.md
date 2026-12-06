@@ -22,7 +22,9 @@ Source for D1-D8: owner reply "2. b / otherwise a for the rest", 2026-12-06 ~20:
 - D7 Accent gold (habaki): trails white core + pale gold edge. Rejected: steel-white; other.
 - D8 No block/parry for now.
 
-## Proposed design (P1, NOT approved yet; sent to owner 2026-12-06 ~20:50)
+- D9 Owner approved design P1 and the proposed Done when as written. Source: owner reply "Approve P1", 2026-12-06 20:43.
+
+## Design P1 (APPROVED, D9)
 - Registry: Id/Key "Samurai", Rarity B, Cooldown 0, NerfsPending = true. CombatConfig.SAMURAI.
 - Slashes (LMB, target in reach): box 8w x 8h x 7 deep in front (ComboBoxer.victims). R-L 35, L-R 35, overhead 45; Cost 5 st each; Gap 0.55 s (one cycle 115 dmg / 1.65 s = ~70 DPS, at the cap). Chain resets to R-L after 1 s idle.
 - Lunge (LMB, nearest valid body in front, flat dist 7-14, clear line): 0.15 s wind-up tell, dash ~8 studs forward (owner client moves itself), stab box 4x6x6 at the tip: 60 dmg, Cost 15, Gap 0.9 s. No target in either range = plain slash into air (no cost, D: no target = no cost).

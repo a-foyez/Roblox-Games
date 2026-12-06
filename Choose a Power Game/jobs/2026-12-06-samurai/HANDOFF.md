@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6, 2026-12-06 20:33 (not yet confirmed)
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Interview done (D1-D8). Design P1 (findings "Proposed design") sent to the owner, not yet approved. Nothing built; nothing changed in Studio or Blender.
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-2/
 
 ## Route so far
 1. Read lessons, design-philosophy, power-standards (F1-F7).
@@ -68,3 +68,5 @@ None
 - Hand-off #1 saved 2026-12-06 20:37 by session fca4f1c6-2820-483f-93ac-5460475493c6
 - Resumed by session 9b225b7b-bacd-4bdb-abad-dc1bf8146ebc at 2026-12-06 20:35
 - Hand-off #2 saved 2026-12-06 20:54 by session 9b225b7b-bacd-4bdb-abad-dc1bf8146ebc
+- Resumed by session bbdc1891-9226-4e4c-943d-ae2fd633a786 at 2026-12-06 20:41
+- Closed, continued in jobs/2026-12-06-samurai-2/

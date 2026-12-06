@@ -10,3 +10,5 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-06 20:48 — Owner answered Q2 b, rest a (D1-D8); design P1 written in findings, sent for approval
 - 2026-12-06 20:52 — Hand-off #2 started
 - 2026-12-06 20:54 — Hand-off #2 saved
+- 2026-12-06 20:43 — Resumed by session bbdc1891; owner approved P1 and Done when (D9)
+- 2026-12-06 20:43 — Hand-off #3 started; job closed, continued in jobs/2026-12-06-samurai-2/

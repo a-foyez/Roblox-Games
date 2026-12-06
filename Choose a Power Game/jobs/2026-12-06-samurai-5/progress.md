@@ -3,3 +3,7 @@
 - 2026-12-06 22:21 — Job started (continues jobs/2026-12-06-samurai-4/, closed at hand-off #3)
 - 2026-12-06 22:21 — Hand-off #1 started
 - 2026-12-06 22:23 — Hand-off #1 saved
+- 2026-12-06 22:24 — Resumed by session 7b763847
+- 2026-12-06 22:32 — Slash keys tuned by probe (F14); full run done; round 3 sheet sent to the owner
+- 2026-12-06 22:35 — Hand-off #2 started
+- 2026-12-06 22:37 — Hand-off #2 saved

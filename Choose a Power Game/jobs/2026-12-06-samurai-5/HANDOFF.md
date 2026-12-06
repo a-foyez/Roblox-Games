@@ -14,19 +14,20 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 2 (clips) round 2 done: hands fixed on Idle/Draw/Run/guard/Lunge (F13). Two slash frames still have the left hand off (SlashRL f15, SlashLR f7). New sheet rendered, not yet shown to the owner. Nothing in Studio changed yet.
+Build step 2 (clips) round 3 done: both hands on the grip in every key (F14). Sheet sent to the owner at 22:33; waiting for their verdict. Nothing in Studio changed yet.
 
 ## Route so far
 1. samurai/: docs, interview D1-D8, design P1 approved (D9).
 2. samurai-2/: katana built (F8, F9), approved and exported (D10), uploaded and repaired in Studio (D11, F10).
 3. samurai-3/: clip pipeline read (F11); methods 9-11.
 4. samurai-4/: clip script written and run (F12); owner "Looks fine, fix hands"; solver fixed (F13).
+5. samurai-5/: slash blade goals tuned by probe, round 3 run and sent (F14).
 
 ## Next action
-Optionally tune the slash keys in the CLIPS table (jobs/2026-12-06-samurai-4/assets/build-samurai-clips.py, the SLASH list) with the quick probe (methods 12) so SlashRL f15 / SlashLR f7 left hand < 0.15, e.g. less Waist twist on those keys or hand goals nearer x = 0, y 3.6-3.9; then full run (methods 12), Read the sheet, send it to the owner. After their OK: splice into Studio (methods 13), then build step 3 (registry/config/server/client).
+Read the owner's reply to the round 3 sheet. If OK: splice into Studio (methods 13: samurai-clips.luau into MoveAnims, samurai-priority.json into MoveFx PRIORITY, require check in Edit), save the place, then build step 3 (registry/config/server/client). If they want changes: tune the CLIPS table with the probe (methods 12), full run, resend.
 
 ## Read first
-1. This file. 2. findings.md F12, F13. 3. methods.md items 11-13 of "Clip pipeline". 4. jobs/2026-12-06-samurai-4/assets/renders/clips-sheet.png. In the script open only the SLASH list and CLIPS table (search "SLASH = [").
+1. This file. 2. findings.md F12-F14. 3. methods.md items 12-13 of "Clip pipeline" (and item 9 before the Studio splice).
 
 ## Leads to re-check
 None.
@@ -38,15 +39,15 @@ None.
 - Live MoveAnims numbers: 3 decimals, leading zero dropped (.481, -.069), zero written 0.
 
 ## Waiting on me
-None (owner approved the look; the new sheet is ours to show).
+The owner: verdict on the round 3 sheet (sent 22:33).
 
 ## Don't redo
-Docs, interview, P1 approval, katana build, upload/repair (F10), reading MoveAnims/MoveFx/LucilleClient/build_moves.py (methods 9-10), the clip script and the two-arm solver fix (F12, F13).
+Docs, interview, P1 approval, katana build, upload/repair (F10), reading MoveAnims/MoveFx/LucilleClient/build_moves.py (methods 9-10), the clip script, the two-arm solver fix (F12, F13), the slash tune (F14).
 
 ## Gotchas
 - Clips are baked in Blender into ReplicatedStorage.MoveAnims (x,y,z only, w >= 0, RootPos flat); every one-shot needs a MoveFx PRIORITY entry.
 - Block rig reach: two hands only meet near the chest centre; twist the Waist for side positions (methods 11).
-- A fresh chat starts near 50% context: do the slash tune + full run + send the sheet before anything else.
+- A fresh chat starts near 50% context: do the splice + require check as one step before handing off.
 - Studio MCP id changes per Studio restart: run list_roblox_studios first.
 - Blender execute_blender_code needs `result` to be a dict (a list is rejected).
 - No `python` on PATH in Git Bash; the stay-in-project hook blocks regex-escaped args and reads outside the project: use Read/Edit/Write on project files.
@@ -54,7 +55,7 @@ Docs, interview, P1 approval, katana build, upload/repair (F10), reading MoveAni
 ## Studio/Blender state
 - Place saved in Studio: yes, version 445; unchanged since samurai-4 (read only)
 - Rojo in sync: not used
-- .blend files: Blender has jobs/2026-12-06-samurai-4/assets/samurai-clips.blend open and saved by the round 2 run; jobs/2026-12-06-samurai-2/assets/katana.blend saved, untouched
+- .blend files: Blender has jobs/2026-12-06-samurai-4/assets/samurai-clips.blend open and saved by the round 3 run (samurai-clips.luau/json rebaked); jobs/2026-12-06-samurai-2/assets/katana.blend saved, untouched
 - Only in Studio (not in this folder): the colour/yaw repairs on the two package copies (recipe in F10)
 
 ## Queue
@@ -63,3 +64,5 @@ None
 ## Chain so far
 - Started by session c0f10b67-731e-4cb2-806c-7cbc7308c99e at 2026-12-06 22:21 (continues jobs/2026-12-06-samurai-4/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 22:23 by session c0f10b67-731e-4cb2-806c-7cbc7308c99e
+- Resumed by session 7b763847-96a7-4011-89d9-3678c553e2aa at 2026-12-06 22:24
+- Hand-off #2 saved 2026-12-06 22:37 by session 7b763847-96a7-4011-89d9-3678c553e2aa

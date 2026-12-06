@@ -196,11 +196,13 @@ def K(f, base=None, **kw):
 
 SLASH = [
     K(0, GUARD),
-    K(7, waist=(0, -40, 0), hand=("t", (0.1, 4.0, -0.5)), blade=(0.6, 0.6, 0.5), edge=(-0.5, 0, -0.8)),
+    K(7, waist=(0, -30, 0), hand=("t", (0.1, 4.0, -0.5)), blade=(0.2, 0.9, 0.3), edge=(-0.5, 0, -0.8)),
     K(11, waist=(-5, 0, 0), hand=("t", (0, 3.6, -0.8)), blade=(-0.6, -0.1, -0.8), edge=(-0.8, 0, 0.6)),
-    K(15, waist=(-8, 40, 0), hand=("t", (0, 3.3, -0.7)), blade=(-0.8, -0.4, 0.4), edge=(0.4, 0, 0.8)),
+    K(15, waist=(-8, 40, 0), hand=("t", (0, 3.5, -0.7)), blade=(-0.8, -0.5, -0.3), edge=(0.4, 0, 0.8)),
     K(32, GUARD),
 ]
+SLASH_LR = mirror(SLASH)  # the mirror's contact key is out of the right arm's reach; probe-tuned replacement
+SLASH_LR[2] = K(11, waist=(-5, 10, 0), hand=("t", (0.2, 3.6, -0.8)), blade=(0.7, 0, -0.7), edge=(0.8, 0, 0.6))
 CLIPS = {  # name: (start, length, bake mask, loop, keys)
     "SamuraiDraw": (5001, 42, UPPER, False, [
         K(0, waist=(-10, 45, 0), hand=("w", (-0.5, 2.8, -0.95)), blade=(-0.45, -0.3, 0.85), edge=UP, sheathed=True, left="saya"),
@@ -215,7 +217,7 @@ CLIPS = {  # name: (start, length, bake mask, loop, keys)
         K(0, GUARD), K(10, GUARD, waist=(-15, 0, 0), hand=("t", (0, 3.3, -0.75))), K(20, GUARD),
         K(30, GUARD, waist=(-15, 0, 0), hand=("t", (0, 3.3, -0.75))), K(40, GUARD)]),
     "SamuraiSlashRL": (5601, 32, UPPER, False, SLASH),
-    "SamuraiSlashLR": (5801, 32, UPPER, False, mirror(SLASH)),
+    "SamuraiSlashLR": (5801, 32, UPPER, False, SLASH_LR),
     "SamuraiOverhead": (6001, 33, UPPER, False, [
         K(0, GUARD),
         K(6, waist=(8, 0, 0), hand=("t", (0, 4.5, -0.3)), blade=(0, 0.5, 0.85), edge=(0, 0, 1)),

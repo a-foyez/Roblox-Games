@@ -14,17 +14,18 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 1 done: katana + saya built (F9), approved (D10), uploaded once each and in ReplicatedStorage with colours/yaw repaired, place saved v445 (F10). Step 2 (clips) not started.
+Build step 1 done: katana + saya built (F9), approved (D10), uploaded once each and in ReplicatedStorage with colours/yaw repaired, place saved v445 (F10). Step 2 (clips): pipeline read and planned (F11, methods.md "Clip pipeline"); no clip keyed yet.
 
 ## Route so far
 1. Part 1 (jobs/2026-12-06-samurai/): docs read (F1-F7), interview D1-D8, design P1, approved D9.
 2. Part 2 (jobs/2026-12-06-samurai-2/): katana built by script (F8, F9), renders approved and FBX exported (D10), Open Cloud upload chosen (D11), uploaded/inserted/repaired (F10).
+3. Part 3: clip pipeline read; plan = separate Samurai bake script, append to live MoveAnims (F11).
 
 ## Next action
-Build step 2: bake the clips listed in design P1 (SamuraiDraw, Idle, Run, SlashRL, SlashLR, Overhead, Lunge) with reference/animations/build_moves.py + pack_moves.js into ReplicatedStorage.MoveAnims (F3). First read those two files and one existing power's clips + client to see how a held prop is attached and how two-hand grips are posed; write the steps into methods.md. Weld the katana by its pivot (= grip point, F10) to RightHand with a Weld whose C0 is in the hand's space (lessons). Optional owner question at a natural stop: keep the models as packages or unlink them (F10 package caveat).
+Build step 2, following methods.md "Clip pipeline" steps 8 then 7: (a) script_read the live ReplicatedStorage.MoveAnims header + one clip (format) and reference/moves/BattleDanceClient.client.luau (prop weld + MoveFx calls); note both in methods. (b) Write jobs/2026-12-06-samurai-3/assets/build-samurai-clips.py: rig + KatanaProxy, a small two-hand solver, the 7 clips (SamuraiDraw, SamuraiIdle loop, SamuraiRun loop UPPER, SamuraiSlashRL, SamuraiSlashLR, SamuraiOverhead ~33 f, SamuraiLunge ~42 f), still renders, bake to assets/samurai-clips.luau. (c) Check renders by eye, show the owner a contact sheet before putting clips in Studio. Do not read build_moves.py again beyond the line numbers in methods. Optional owner question at a natural stop: keep the models as packages or unlink them (F10).
 
 ## Read first
-1. This file. 2. findings.md (F3, F10, design P1). 3. methods.md (Blender steps only if the model changes). 4. reference/animations/build_moves.py and pack_moves.js.
+1. This file. 2. findings.md (F10, F11, design P1). 3. methods.md "Clip pipeline" only.
 
 ## Leads to re-check
 None.
@@ -59,3 +60,5 @@ None
 ## Chain so far
 - Started by session 5f533bfc-2ccb-4c30-ad36-206416e011c6 at 2026-12-06 21:00 (continues jobs/2026-12-06-samurai-2/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 21:00 by session 5f533bfc-2ccb-4c30-ad36-206416e011c6
+- Resumed by session 781ebdf6-a399-4a80-b2d8-0cbf887879a9 at 2026-12-06 21:01
+- Hand-off #2 saved 2026-12-06 21:04 by session 781ebdf6-a399-4a80-b2d8-0cbf887879a9

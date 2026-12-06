@@ -12,6 +12,8 @@ Current state only, under 8 KB. SETTLED = verified; LEAD = re-check before relyi
 - F8 SETTLED: Build template for the katana: reference/models/assets/battle-axe/build-battle-axe.py (359 lines): reset(), material(hex) -> M_hexcode, Mesh class (box with 1-segment bevel, 8-sided cyl/cone, prism from (x,z) outline, pyramid, wedge_strip for a thin cutting edge), PLACE matrix (grip point at the right hand, +z -> forward), 5-stud preview figure, cameras, EEVEE renders, FBX export (FBX_SCALE_UNITS, axis_forward Z, up Y, mesh_smooth_type FACE) + layout JSON of offsets from RightHand. Its HERE path points at another PC: set HERE to jobs/2026-12-06-samurai-2/assets. Blender is open with only the default scene (Cube, Camera, Light). Source: file read + get_objects_summary 2026-12-06 20:44.
 - F7 SETTLED: New-power hit feel: shake 0.6-1.2 studs, hit-stop 0.06-0.08 s, flash 0.25 s; at least 6 VFX layers per hit; impacts use stars/shards, not rings. Source: design-philosophy settled clashes 1, 3, 7, 11.
 
+- F11 SETTLED: Clip pipeline read and written to methods.md "Clip pipeline". reference/animations has moves.blend + baked.luau (50 clips, from another PC); reference/moves holds copies of other powers' server/client scripts (BattleDance, Beast, ...) to read for patterns; reference/models/characters/werewolf exists but build_moves.py's WEREWOLF path is the other PC's. So bake Samurai clips with a separate script, not a full build(). Source: file reads 2026-12-06 21:02.
+
 ## Decisions
 Source for D1-D8: owner reply "2. b / otherwise a for the rest", 2026-12-06 ~20:45 (options as listed in HANDOFF Waiting on me of hand-off #1).
 - D1 Rarity B: slashes ~35-45 dmg, lunge ~60. Rejected: A, S.

@@ -14,6 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-5/
 Build step 2 (clips) round 1 done: assets/build-samurai-clips.py written and run, contact sheet made and sent to the owner (F12). Left-hand reach misses on several keys still to tune. Nothing in Studio changed yet.
 
 ## Route so far
@@ -64,3 +65,5 @@ None
 - Hand-off #1 saved 2026-12-06 21:10 by session 4626f990-57f1-4e35-ba2c-994693e5d5e4
 - Resumed by session 771b20f1-c0ba-4495-b87e-321153e9fc0a at 2026-12-06 21:20
 - Hand-off #2 saved 2026-12-06 21:27 by session 771b20f1-c0ba-4495-b87e-321153e9fc0a
+- Resumed by session c0f10b67-731e-4cb2-806c-7cbc7308c99e at 2026-12-06 22:14
+- Closed, continued in jobs/2026-12-06-samurai-5/

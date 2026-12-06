@@ -72,6 +72,7 @@ def arm(sx, a):
 
 LIMS = [(-180, 180)] * 3 + [(0, 150)] + [(-90, 90)] * 3
 LAM = 2e-6
+GRIP_GAP = 0.45  # studs between the hand centres on the tsuka
 RSEEDS = [(60, 0, 0, 60, 0, 0, 0), (100, 0, 20, 30, 0, 0, 0), (40, 0, -30, 100, 0, 0, 0)]
 LSEEDS = [(a[0], -a[1], -a[2], a[3], a[4], -a[5], -a[6]) for a in RSEEDS]
 
@@ -112,7 +113,7 @@ def orth(e, b):
 
 
 # ---------- keys -> joint angles ----------
-state = {"R": list(RSEEDS[0]), "L": list(LSEEDS[0]), "grip0": None, "blade0": None}
+state = {"R": list(RSEEDS[0]), "L": list(LSEEDS[0]), "grip0": None, "blade0": None, "good": []}
 report = []
 
 
@@ -126,20 +127,31 @@ def solve_key(clip, k):
         goal = Vector(hand[1]) if hand[0] == "t" else Ti @ Vector(hand[1])
     gb = (R3i @ Vector(k["blade"])).normalized()
     ge = orth(R3i @ Vector(k["edge"]), gb) if k.get("edge") else None
-    ra = solve(1, state["R"], RSEEDS, lambda h, b, e: 4 * (h - goal).length_squared + 2 * (1 - b.dot(gb)) + (1 - e.dot(ge) if ge else 0))
+    def rcost(h, b, e):
+        return 4 * (h - goal).length_squared + 2 * (1 - b.dot(gb)) + (1 - e.dot(ge) if ge else 0)
+    ra = solve(1, state["R"], RSEEDS + [s[0] for s in state["good"]], rcost)
     h, b, e = arm(1, ra)
     if k.get("sheathed"):
         state["grip0"], state["blade0"] = T @ h, (T.to_3x3() @ b).normalized()
     left = k.get("left", "grip")
     la, lerr = [0] * 7, 0.0
-    if left == "grip":
-        lg = h - 0.55 * b
-        la = solve(-1, state["L"], LSEEDS, lambda lh, lb, le: (lh - lg).length_squared + 0.3 * (1 - lb.dot(b)))
+    if left == "grip":  # alternate: the right grip gives a little so the left hand can reach it
+        la = state["L"]
+        for i in range(4):
+            lg, bb = h - GRIP_GAP * b, b
+            la = solve(-1, la, LSEEDS + [s[1] for s in state["good"]], lambda lh, lb, le: (lh - lg).length_squared + 0.3 * (1 - lb.dot(bb)))
+            if i == 3 or (arm(-1, la)[0] - lg).length < 0.08:
+                break
+            lh0 = arm(-1, la)[0]
+            ra = solve(1, ra, RSEEDS, lambda h, b, e: rcost(h, b, e) + 3 * (h - GRIP_GAP * b - lh0).length_squared)
+            h, b, e = arm(1, ra)
     elif left == "saya":  # hold the saya just below its mouth
         lg = Ti @ (state["grip0"] + 0.6 * state["blade0"])
         la = solve(-1, state["L"], LSEEDS, lambda lh, lb, le: (lh - lg).length_squared)
     if left:
         lerr = (arm(-1, la)[0] - lg).length
+    if left == "grip" and lerr < 0.1:  # good two-hand solutions become seeds for later keys
+        state["good"] = (state["good"] + [(ra, la)])[-8:]
     state["R"], state["L"] = ra, la
     report.append({"clip": clip, "f": k["f"], "hand": round((h - goal).length, 3), "blade_deg": round(math.degrees(math.acos(max(-1, min(1, b.dot(gb))))), 1),
                    "left": round(lerr, 3)})
@@ -231,6 +243,11 @@ B2R = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
 def animate(objs, kat, saya):
+    for name, (s, length, mask, loop, keys) in CLIPS.items():  # warm-up pass: fills state["good"] with seeds
+        state["R"], state["L"] = list(RSEEDS[0]), list(LSEEDS[0])
+        for k in keys:
+            solve_key(name, k)
+    report.clear()
     for name, (s, length, mask, loop, keys) in CLIPS.items():
         state["R"], state["L"] = list(RSEEDS[0]), list(LSEEDS[0])
         solved = [(k["f"], solve_key(name, k), k.get("root_pos", (0, 0, 0))) for k in keys]

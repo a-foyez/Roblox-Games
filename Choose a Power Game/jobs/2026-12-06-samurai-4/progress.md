@@ -8,3 +8,6 @@
 - 2026-12-06 21:25 — Contact sheet sent to owner
 - 2026-12-06 21:25 — Hand-off #2 started
 - 2026-12-06 21:27 — Hand-off #2 saved
+- 2026-12-06 22:14 — Resumed by session c0f10b67
+- 2026-12-06 22:20 — Owner: sheet looks fine, fix hands. Solver now alternates arms + seeds from good solutions (F13); rerun: left hand fixed on Idle/Draw/Run/guard/Lunge
+- 2026-12-06 22:21 — Hand-off #3 started; closed, continued in jobs/2026-12-06-samurai-5/

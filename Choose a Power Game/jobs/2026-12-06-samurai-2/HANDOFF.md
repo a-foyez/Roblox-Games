@@ -36,7 +36,7 @@ None.
 - Style references in Studio: ReplicatedStorage.Guardian.Sword_* (F4).
 
 ## Waiting on me
-None. Next owner check: the round-1 katana renders (not yet sent).
+Owner's verdict on the round-1 renders (34, hilt, figure were sent at 20:50 at the end of hand-off #2; skip re-sending those three).
 
 ## Don't redo
 Reading the docs (F1-F8). The owner interview (D1-D8). P1 approval (D9). The round-1 build (F9): rerun or tweak the script, don't rewrite it.

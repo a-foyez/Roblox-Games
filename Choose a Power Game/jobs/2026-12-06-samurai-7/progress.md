@@ -7,3 +7,6 @@ Dated log, newest last.
 
 - 2026-12-06 23:00 — Hand-off #1 started
 - 2026-12-06 23:00 — Hand-off #1 saved
+- 2026-12-06 22:54 — Step 4 done: StarterPlayerScripts.SamuraiClient + PowerBar.COST, compiled in Edit, place saved v454 (F18)
+- 2026-12-06 22:54 — Hand-off #2 started
+- 2026-12-06 22:55 — Hand-off #2 saved

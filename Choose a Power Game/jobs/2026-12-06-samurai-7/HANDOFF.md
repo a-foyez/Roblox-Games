@@ -14,19 +14,22 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Step 3b DONE: ServerScriptService.Samurai + AbilityService wiring + SAMURAI.DashTime, saved v453 (F17). Next: SamuraiClient, then PowerBar.COST, then owner playtest.
+Step 4 DONE: StarterPlayerScripts.SamuraiClient + PowerBar.COST, saved v454 (F18). Next: owner playtest vs dummies (step 5), then fix what they report.
 
 ## Route so far
 1. samurai/: docs, interview D1-D8, design P1 approved (D9).
 2. samurai-2/: katana built (F8, F9), approved and exported (D10), uploaded and repaired in Studio (D11, F10).
 3. samurai-3/ to samurai-5/: clip pipeline (F11), clip script (F12), solver fix (F13), tuning (F14), splice (F15).
 4. samurai-6: Registry + CombatConfig.SAMURAI (F16); server module + wiring (F17).
+5. samurai-7: SamuraiClient + PowerBar.COST (F18).
 
 ## Next action
-Step 4: write StarterPlayer.StarterPlayerScripts.SamuraiClient (--!strict LocalScript). First script_read ComboBoxerClient lines 600-670 only (click bind at priority 3000 while Equipped == "Samurai", FireServer("Samurai", cam look)) and LucilleClient lines 117-175 and 321-345 only (prop weld + Heartbeat wear loop + MoveFx.loop). Client must: weld ReplicatedStorage.SamuraiKatana to RightHand by pivot with C0 = CFrame.Angles(0,0,rad(90)) while Equipped == "Samurai", else weld it into the saya; weld SamuraiSaya to LowerTorso with the frame in jobs/2026-12-06-samurai-4/assets/samurai-layout.json while SamuraiPower; play SamuraiDraw when SamuraiDrawnAt is under Draw s old; MoveFx.loop SamuraiIdle standing / SamuraiRun moving; on "slash" play Clips[step], on "lunge" play SamuraiLunge, owner dashes Dash studs over DashTime after Windup (FOV kick); on "stab"/"slash" with landed: gold trail, star impact, shake 0.8, hit-stop 0.07 (F7, P1 Feel). Then add `Samurai = tostring(C.SAMURAI.Cost)` to PowerBar.COST (line ~47). Check in Edit with execute_luau (loadstring the source), save, then ask the owner to playtest vs dummies.
+Get the owner playtest result (asked in the hand-off reply: equip Samurai in the Test Arena vs dummies; check the draw on first equip, saya at the left hip, katana in both hands in Ko-Gasumi idle, guard run, R-L / L-R / overhead cycle, lunge-stab from 7-14 studs, gold trail, hit star/smoke/flash/shake, PowerBar cost 5-15). Fix each report in SamuraiClient (or server/config), loadstring-check in Edit, save, ask for a retest. Likely tuning points: saya/katana placement (SAYA, GRIP constants), trail attachment span, dash speed. When the owner is happy, mark Done and ask about nerfs (NerfsPending).
+
+(Old step 4 brief, done, F18:) write StarterPlayer.StarterPlayerScripts.SamuraiClient (--!strict LocalScript). First script_read ComboBoxerClient lines 600-670 only (click bind at priority 3000 while Equipped == "Samurai", FireServer("Samurai", cam look)) and LucilleClient lines 117-175 and 321-345 only (prop weld + Heartbeat wear loop + MoveFx.loop). Client must: weld ReplicatedStorage.SamuraiKatana to RightHand by pivot with C0 = CFrame.Angles(0,0,rad(90)) while Equipped == "Samurai", else weld it into the saya; weld SamuraiSaya to LowerTorso with the frame in jobs/2026-12-06-samurai-4/assets/samurai-layout.json while SamuraiPower; play SamuraiDraw when SamuraiDrawnAt is under Draw s old; MoveFx.loop SamuraiIdle standing / SamuraiRun moving; on "slash" play Clips[step], on "lunge" play SamuraiLunge, owner dashes Dash studs over DashTime after Windup (FOV kick); on "stab"/"slash" with landed: gold trail, star impact, shake 0.8, hit-stop 0.07 (F7, P1 Feel). Then add `Samurai = tostring(C.SAMURAI.Cost)` to PowerBar.COST (line ~47). Check in Edit with execute_luau (loadstring the source), save, then ask the owner to playtest vs dummies.
 
 ## Read first
-1. This file. 2. findings.md Design P1 (D9), F16, F17. 3. methods.md item 9 only. Nothing else whole (resume alone costs ~50%).
+1. This file. 2. findings.md F17, F18 only. Read SamuraiClient in Studio only around the lines a report points at. Nothing else whole (resume alone costs ~50%).
 
 ## Leads to re-check
 None.
@@ -39,10 +42,10 @@ None.
 - Server messages and attributes: F17.
 
 ## Waiting on me
-None.
+Owner playtest report vs dummies (step 5).
 
 ## Don't redo
-Everything through samurai-6: docs, interview, P1, katana, clips, splice, Registry, CombatConfig, ServerScriptService.Samurai and its AbilityService wiring (F15-F17). Do not re-read samurai-clips.luau or ComboBoxer whole.
+Everything through samurai-6: docs, interview, P1, katana, clips, splice, Registry, CombatConfig, ServerScriptService.Samurai and its AbilityService wiring, SamuraiClient, PowerBar.COST (F15-F18). Do not re-read samurai-clips.luau, ComboBoxer, LucilleClient or MoveFx whole.
 
 ## Gotchas
 - Every one-shot clip needs a MoveFx PRIORITY entry (already added for the Samurai ones).
@@ -52,10 +55,10 @@ Everything through samurai-6: docs, interview, P1, katana, clips, splice, Regist
 - script_read with a line range needs should_read_entire_file = false plus both line numbers.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, version 453
+- Place saved in Studio: yes, version 454
 - Rojo in sync: not used
 - .blend files: samurai-4/assets/samurai-clips.blend and samurai-2/assets/katana.blend saved, untouched since
-- Only in Studio (not in this folder): Registry/CombatConfig edits (F16, F17), ServerScriptService.Samurai and AbilityService lines (F17), package colour/yaw repairs (F10), spliced MoveAnims/MoveFx (rebuildable from samurai-4 assets)
+- Only in Studio (not in this folder): Registry/CombatConfig edits (F16, F17), ServerScriptService.Samurai and AbilityService lines (F17), SamuraiClient and the PowerBar.COST line (F18), package colour/yaw repairs (F10), spliced MoveAnims/MoveFx (rebuildable from samurai-4 assets)
 
 ## Queue
 None
@@ -63,4 +66,6 @@ None
 ## Chain so far
 - Started by session ef10d06d-75bb-433a-8dd7-4cda85d71a2f at 2026-12-06 22:59 (continues jobs/2026-12-06-samurai-6/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 23:00 by session ef10d06d-75bb-433a-8dd7-4cda85d71a2f
+- Resumed by session bd1a1a6f-1115-49fe-95f2-19d065eda852 at 2026-12-06 22:51
+- Hand-off #2 saved 2026-12-06 22:55 by session bd1a1a6f-1115-49fe-95f2-19d065eda852
 

@@ -31,27 +31,27 @@ reason), and `docs/design-philosophy.md` is updated with what they teach, new cl
 Source: those two owner messages, 2026-12-06 ~16:22-16:25.
 
 ## Status
-Deep pass reading ~95% done (notes in jobs/2026-12-06-design-philosophy/notes-*.md; coverage table and clashes C6-C12
-in that folder's findings.md). Not done: 10 renders, the rewrite of docs/design-philosophy.md, the owner's clash calls.
+Deep pass reading 100% done (notes in jobs/2026-12-06-design-philosophy/notes-*.md incl. notes-3b-renders.md; coverage
+table and clashes C6-C12 in that folder's findings.md). Not done: the rewrite of docs/design-philosophy.md, the owner's clash calls.
 
 ## Route so far
 1. Old job (jobs/2026-12-06-design-philosophy/): first pass wrote docs/design-philosophy.md; owner settled 5 clashes (D3).
 2. Deep pass: 7 agents read text, screenshots, renders, build scripts, code, animations; 4 .blend opened (old F7);
    54 moves compared with the live place (47 same, 7 place-newer). Results in old folder notes-*.md.
 3. Found 7 new clashes C6-C12 (old findings.md), biggest: every VFX recipe is Bright and Fun, none Action Battle (C6).
+4. Last 10 renders viewed (notes-3b-renders.md): confirm C6/C8/C9/C11; mana-ballista + set-ablaze impacts match
+   Action Battle dials; colosseum and moon-base round walled floors suit 1v1v1v1 (C10). Coverage now 100%.
 
 ## Next action
-Look at the 10 renders left (old notes-3-models.md header lists them: mana-ballista round1-sheet-a.png, phantom-fist
-front34.png, set-ablaze r1-lineup.png + r1-rings.png, 7 arena `<arena>-aerial.png`, moon-base named `moonbase-*`)
-at small size, in the main chat or one agent writing notes-3b-renders.md in the OLD folder. Then old methods.md step 8
-(rewrite docs/design-philosophy.md, under ~200 lines, clashes C6-C12 listed for the owner) and step 9 (reply).
+Old methods.md step 8: rewrite docs/design-philosophy.md (under ~200 lines, clashes C6-C12 listed for the owner),
+reading the notes files one at a time. Then step 9 (reply in plain English: what changed, the clash list).
 
 ## Read first
 1. jobs/2026-12-06-design-philosophy/findings.md (F1-F7, Coverage, C6-C12, D1-D3)
 2. jobs/2026-12-06-design-philosophy/methods.md steps 8-9
 3. docs/design-philosophy.md (current output)
 4. The notes files, one at a time, while rewriting: notes-1-text, 1b-text, 2-screenshots, 3-models, 6-code,
-   6b-compare, 7-animations (all in jobs/2026-12-06-design-philosophy/)
+   6b-compare, 7-animations, 3b-renders (all in jobs/2026-12-06-design-philosophy/)
 
 ## Leads to re-check
 None
@@ -85,3 +85,5 @@ None
 ## Chain so far
 - Started by session 6847bd46-e68d-41d2-b8c4-e4edbef11b60 at 2026-12-06 16:24 (continues jobs/2026-12-06-design-philosophy/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 16:26 by session 6847bd46-e68d-41d2-b8c4-e4edbef11b60
+- Resumed by session 76d68feb-e2eb-4bd0-b875-8ba86535e49a at 2026-12-06 16:27
+- Hand-off #2 saved 2026-12-06 16:33 by session 76d68feb-e2eb-4bd0-b875-8ba86535e49a

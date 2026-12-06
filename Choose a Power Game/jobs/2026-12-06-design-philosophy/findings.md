@@ -45,7 +45,7 @@ Notes from the deep-pass agents: `notes-1-text.md`, `notes-1b-text.md`, `notes-2
 | VFX Recipes (V01-V24), Character and Model Design Method | read (notes-1) |
 | Map Design Method, Map Recipes M01-M13, arena GUIDE.md, models JSON, 5 Changelogs | read (notes-1, 1b) |
 | Screenshots: Catalogue + 29 shots (all fight/VFX/weapon/char/UI) | looked at (notes-2); pets, prop kits, environments skipped (not this game) |
-| Model renders | 17/27 looked at (notes-3 s1); left: mana-ballista, phantom-fist, set-ablaze, 7 arena aerials |
+| Model renders | 27/27 looked at (notes-3 s1 + notes-3b-renders); arenas: aerial only (other angles skipped: same maps) |
 | build-*.py: 3 in full + grep of all 27 | read (notes-3 section 2) |
 | .blend: tesla, guardian, inferno, lucille | opened (F7) |
 | moves/*.luau: Combat, CombatConfig, MoveFx, MoveAnims, Ragdoll, TestDummies, Inferno, Lucille | read (notes-6); InfernoClient/LucilleClient by search only |

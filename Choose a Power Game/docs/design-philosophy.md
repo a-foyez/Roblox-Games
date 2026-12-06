@@ -1,4 +1,4 @@
-# Design philosophy: "Choose a Power, GET NERFED!"
+﻿# Design philosophy: "Choose a Power, GET NERFED!"
 
 The baseline for every new power, model or effect. Read this before conceptualising, scripting or modelling a power.
 Built from the owner's Style Bible in `reference/` (git-ignored copy) and the live place (`docs/power-standards.md`,
@@ -6,7 +6,7 @@ the detailed rulebook: this page says *what* and *why*, that one says *exactly h
 `jobs/2026-12-06-design-philosophy/` (first pass + deep-pass notes `notes-*.md`) and `-2/`.
 
 Priority when sources disagree: the owner's latest word > this game's notes > `reference/Action Battle/` >
-`reference/` method notes. Settled and open clashes are at the bottom; raise any new clash, never pick silently.
+`reference/` method notes. Settled clashes are at the bottom; raise any new clash, never pick silently.
 
 ## The game in one line
 A 1v1v1v1 sword arena where every fighter carries a superpower: every power must read in half a second from across
@@ -114,22 +114,15 @@ power-standards 4 and 6 where they differ. Existing powers keep their current lo
 5. **Model shading:** reference wants flat shading and bevelled blocky shapes; place models export smoothing and follow
    the "Quality-First Directive" (custom meshes, never stacked primitives).
 
-## Open clashes from the deep pass (owner to decide; until then this page's rule above stands)
-- **C6 Style family:** all 24 VFX Recipes (incl. V22-V24, this game's ancestors) and arenas M07-M13 are filed
-  **Bright and Fun**; none is Action Battle, and START HERE says one style per game, never mix. Pick: (A) Action
-  Battle, reuse recipe *timing and structure* only, recolour (recommended); (B) switch the game to Bright and Fun.
-- **C7 Shake and hit-stop:** recipes use little or no shake (V24: only on your own landed hits); VFX Method 11 says
-  hit-stop 0.05-0.08 s vs the dial's 0.06-0.08. (A) keep settled clash 1 for everyone (recommended for hits on you);
-  (B) recipe style: big shake only on your own landed hits.
-- **C8 Screenshot style:** S05 (only Action Battle shot) is bright daylight and shows blood; UI shots use Bright and
-  Fun colours; approved weapons carry pink/gold/cyan toy-like accents that compete with team red/blue. Proposed rule:
-  no blood; reuse UI layouts not palettes; power accents must not be pure red or blue (cyan kept off team-blue hue).
-- **C9 Shapes:** effects use 12-sided tubes and icosphere orbs; Inferno layers see-through glow shells; Guardian
-  armour metallic 0.35; characters are bevel-less lofts. Proposed: allowed for effects and characters, still flat-shaded.
-- **C10 Arena size:** recipes are 3v3 squad maps; a 180x180 or r102 floor may be too big for four players. Proposed:
-  colosseum/moon-base shape, floor size set by a playtest.
-- **C11 Rings on impact:** Bright and Fun Changelog (5 Dec) bans circles, rings, ground lines and spheres on impacts;
-  Action Battle VFX note lists shockwave rings. Reference renders use rings on travel/charge only, stars on impact.
-  Proposed: rings for telegraph and travel, stars and shards on impact.
-- **C12 `bodyOf` home:** reference and live CombatConfig hold `C.bodyOf`/`solidRay`/`segDist`; power-standards 3 says
-  reach `bodyOf` via Ballista. Proposed: fix power-standards to say CombatConfig.
+**Owner, 2026-12-06: "Accept all"** for the seven deep-pass clashes below (suggested picks).
+6. **Style family:** the reference's VFX Recipes (V22-V24) and arenas (M07-M13) are filed Bright and Fun. The game
+   stays **Action Battle**: reuse a recipe's timing and structure only, recoloured to the Action Battle palette.
+7. **Shake:** settled clash 1 holds for every hit, on everyone (not the recipes' "own landed hits only"); hit-stop
+   0.06-0.08 s.
+8. **Screenshot style:** no blood; reuse reference UI layouts, not their colours; a power's accent is never pure red
+   or blue, and cyan is kept clearly off team blue.
+9. **Shapes:** effects may use 12-sided tubes, low icosphere orbs and see-through glow shells; characters may be
+   bevel-less lofts; light metallic allowed. All still flat-shaded.
+10. **Arena size:** round walled floor like colosseum/moon base; exact floor size set by a 4-player playtest.
+11. **Rings:** rings only for telegraph, charge and travel; impacts use stars and shards, never rings or spheres.
+12. **`bodyOf` home:** `CombatConfig.bodyOf` (with `solidRay`, `segDist`); power-standards 3 fixed to match.

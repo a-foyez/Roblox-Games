@@ -32,7 +32,7 @@ Source: those two owner messages, 2026-12-06 ~16:22-16:25.
 
 ## Status
 Done 2026-12-06 16:40: deep pass 100% read and docs/design-philosophy.md rewritten (126 lines) with open clashes
-C6-C12 and proposed picks. Only the owner's clash calls remain (then apply them to the doc and power-standards.md).
+C6-C12 and proposed picks. Owner said "Accept all" (~16:45); applied as settled 6-12 (old findings D4). Job closed.
 
 ## Route so far
 1. Old job (jobs/2026-12-06-design-philosophy/): first pass wrote docs/design-philosophy.md; owner settled 5 clashes (D3).

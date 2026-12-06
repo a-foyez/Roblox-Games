@@ -73,4 +73,6 @@ Notes from the deep-pass agents: `notes-1-text.md`, `notes-1b-text.md`, `notes-2
   user to decide; never silently override. Why: index Step 3 and CLAUDE.md rule on user corrections.
 - D3: Owner, 2026-12-06 16:20: "Follow the reference" for all 5 clashes in docs/design-philosophy.md. Applies to new powers;
   existing powers unchanged until asked. Noted at the top of power-standards sections 4 and 6.
+- D4: Owner, 2026-12-06 ~16:45: "Accept all" suggested picks for C6-C12; written as settled 6-12 in
+  docs/design-philosophy.md, power-standards 3 bodyOf line fixed (C12).
 

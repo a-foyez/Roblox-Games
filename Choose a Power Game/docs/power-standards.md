@@ -82,7 +82,8 @@ Rules:
   mates and rewinds targets by the attacker's ping (+0.1 s, max 0.25 s, at most 32 studs/s) so runners can be hit.
 - Target list: reuse `Ballista.bodies()` (players' characters, TestArena.Dummies, workspace Mirages, Guardians,
   Teslas). Skip own summons by `Owner == userId` / `MirageOwner == userId`, a `State == "Hidden"` Tesla, and players
-  whose `Fighting`/`TestMode` is not true. `bodyOf(part)` walks up Models to the one with a Humanoid.
+  whose `Fighting`/`TestMode` is not true. `CombatConfig.bodyOf(part)` walks up Models to the one with a Humanoid
+  (shared by client and server, with `C.solidRay` and `C.segDist`; owner 2026-12-06, C12).
 - Line shots (Ballista): pierce bodies, stop at the first CanCollide surface, then everyone whose root is within
   Radius of the line is a victim; no stuck-in prop on a surface with Transparency 1. Auto-aim (Shuttle): the server
   picks the nearest living valid body in Range with a clear line; the client only clicks.

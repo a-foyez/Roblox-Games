@@ -6,10 +6,28 @@ Current state only, under 8 KB. SETTLED = verified; LEAD = re-check before relyi
 - F1 SETTLED: A power = Registry entry + CombatConfig.SAMURAI + ServerScriptService.Samurai + StarterPlayerScripts.SamuraiClient (+ optional ReplicatedStorage.SamuraiFx). LMB bound at priority 3000 returning Sink while Equipped == Id. Source: docs/power-standards.md 1, 2, 4.
 - F2 SETTLED: Melee hitbox to reuse: box in front of the root by the flat camera look, `ComboBoxer.victims(...)` (lag rewind, mates, walls). Gap pattern for no-stamina attacks (Combo Boxer). Source: power-standards 3.
 - F3 SETTLED: Body animation = clips baked in Blender (reference/animations/build_moves.py + pack_moves.js) into ReplicatedStorage.MoveAnims named Samurai + action, played with MoveFx.clip/loop/letGo; joint masks let legs keep walking. Other creators' animation ids don't load. Source: power-standards 4, design-philosophy 3, lessons.
-- F4 LEAD: Base melee is punching (MeleeController, punch 20, every 3rd 40); the old sword was removed from MatchInstance. Source: jobs/2026-11-21-melee-combat findings F1; power-standards 5.
-- F5 LEAD: Registry Key strings already used: F,E,R,T,G,C,Y,U,Z,V,B,N,J,K,Click. Source: power-standards 2 (check live).
+- F4 SETTLED: Base melee is punching (StarterPlayerScripts.MeleeController exists); no sword Tool anywhere in the place. Sword meshes to look at for style only: ReplicatedStorage.Guardian.Sword_* and ManaBallista.Greatsword*. Source: execute_luau scan 2026-12-06 20:40.
+- F5 SETTLED: Keys used: F,E,R,T,G,C,Y,U,Z,Click,V,B,N,J,K,L; newer powers use their own name (Kickstar, Mjolnir, Impale, Copy...). Use Key = "Samurai". Source: script_grep on AbilityRegistry 2026-12-06 20:40.
 - F6 SETTLED: New models: flat-shaded, bevelled blocky (0.02-0.06 chamfer), 8-sided cylinders, 3-5 flat colours, one mesh per part+colour named Group_Zone_HEX, 10-25 zones for a prop, built from a script (build-katana.py), renders 3/4 front/side/close-up, every Blender step written to methods.md. Source: design-philosophy 1 + settled clash 5; power-standards 6; lessons.
 - F7 SETTLED: New-power hit feel: shake 0.6-1.2 studs, hit-stop 0.06-0.08 s, flash 0.25 s; at least 6 VFX layers per hit; impacts use stars/shards, not rings. Source: design-philosophy settled clashes 1, 3, 7, 11.
 
 ## Decisions
-- None yet: waiting on the owner interview (HANDOFF Waiting on me).
+Source for D1-D8: owner reply "2. b / otherwise a for the rest", 2026-12-06 ~20:45 (options as listed in HANDOFF Waiting on me of hand-off #1).
+- D1 Rarity B: slashes ~35-45 dmg, lunge ~60. Rejected: A, S.
+- D2 Every attack costs a little stamina (slashes and lunge). Rejected: free slashes with only a Gap; nothing costs.
+- D3 Unsheath ~0.6-0.8 s on first equip only, no attacks during it; saya stays on the left hip all round. Rejected: saya vanishes; 0.4 s draw.
+- D4 Lunge is automatic: click with nearest enemy in front beyond slash reach (~7) but within ~14 studs. Rejected: own key; hold to charge.
+- D5 Chain R-L -> L-R -> overhead, resets to R-L after ~1 s idle. Rejected: random; fixed loop.
+- D6 Swapping power: katana snaps into the saya, no anim; swapping back = in hand instantly. Rejected: always in hand; hidden.
+- D7 Accent gold (habaki): trails white core + pale gold edge. Rejected: steel-white; other.
+- D8 No block/parry for now.
+
+## Proposed design (P1, NOT approved yet; sent to owner 2026-12-06 ~20:50)
+- Registry: Id/Key "Samurai", Rarity B, Cooldown 0, NerfsPending = true. CombatConfig.SAMURAI.
+- Slashes (LMB, target in reach): box 8w x 8h x 7 deep in front (ComboBoxer.victims). R-L 35, L-R 35, overhead 45; Cost 5 st each; Gap 0.55 s (one cycle 115 dmg / 1.65 s = ~70 DPS, at the cap). Chain resets to R-L after 1 s idle.
+- Lunge (LMB, nearest valid body in front, flat dist 7-14, clear line): 0.15 s wind-up tell, dash ~8 studs forward (owner client moves itself), stab box 4x6x6 at the tip: 60 dmg, Cost 15, Gap 0.9 s. No target in either range = plain slash into air (no cost, D: no target = no cost).
+- Draw: first equip of the round only, 0.7 s, no attacks; saya welded to left hip while the power is owned; katana in the saya when another power is equipped (D6).
+- Clips (MoveAnims): SamuraiDraw, SamuraiIdle (Ko-Gasumi loop), SamuraiRun (upper-body guard mask, legs keep walking), SamuraiSlashRL, SamuraiSlashLR, SamuraiOverhead (~33 f), SamuraiLunge (~42 f). Both hands on the tsuka in every clip but Draw.
+- Model: build-katana.py; katana 4.5 studs (blade 3.2, hilt 1.1) + saya, ~15-20 zones, gold habaki accent.
+- Feel: gold trail (white core, pale gold edge), star impact + dark smoke, shake 0.8, hit-stop 0.07, flash 0.25, lunge FOV kick.
+- Build order: 1 model in Blender (renders for approval) -> 2 clips -> 3 server/config/registry -> 4 client + FX -> 5 owner play-test.

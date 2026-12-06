@@ -6,3 +6,7 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-06 20:35 — Docs read; owner interview Q1-Q8 drafted (HANDOFF Waiting on me)
 - 2026-12-06 20:36 — Hand-off #1 started
 - 2026-12-06 20:37 — Hand-off #1 saved
+- 2026-12-06 20:40 — Resumed by session 9b225b7b; F4, F5 settled
+- 2026-12-06 20:48 — Owner answered Q2 b, rest a (D1-D8); design P1 written in findings, sent for approval
+- 2026-12-06 20:52 — Hand-off #2 started
+- 2026-12-06 20:54 — Hand-off #2 saved

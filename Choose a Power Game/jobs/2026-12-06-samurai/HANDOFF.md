@@ -14,27 +14,30 @@ Source: proposed by session fca4f1c6, 2026-12-06 20:33 (not yet confirmed)
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Not started building. Docs read, questions drafted and sent to the user (below in Waiting on me). Nothing changed in Studio or Blender.
+Interview done (D1-D8). Design P1 (findings "Proposed design") sent to the owner, not yet approved. Nothing built; nothing changed in Studio or Blender.
 
 ## Route so far
-1. Read lessons, design-philosophy, power-standards (see findings F1-F5).
-2. Drafted the owner interview (Waiting on me).
+1. Read lessons, design-philosophy, power-standards (F1-F7).
+2. Owner interview answered: Q2 b, the rest a (D1-D8).
+3. Wrote design P1 from D1-D8 and power-standards 3/5/8 (the 70 DPS cap sets Gap 0.55).
 
 ## Next action
-Get the user's answers to Q1-Q8 (Waiting on me); record them as D-entries in findings.md; then write the short design and get approval before any build.
+Get the owner's approval or changes to design P1 (Waiting on me); record as D9. Then build step 1: write jobs/2026-12-06-samurai/assets/build-katana.py in Blender per the schematic (Goal) and F6, render 3/4 front, side, close-up for approval.
 
 ## Read first
-1. This file. 2. findings.md. 3. docs/design-philosophy.md sections 1 and 3. 4. docs/power-standards.md sections 3, 4 (Body animation, Input), 6, 8. 5. reference/animations/build_moves.py (how clips are baked) only when starting animations.
+1. This file. 2. findings.md. 3. docs/design-philosophy.md section 1 (visuals) before modelling. 4. docs/power-standards.md section 6 (models) before modelling; sections 1-4 only when scripting. 5. reference/animations/build_moves.py only when starting clips.
 
 ## Leads to re-check
-- F4 (no sword in base combat; LMB = punch via MeleeController) - re-check with script_grep "Sword"/"MeleeController" in Studio.
-- F5 unused Registry Key strings - re-check AbilityRegistry before picking one.
+None (F4, F5 settled 2026-12-06 20:40).
 
 ## Results to reuse
-None yet.
+- Design P1 and D1-D8 in findings.md.
+- Style references in Studio: ReplicatedStorage.Guardian.Sword_* (F4).
 
 ## Waiting on me
-Owner interview (user answers in the new chat). Recommended pick first:
+Owner approval of design P1 (findings.md "Proposed design"): slash 35/35/45, 5 stamina, Gap 0.55; lunge 60, 15 stamina, reach 7-14; draw 0.7 s; clip list; build order.
+
+Answered interview (kept for reference; answers are D1-D8):
 Q1 Rarity/strength: (a, rec.) B - strong but skill-limited, slashes ~35-45 dmg, lunge ~60; (b) A - heavier hits, more stamina; (c) S.
 Q2 Cost: (a, rec.) slashes cost no stamina, only a Gap matched to the clip (like Combo Boxer), lunge costs ~15 stamina; (b) every attack costs a little; (c) nothing costs.
 Q3 Unsheath on first equip: (a, rec.) ~0.6-0.8 s draw, can't attack during it, the saya stays worn on the left hip for the round; (b) saya vanishes after the draw; (c) faster ~0.4 s.
@@ -45,7 +48,7 @@ Q7 Accent colour (one per power, not pure red/blue): (a, rec.) gold from the hab
 Q8 Blocking/parry: (a, rec.) none for now; (b) add later.
 
 ## Don't redo
-Reading the three docs (summary in findings).
+Reading the three docs (summary in findings). The owner interview (D1-D8).
 
 ## Gotchas
 - Animations are not Animation assets: clips are baked in Blender (reference/animations/build_moves.py, pack_moves.js) into ReplicatedStorage.MoveAnims; procedural Transform writes in PreSimulation (lessons). Two-hand grip needs both arms posed every clip.
@@ -63,3 +66,5 @@ None
 ## Chain so far
 - Started by session fca4f1c6-2820-483f-93ac-5460475493c6 at 2026-12-06 20:33
 - Hand-off #1 saved 2026-12-06 20:37 by session fca4f1c6-2820-483f-93ac-5460475493c6
+- Resumed by session 9b225b7b-bacd-4bdb-abad-dc1bf8146ebc at 2026-12-06 20:35
+- Hand-off #2 saved 2026-12-06 20:54 by session 9b225b7b-bacd-4bdb-abad-dc1bf8146ebc

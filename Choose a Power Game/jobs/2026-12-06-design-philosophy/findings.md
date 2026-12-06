@@ -31,6 +31,19 @@ LEAD (may have changed, re-check before relying on it). Rewrite or drop facts th
 - F5 SETTLED: `docs/power-standards.md` (418 lines, power-standards jobs 1-6) already holds detailed code, VFX,
   audio, model and balance rules from the live place. Source: read 2026-12-06.
 
+## Coverage (tick as each group is fully read; target 100%)
+| Group | Status |
+|---|---|
+| 00 START HERE, Action Battle notes | read |
+| VFX Method | read 1-10; 11 not |
+| Character and Model Design Method | headings + section 6 only |
+| VFX Recipes, Map notes, other style Changelogs | not read |
+| Screenshots (S01-S58 + Catalogue) | not looked at |
+| Model renders (27 folders) | not looked at |
+| build-*.py (37) and .blend (29) | not read / not opened |
+| moves/*.luau (62) vs live place | names matched only (F4), not compared |
+| animations/ | not read |
+
 ## Decisions
 - D1: Output = new `docs/design-philosophy.md` (the three sections asked for, short, pointing to power-standards.md
   for detail) plus a one-line pointer in CLAUDE.md and lessons.md. Why: a chat "I'll remember" is lost next chat;

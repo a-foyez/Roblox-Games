@@ -1,4 +1,4 @@
-# Hand-off: design philosophy from the reference folder
+﻿# Hand-off: design philosophy from the reference folder
 
 ## Goal
 "this is a gemini prompt. its basically exactly what i want you to do but take the best approach." The pasted prompt:
@@ -31,8 +31,7 @@ reason), and `docs/design-philosophy.md` is updated with what they teach, new cl
 Source: those two owner messages, 2026-12-06 ~16:22-16:25.
 
 ## Status
-First pass done 2026-12-06 16:15 (docs/design-philosophy.md, pointers in CLAUDE.md + lessons.md; owner settled 5
-clashes: follow the reference, D3). Deep pass not started.
+Closed at hand-off #3, continued in jobs/2026-12-06-design-philosophy-2/
 
 ## Route so far
 1. Reference folder was outside the project (hook blocks it); the user copied it to `reference/` (F1).
@@ -83,3 +82,5 @@ None
 - Hand-off #1 saved 2026-12-06 16:05 by session 22db3543-59fa-4f2e-8162-186790ecd757
 - Resumed by session a488c88c-748b-4474-91a5-7d15ccdbba6f at 2026-12-06 16:04
 - Hand-off #2 saved 2026-12-06 16:30 by session a488c88c-748b-4474-91a5-7d15ccdbba6f
+- Resumed by session 6847bd46-e68d-41d2-b8c4-e4edbef11b60 at 2026-12-06 16:18
+- Closed, continued in jobs/2026-12-06-design-philosophy-2/

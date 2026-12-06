@@ -1,4 +1,4 @@
-# Findings: design philosophy from the reference folder
+﻿# Findings: design philosophy from the reference folder
 
 Current state only, under 8 KB. Each fact has a source and is SETTLED (verified, will not change) or
 LEAD (may have changed, re-check before relying on it). Rewrite or drop facts that go stale.
@@ -30,20 +30,40 @@ LEAD (may have changed, re-check before relying on it). Rewrite or drop facts th
   hit-stop 0.06-0.08 s, flash 0.1-0.15 s. Source: reference/Action Battle/0,4,5,6,7.
 - F5 SETTLED: `docs/power-standards.md` (418 lines, power-standards jobs 1-6) already holds detailed code, VFX,
   audio, model and balance rules from the live place. Source: read 2026-12-06.
+- F7 SETTLED: 4 .blend files opened in Blender (tesla, guardian, inferno, lucille), not saved: 0 smooth faces
+  (all flat), no live modifiers (bevels applied in the mesh), 2.6k-6.2k tris each, 36-248 objects named
+  `<Part>_<Zone>_<HEX>`, one material per colour named `M_<HEX>`; dark bases in 4-9 grey/steel shades + one
+  accent family; only glow zones emit (strength 2.5-4); effect kits use `M_pv_<HEX>_<emission>_<alpha>` mats.
+  Source: Blender MCP execute_blender_code 2026-12-06 16:22, then read_homefile (empty scene).
 
 ## Coverage (tick as each group is fully read; target 100%)
+Notes from the deep-pass agents: `notes-1-text.md`, `notes-1b-text.md`, `notes-2-screenshots.md`, `notes-3-models.md`,
+`notes-6-code.md`, `notes-6b-compare.md`, `notes-7-animations.md` (this folder).
 | Group | Status |
 |---|---|
-| 00 START HERE, Action Battle notes | read |
-| VFX Method | read 1-10; 11 not |
-| Character and Model Design Method | headings + section 6 only |
-| VFX Recipes, Map notes, other style Changelogs | not read |
-| Screenshots (S01-S58 + Catalogue) | not looked at |
-| Model renders (27 folders) | not looked at |
-| build-*.py (37) and .blend (29) | not read / not opened |
-| moves/*.luau (62) vs live place | names matched only (F4), not compared |
-| animations/ | not read |
+| 00 START HERE, Action Battle notes, VFX Method 1-11 | read |
+| VFX Recipes (V01-V24), Character and Model Design Method | read (notes-1) |
+| Map Design Method, Map Recipes M01-M13, arena GUIDE.md, models JSON, 5 Changelogs | read (notes-1, 1b) |
+| Screenshots: Catalogue + 29 shots (all fight/VFX/weapon/char/UI) | looked at (notes-2); pets, prop kits, environments skipped (not this game) |
+| Model renders | 17/27 looked at (notes-3 s1); left: mana-ballista, phantom-fist, set-ablaze, 7 arena aerials |
+| build-*.py: 3 in full + grep of all 27 | read (notes-3 section 2) |
+| .blend: tesla, guardian, inferno, lucille | opened (F7) |
+| moves/*.luau: Combat, CombatConfig, MoveFx, MoveAnims, Ragdoll, TestDummies, Inferno, Lucille | read (notes-6); InfernoClient/LucilleClient by search only |
+| moves vs live place (54 files) | compared by checksum (notes-6b): 47 identical, 7 place-newer (Combat, CombatConfig, MoveFxRelay, BearTrap, Missile, MoveFx, MoveAnims) |
+| animations/ build_moves.py, pack_moves.js, baked.luau | read (notes-7); preview stills not viewed (minor), mp4 can't be watched |
 
+## Open clashes found in the deep pass (for the owner, D2)
+- C6: All 24 VFX Recipes, incl. V22-V24 "Superpower", are Bright and Fun; none is Action Battle; index says one style
+  per game, never mix (notes-1, 1b).
+- C7: Recipes use less shake (none, or own landed hits only); VFX Method 11 hit-stop 0.05-0.08 s vs dial 0.06-0.08 (notes-1).
+- C8: Screenshots: S05 (only Action Battle shot) is bright daylight and has blood; UI shots use Bright and Fun colours;
+  approved weapons have toy-like pink/gold/cyan accents that compete with team red/blue (notes-2).
+- C9: Effect models use 12-sided tubes and icosphere orbs; Inferno layers see-through glow shells; Guardian metallic
+  0.35; characters are lofted tubes with no bevels (notes-3 section 4).
+- C10: Arena recipes are 3v3 squad maps (M01-M06 large); 180x180 floor may be too big for 1v1v1v1 (notes-1, 1b).
+- C11: Bright and Fun Changelog 5 Dec: impacts never use circles/rings/ground lines/spheres; Action Battle VFX note
+  lists shockwave rings (notes-1b).
+- C12: live + reference CombatConfig hold C.bodyOf/solidRay/segDist; power-standards says reach bodyOf via Ballista (notes-6, 6b).
 ## Decisions
 - D1: Output = new `docs/design-philosophy.md` (the three sections asked for, short, pointing to power-standards.md
   for detail) plus a one-line pointer in CLAUDE.md and lessons.md. Why: a chat "I'll remember" is lost next chat;
@@ -53,3 +73,4 @@ LEAD (may have changed, re-check before relying on it). Rewrite or drop facts th
   user to decide; never silently override. Why: index Step 3 and CLAUDE.md rule on user corrections.
 - D3: Owner, 2026-12-06 16:20: "Follow the reference" for all 5 clashes in docs/design-philosophy.md. Applies to new powers;
   existing powers unchanged until asked. Noted at the top of power-standards sections 4 and 6.
+

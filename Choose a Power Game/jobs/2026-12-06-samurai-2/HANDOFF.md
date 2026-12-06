@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 1 done in Blender (F9): katana + saya round 1 built, saved and rendered; owner approved the renders and the FBX is exported (D10); not yet imported into Studio. Nothing changed in Studio.
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-3/ (step 1 done: katana + saya in ReplicatedStorage, F10).
 
 ## Route so far
 1. Part 1 (jobs/2026-12-06-samurai/): docs read (F1-F7), owner interview D1-D8, design P1.
@@ -61,3 +61,5 @@ None
 - Hand-off #1 saved 2026-12-06 20:45 by session bbdc1891-9226-4e4c-943d-ae2fd633a786
 - Resumed by session d9f53a96-629c-4014-a61b-e6fd248db8f3 at 2026-12-06 20:44
 - Hand-off #2 saved 2026-12-06 20:49 by session d9f53a96-629c-4014-a61b-e6fd248db8f3
+- Resumed by session 5f533bfc-2ccb-4c30-ad36-206416e011c6 at 2026-12-06 20:51
+- Closed, continued in jobs/2026-12-06-samurai-3/

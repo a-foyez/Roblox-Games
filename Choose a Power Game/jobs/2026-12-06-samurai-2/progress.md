@@ -12,3 +12,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-06 20:48 — Hand-off #2 started (60% checkpoint; chat opened at ~50%)
 - 2026-12-06 20:49 — Hand-off #2 saved
 - 2026-12-06 20:51 — Owner approved renders (D10); FBX + layout exported
+- 2026-12-06 20:55 — Upload blocked: export folder not approved for uploads; asked owner to approve it
+- 2026-12-06 21:00 — Katana + Saya uploaded (F10), inserted to ReplicatedStorage, colours/yaw repaired, place saved v445
+- 2026-12-06 21:00 — Hand-off #3 started

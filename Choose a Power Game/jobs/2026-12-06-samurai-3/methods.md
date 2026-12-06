@@ -1,0 +1,10 @@
+# Methods: Samurai power
+
+Procedures that get repeated, as exact numbered steps (e.g. Rojo sync, playtesting, Blender export).
+
+## Blender katana build (fill in as it is built)
+0. Copy reference/models/assets/battle-axe/build-battle-axe.py to jobs/2026-12-06-samurai-2/assets/build-katana.py; set HERE to that assets folder (absolute path on this PC), keep reset/material/Mesh/preview/camera/export code, replace build_axe() with the katana + saya parts (F8).
+   Run in Blender via execute_blender_code: `p = r"<abs path>\build-katana.py"; exec(compile(open(p, encoding="utf-8").read(), p, "exec"), {"__name__": "__main__"})`; read back the `result` dict (tris, smooth_faces must be 0, sizes).
+1. Write every bpy step into this file and keep the script as `jobs/2026-12-06-samurai-2/assets/build-katana.py`; rebuild from the script, never hand-edit (design-philosophy 3 Process).
+2. What the script does (round 1): reset scene; Rig_Katana + Rig_Saya empties; blade = Mesh.prism of spine line + shinogi line (s samples: 10 body + 6 kissaki; dx(s) = -0.16 (s/L)^2 curve, width 0.20 -> 0.17, kissaki 0.38 sweeping to a tip 18% in from the spine), thickness 0.07; edge = wedge_strip shinogi -> edge line, 0.07 -> 0.012; habaki/seppa/fuchi/kashira = bevelled boxes; tsuba = prism of an H-shaped oval plate + two caps (leaves two slot cut-outs), built flat and stood up with Rx(-90) (prism now takes a matrix m); tsuka = white box + navy ito bars crossed at +-atan(seg/0.2) on both flats (6 segments) + navy side strips; menuki = gold boxes; saya = prism along the same curve, +0.035 pad, thickness 0.15, kojiri prism cap, koiguchi + 2 bands + kurikata boxes. All finished with PLACE (Rx 90 after -GRIP_AT). Preview figure/lights/cameras as the axe; views front, 34, side, hilt, tip, figure. At the end, export (EXPORT = True) writes export/Katana.fbx, export/Saya.fbx (each rig zeroed first) and export/Katana-layout.json.
+3. Look at renders with Read on assets/renders/ROUND-VIEW.png (e.g. round1-34.png); bump ROUND for each new round.

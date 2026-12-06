@@ -24,7 +24,7 @@ Build step 2 (clips) round 3 done: both hands on the grip in every key (F14). Sh
 5. samurai-5/: slash blade goals tuned by probe, round 3 run and sent (F14).
 
 ## Next action
-Read the owner's reply to the round 3 sheet. If OK: splice into Studio (methods 13: samurai-clips.luau into MoveAnims, samurai-priority.json into MoveFx PRIORITY, require check in Edit), save the place, then build step 3 (registry/config/server/client). If they want changes: tune the CLIPS table with the probe (methods 12), full run, resend.
+Owner approved (see Waiting on me): splice into Studio (methods 13: samurai-clips.luau into MoveAnims, samurai-priority.json into MoveFx PRIORITY, require check in Edit), save the place, then build step 3 (registry/config/server/client). If they want changes: tune the CLIPS table with the probe (methods 12), full run, resend.
 
 ## Read first
 1. This file. 2. findings.md F12-F14. 3. methods.md items 12-13 of "Clip pipeline" (and item 9 before the Studio splice).
@@ -39,7 +39,7 @@ None.
 - Live MoveAnims numbers: 3 decimals, leading zero dropped (.481, -.069), zero written 0.
 
 ## Waiting on me
-The owner: verdict on the round 3 sheet (sent 22:33).
+None. Owner approved the round 3 sheet and asked to splice: "Looks good, splice" (2026-12-06 ~22:40). Do the splice first (methods 13). samurai-clips.luau may be large: check its size before sending it through execute_luau; if over ~40 KB, send it in chunks (append to a StringValue, then splice) so one call does not flood the context.
 
 ## Don't redo
 Docs, interview, P1 approval, katana build, upload/repair (F10), reading MoveAnims/MoveFx/LucilleClient/build_moves.py (methods 9-10), the clip script, the two-arm solver fix (F12, F13), the slash tune (F14).

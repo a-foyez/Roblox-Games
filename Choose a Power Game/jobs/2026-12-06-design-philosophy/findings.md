@@ -19,10 +19,15 @@ LEAD (may have changed, re-check before relying on it). Rewrite or drop facts th
   spheres ("Roblox-made, a little blocky, not too blocky"); VFX built for the owner's VFX Studio plugin
   (EmitCount/EmitDelay/EmitDuration attributes) and ask the owner what he wants (lettered options) before any VFX;
   no gore; no crowded text; FBX export settings listed. Source: reference/00 START HERE.md.
-- F4 LEAD: `moves/` has powers the live place does not list in docs/power-standards.md section 7: BattleDance,
-  Bulldozer, ExplosiveBarrel, Impale, Inferno, Kickstar, Lucille, SetAblaze (+ Enraged client, RageMeter). The rest
-  (Ballista, Beast, Guardian, Tesla, Turret...) match powers already in the place. Source: ls reference/moves vs
-  power-standards.md. Re-check against the live place.
+- F4 SETTLED: Every power in `reference/moves/` is in the live place, incl. BattleDance, Bulldozer, ExplosiveBarrel,
+  Impale, Inferno, Kickstar, Lucille, SetAblaze, Enraged, RageMeter (client scripts in PlayerScripts). Those 8 are only
+  missing from power-standards.md section 7's table, so `moves/` is the place's own code, not new patterns.
+  Source: Studio MCP script_search 2026-12-06 16:06 (place in Play mode).
+- F6 SETTLED: Action Battle style: red #FF2A3A vs blue #2E9BFF glow, dark base #2A2230, steel #C8D0DA, white impact
+  core; no blood; cool dim light so glows stand out; big readable health bars, little text. VFX dials: sharp
+  slashes/shards/impact stars/shockwave rings; snap 0-0.05 s, burst 0.15-0.4 s, fade 0.3-0.6 s; Brightness 4-6 on
+  hits only, nothing glows idle; dark smoke behind every hit; 30-60 particles per hit; every hit shake 0.6-1.2 studs,
+  hit-stop 0.06-0.08 s, flash 0.1-0.15 s. Source: reference/Action Battle/0,4,5,6,7.
 - F5 SETTLED: `docs/power-standards.md` (418 lines, power-standards jobs 1-6) already holds detailed code, VFX,
   audio, model and balance rules from the live place. Source: read 2026-12-06.
 

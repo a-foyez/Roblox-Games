@@ -24,14 +24,14 @@ point to it from CLAUDE.md and `docs/lessons.md` so every future chat reads it, 
 Source: same pasted prompt. Also CLAUDE.md: CLAUDE.md under 60 lines, lessons.md under 150 lines.
 
 ## Status
-Job started; folder copied into `reference/` (git-ignored); only the index `reference/00 START HERE.md` read so far.
+Done 2026-12-06 16:15: docs/design-philosophy.md written; pointers in CLAUDE.md and lessons.md. Open: owner to settle the 5 clashes at its bottom.
 
 ## Route so far
 1. Reference folder was outside the project (hook blocks it); the user copied it to `reference/` (F1).
 2. Inventoried it and read the index (F2-F5).
 
 ## Next action
-Read `reference/00 START HERE.md`, then the Action Battle notes, the method notes, and the moves code that is NOT
+None: job done. Next: owner settles the clashes listed in docs/design-philosophy.md.
 already in the live place (F4), comparing everything against `docs/power-standards.md`. Then write
 `docs/design-philosophy.md` per D1/D2.
 
@@ -69,3 +69,4 @@ None
 ## Chain so far
 - Started by session 22db3543-59fa-4f2e-8162-186790ecd757 at 2026-12-06 15:58
 - Hand-off #1 saved 2026-12-06 16:05 by session 22db3543-59fa-4f2e-8162-186790ecd757
+- Resumed by session a488c88c-748b-4474-91a5-7d15ccdbba6f at 2026-12-06 16:04

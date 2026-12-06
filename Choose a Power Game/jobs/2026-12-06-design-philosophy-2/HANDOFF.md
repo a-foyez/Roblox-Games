@@ -31,8 +31,8 @@ reason), and `docs/design-philosophy.md` is updated with what they teach, new cl
 Source: those two owner messages, 2026-12-06 ~16:22-16:25.
 
 ## Status
-Deep pass reading 100% done (notes in jobs/2026-12-06-design-philosophy/notes-*.md incl. notes-3b-renders.md; coverage
-table and clashes C6-C12 in that folder's findings.md). Not done: the rewrite of docs/design-philosophy.md, the owner's clash calls.
+Done 2026-12-06 16:40: deep pass 100% read and docs/design-philosophy.md rewritten (126 lines) with open clashes
+C6-C12 and proposed picks. Only the owner's clash calls remain (then apply them to the doc and power-standards.md).
 
 ## Route so far
 1. Old job (jobs/2026-12-06-design-philosophy/): first pass wrote docs/design-philosophy.md; owner settled 5 clashes (D3).
@@ -43,8 +43,8 @@ table and clashes C6-C12 in that folder's findings.md). Not done: the rewrite of
    Action Battle dials; colosseum and moon-base round walled floors suit 1v1v1v1 (C10). Coverage now 100%.
 
 ## Next action
-Old methods.md step 8: rewrite docs/design-philosophy.md (under ~200 lines, clashes C6-C12 listed for the owner),
-reading the notes files one at a time. Then step 9 (reply in plain English: what changed, the clash list).
+None until the owner answers C6-C12; then move each answered clash to "Settled clashes" in
+docs/design-philosophy.md (C12 also: fix power-standards.md section 3 to say CombatConfig.bodyOf).
 
 ## Read first
 1. jobs/2026-12-06-design-philosophy/findings.md (F1-F7, Coverage, C6-C12, D1-D3)
@@ -87,3 +87,4 @@ None
 - Hand-off #1 saved 2026-12-06 16:26 by session 6847bd46-e68d-41d2-b8c4-e4edbef11b60
 - Resumed by session 76d68feb-e2eb-4bd0-b875-8ba86535e49a at 2026-12-06 16:27
 - Hand-off #2 saved 2026-12-06 16:33 by session 76d68feb-e2eb-4bd0-b875-8ba86535e49a
+- Resumed by session 7ff2d989-9be2-494d-98c2-b90b07e059a7 at 2026-12-06 16:28

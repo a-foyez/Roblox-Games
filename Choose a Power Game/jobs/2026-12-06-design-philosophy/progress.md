@@ -1,0 +1,8 @@
+# Progress: design philosophy from the reference folder
+
+Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
+
+- 2026-12-06 15:58 — Job started by session 22db3543-59fa-4f2e-8162-186790ecd757
+- 2026-12-06 16:00 — Reference copied into reference/; inventoried; index read (F1-F5)
+- 2026-12-06 16:03 — Hand-off #1 started (50% checkpoint)
+- 2026-12-06 16:05 — Hand-off #1 saved

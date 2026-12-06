@@ -198,6 +198,9 @@ Rules:
   `X.clear` (Unequip) drops it.
 
 ## 4 VFX and audio
+> Owner, 2026-12-06: for new powers, hit feel (shake, hit-stop, flash), textures, layer count and Highlight use follow
+> docs/design-philosophy.md "Settled clashes", not the numbers below. This section describes existing powers.
+
 From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) and the clients' sound helpers
 (TeslaClient read as the sample), plus greps for input and animation across all clients.
 
@@ -293,6 +296,9 @@ From the FX modules LaserFx, TeleportFx, WebFx, MoveFx (sounds, shake, rules) an
 - Numbers are the user's (Mahfuz's) call: record each change with the old value in a comment.
 
 ## 6 Models and Blender
+> Owner, 2026-12-06: new models use flat shading and bevelled, slightly blocky shapes (docs/design-philosophy.md
+> "Settled clashes" 5); the rest of this section still applies.
+
 Source: execute_luau inspection of all 14 ReplicatedStorage power models, 2026-12-05; build method from
 jobs/2026-12-01-web-shooter (HANDOFF Goal, WebShooter.fbx header). The .blend itself was not opened (Blender closed):
 modifier stacks and modelling steps are unknown.

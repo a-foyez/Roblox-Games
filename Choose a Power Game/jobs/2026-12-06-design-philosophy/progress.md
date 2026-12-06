@@ -9,3 +9,4 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-06 16:06 — Resumed; F4 re-checked (all reference powers are in the place)
 - 2026-12-06 16:06 — Resumed; F4 re-checked (all reference powers are in the place); Action Battle notes read (F6)
 - 2026-12-06 16:15 — docs/design-philosophy.md written (F4, F6, D1, D2); CLAUDE.md + lessons.md pointers; job done
+- 2026-12-06 16:20 — Owner: follow the reference on all 5 clashes (D3); docs updated

@@ -6,7 +6,7 @@ the detailed rulebook: this page says *what* and *why*, that one says *exactly h
 `jobs/2026-12-06-design-philosophy/`.
 
 Priority when sources disagree: the owner's latest word > this game's notes > `reference/Action Battle/` >
-`reference/` method notes. Clashes still open are listed at the bottom: ask, never pick silently.
+`reference/` method notes. Past clashes and how the owner settled them are at the bottom; raise any new clash, never pick silently.
 
 ## The game in one line
 A 1v1v1v1 sword arena where every fighter carries a superpower: every power must read in half a second from across
@@ -71,8 +71,9 @@ Patterns that repeat everywhere:
   recommended pick (`reference/00 START HERE.md`, `Character and Model Design Method.md` 1). Review effects with a
   slowed frame strip against the five tests before the owner sees them (`VFX Method.md` 10).
 
-## Clashes for the owner (reference vs the live place)
-Until the owner decides, follow the live place (power-standards) and raise the clash when it matters.
+## Settled clashes (reference vs the live place)
+**Owner, 2026-12-06: "Follow the reference"** for all five below. New powers use the reference rule; these override
+power-standards 4 and 6 where they differ. Existing powers keep their current look until the owner asks to update them.
 1. **Hit feel strength:** reference dials say every hit = shake 0.6-1.2 studs, hit-stop 0.06-0.08 s, flash 0.1-0.15 s;
    the place uses shake 0.2 studs for 0.12-0.14 s and no hit-stop.
 2. **Textures:** reference says VFX Studio library flipbooks, Roblox `smoke_main`/`sparkles_main` as filler only; the
@@ -81,4 +82,4 @@ Until the owner decides, follow the live place (power-standards) and raise the c
 4. **Highlight:** reference allows a Highlight rim only on the biggest effects (31-on-screen limit); the place uses a
    Highlight for character fades.
 5. **Model shading:** reference wants flat shading and bevelled blocky shapes; place models export smoothing and follow
-   the "Quality-First Directive" (custom meshes, never stacked primitives). Likely compatible: ask which look wins.
+   the "Quality-First Directive" (custom meshes, never stacked primitives).

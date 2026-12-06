@@ -38,3 +38,5 @@ LEAD (may have changed, re-check before relying on it). Rewrite or drop facts th
   (it is verified against the live place; add to it only where the reference is newer).
 - D2: Where reference and power-standards.md clash, follow the index's priority order and list the clash for the
   user to decide; never silently override. Why: index Step 3 and CLAUDE.md rule on user corrections.
+- D3: Owner, 2026-12-06 16:20: "Follow the reference" for all 5 clashes in docs/design-philosophy.md. Applies to new powers;
+  existing powers unchanged until asked. Noted at the top of power-standards sections 4 and 6.

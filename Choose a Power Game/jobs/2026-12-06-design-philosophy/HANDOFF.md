@@ -24,14 +24,14 @@ point to it from CLAUDE.md and `docs/lessons.md` so every future chat reads it, 
 Source: same pasted prompt. Also CLAUDE.md: CLAUDE.md under 60 lines, lessons.md under 150 lines.
 
 ## Status
-Done 2026-12-06 16:15: docs/design-philosophy.md written; pointers in CLAUDE.md and lessons.md. Open: owner to settle the 5 clashes at its bottom.
+Done 2026-12-06 16:15: docs/design-philosophy.md written; pointers in CLAUDE.md and lessons.md. Owner settled the 5 clashes 2026-12-06: follow the reference (D3).
 
 ## Route so far
 1. Reference folder was outside the project (hook blocks it); the user copied it to `reference/` (F1).
 2. Inventoried it and read the index (F2-F5).
 
 ## Next action
-None: job done. Next: owner settles the clashes listed in docs/design-philosophy.md.
+None: job done.
 already in the live place (F4), comparing everything against `docs/power-standards.md`. Then write
 `docs/design-philosophy.md` per D1/D2.
 

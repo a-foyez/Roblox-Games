@@ -1,0 +1,27 @@
+{
+ "note": "SayaFromRootJoint: the sheathed katana's hand frame (blade -Z, edge -Y) relative to the Root joint, Roblox axes; the katana/saya model frame = this * CFrame.Angles(0,0,rad(90)). Katana weld C0 to RightHand = CFrame.Angles(0,0,rad(90)).",
+ "SayaFromRootJoint": {
+  "pos": [
+   -0.3224,
+   0.7136,
+   -0.9867
+  ],
+  "rot": [
+   [
+    0.8059,
+    0.4143,
+    0.4229
+   ],
+   [
+    0.2736,
+    -0.8941,
+    0.3546
+   ],
+   [
+    0.525,
+    -0.1701,
+    -0.8339
+   ]
+  ]
+ }
+}

@@ -14,18 +14,19 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 1 done (katana + saya in ReplicatedStorage, F10). Step 2 (clips): live formats read and the whole clip script designed (methods.md items 9-11); the script is not written yet.
+Build step 2 (clips) round 1 done: assets/build-samurai-clips.py written and run, contact sheet made and sent to the owner (F12). Left-hand reach misses on several keys still to tune. Nothing in Studio changed yet.
 
 ## Route so far
 1. Part 1 (samurai/): docs, interview D1-D8, design P1 approved (D9).
 2. Part 2 (samurai-2/): katana built (F8, F9), approved and exported (D10), uploaded and repaired in Studio (D11, F10).
-3. Part 3 (samurai-3/): clip pipeline read (F11); live MoveAnims format, MoveFx PRIORITY/loop API, Lucille weld pattern (methods 9); baker helpers (methods 10); clip script design (methods 11).
+3. Part 3 (samurai-3/): clip pipeline read (F11); methods 9-11.
+4. This job: clip script round 1 written and run (F12, methods 12).
 
 ## Next action
-Write jobs/2026-12-06-samurai-4/assets/build-samurai-clips.py exactly from methods.md item 11 (use item 10 for the helpers; do not open build_moves.py), run it in Blender (load mcp__Blender__execute_blender_code; run pattern in methods "Blender katana build" step 0), fix solver errors until each key's hand error < 0.15 studs, Read assets/renders/clips-sheet.png, then show the owner the contact sheet before any Studio edit. Do the whole step in one chat before handing off.
+Get the owner's reaction to assets/renders/clips-sheet.png (rows top to bottom: Draw, Idle, Run, SlashRL, SlashLR, Overhead, Lunge). Then tune the CLIPS key table in build-samurai-clips.py (methods 12 tuning ideas + owner notes) until no key is over 0.15 studs / 20 deg, rerun, Read the sheet, show the owner again. After their OK: splice into Studio (methods 13), then build step 3 (registry/config/server/client).
 
 ## Read first
-1. This file. 2. methods.md items 9, 10, 11 of "Clip pipeline" only. 3. findings.md design P1 if a number is needed.
+1. This file. 2. findings.md F12. 3. methods.md items 11-13 of "Clip pipeline". 4. assets/renders/clips-sheet.png (Read it). In build-samurai-clips.py open only the CLIPS table (search "CLIPS = {").
 
 ## Leads to re-check
 None.
@@ -33,26 +34,26 @@ None.
 ## Results to reuse
 - Asset ids (never re-upload): Katana 119915140171019, Saya 100626623337769 (F10).
 - ReplicatedStorage.SamuraiKatana / SamuraiSaya: pivot = grip point, blade -Z, edge -X; saya in the same frame = sheathed. Weld to RightHand with C0 = CFrame.Angles(0,0,rad(90)) (methods 11).
-- jobs/2026-12-06-samurai-2/assets/: build-katana.py, katana.blend, export/, renders/.
-- Live MoveAnims format and MoveFx API: methods 9.
+- assets/build-samurai-clips.py (run: methods 12); samurai-clips.luau (bake, live format); samurai-priority.json (MoveFx PRIORITY); samurai-layout.json (saya frame from the Root joint); samurai-clips.blend; renders/.
+- Live MoveAnims numbers: 3 decimals, leading zero dropped (.481, -.069), zero written 0 (checked 2026-12-06 21:22).
 
 ## Waiting on me
-None.
+Owner: feedback on assets/renders/clips-sheet.png (sent 2026-12-06 21:25).
 
 ## Don't redo
-Docs, interview, P1 approval, katana build, upload/repair (F10), reading MoveAnims/MoveFx/LucilleClient/build_moves.py (methods 9-10).
+Docs, interview, P1 approval, katana build, upload/repair (F10), reading MoveAnims/MoveFx/LucilleClient/build_moves.py (methods 9-10), writing the clip script and solver (F12).
 
 ## Gotchas
 - Clips are baked in Blender into ReplicatedStorage.MoveAnims (x,y,z only, w >= 0, RootPos flat); every one-shot needs a MoveFx PRIORITY entry.
 - Block rig reach: two hands only meet near the chest centre; twist the Waist for side positions (methods 11).
-- A fresh chat starts near 50% context: write the script and run it before anything else (lessons).
+- A fresh chat starts near 50% context: tune and rerun before anything else (lessons).
 - Studio MCP id changes per Studio restart: run list_roblox_studios first. Studio id this session: 390c24b6-2aec-4f43-835e-6c15493839fa.
-- No `python` on PATH in Git Bash; the stay-in-project hook blocks regex-escaped args and reads outside the project (including tool-results files): use Read/Edit on project files.
+- No `python` on PATH in Git Bash; the stay-in-project hook blocks regex-escaped args (also inside node -e) and reads outside the project (including tool-results files): use Read/Edit/Write on project files.
 
 ## Studio/Blender state
 - Place saved in Studio: yes, version 445; nothing changed in this chat (read only)
 - Rojo in sync: not used
-- .blend files: jobs/2026-12-06-samurai-2/assets/katana.blend saved; no clip .blend yet
+- .blend files: Blender has jobs/2026-12-06-samurai-4/assets/samurai-clips.blend open and saved (the script rebuilds it every run); jobs/2026-12-06-samurai-2/assets/katana.blend saved, untouched
 - Only in Studio (not in this folder): the colour/yaw repairs on the two package copies (recipe in F10)
 
 ## Queue
@@ -61,3 +62,5 @@ None
 ## Chain so far
 - Started by session 4626f990-57f1-4e35-ba2c-994693e5d5e4 at 2026-12-06 21:09 (continues jobs/2026-12-06-samurai-3/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 21:10 by session 4626f990-57f1-4e35-ba2c-994693e5d5e4
+- Resumed by session 771b20f1-c0ba-4495-b87e-321153e9fc0a at 2026-12-06 21:20
+- Hand-off #2 saved 2026-12-06 21:27 by session 771b20f1-c0ba-4495-b87e-321153e9fc0a

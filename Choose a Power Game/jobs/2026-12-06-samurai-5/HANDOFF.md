@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 2 (clips) round 3 done: both hands on the grip in every key (F14). Sheet sent to the owner at 22:33; waiting for their verdict. Nothing in Studio changed yet.
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-6/
 
 ## Route so far
 1. samurai/: docs, interview D1-D8, design P1 approved (D9).
@@ -66,3 +66,5 @@ None
 - Hand-off #1 saved 2026-12-06 22:23 by session c0f10b67-731e-4cb2-806c-7cbc7308c99e
 - Resumed by session 7b763847-96a7-4011-89d9-3678c553e2aa at 2026-12-06 22:24
 - Hand-off #2 saved 2026-12-06 22:37 by session 7b763847-96a7-4011-89d9-3678c553e2aa
+- Resumed by session 49d5241c-b3c3-434d-b783-f0d1193eac94 at 2026-12-06 22:38
+- Closed, continued in jobs/2026-12-06-samurai-6/

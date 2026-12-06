@@ -8,3 +8,5 @@
 - 2026-12-06 22:35 — Hand-off #2 started
 - 2026-12-06 22:37 — Hand-off #2 saved
 - 2026-12-06 22:40 — Owner approved round 3 sheet ("Looks good, splice"); recorded for the next chat
+- 2026-12-06 22:55 — Clips spliced into MoveAnims + MoveFx PRIORITY, require check OK, place saved v451 (F15)
+- 2026-12-06 22:56 — Hand-off #3 started; closing, continued in jobs/2026-12-06-samurai-6/

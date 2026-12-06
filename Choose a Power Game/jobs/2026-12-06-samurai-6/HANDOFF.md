@@ -1,0 +1,67 @@
+# Hand-off: Samurai power, part 6 (server, client, playtest)
+
+## Goal
+"I want you to create a Samurai ability for the game. You should create a sword following the attached schematic using blender. Then in Roblox, this is how it should work. The Player unsheaths the sword the first time they equip it, and at no other point during the round. The unsheath should look very cool and realistic, while also keeping it fairly quick. Then while the player is standing still, they should be in a sortof Ko Gasumi pose. they will hold the katana with two hands at all times besides unsheathing. Then when they run, it should mainly be with their legs and have their sword in a sortof guard position. Then there should be a few attacks that the player cycles through. A right to left slash, a left to right slash, and a up to down slash, maybe have a random cycle or make it look natural. then if the player is slightly out of range for these attacks, the player should do a sortof lunge and stabbing motion with the sword aiming to penetrate the player to deal damage. if anything is unclear ask, and follow the design methodology i fed you earlier"
+Schematic (attached image, summarised): "Roblox Katana Weapon Schematic". Total length ~4.5 studs: blade ~3.2 studs, hilt ~1.1 studs. Parts: 1 Blade (Ha) curved steel, MeshPart/Wedge, sharp edge, gold habaki at the base; 2 Guard (Tsuba) dark bronze oval disc with cut-outs; 3 Hilt/Grip (Tsuka) navy wrap (tsuka-ito) with white diamond pattern, grey caps, kashira at the end; attachment points for hand/grip on the hilt; 4 Sheath (Saya) near-black, slightly curved, two navy bands near the mouth.
+Source: user message, 2026-12-06 ~20:20 (carried from jobs/2026-12-06-samurai/ through -samurai-4/)
+
+## Done when
+katana + saya built in Blender per schematic and imported; Samurai power in Registry/CombatConfig/server/client; first-equip unsheath, Ko-Gasumi idle, guard run, cycling R-L / L-R / overhead slashes, lunge-stab when target slightly out of slash range; play-tested by the user vs dummies.
+Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Approve P1", 2026-12-06 20:43 (D9)
+
+## Don'ts
+"follow the design methodology i fed you earlier" (docs/design-philosophy.md + docs/power-standards.md; interview with numbered questions + lettered options before modelling). No nerfs (NerfsPending = true) unless asked.
+Source: user message 2026-12-06; power-standards 5
+
+## Status
+Build step 2 (clips) DONE: approved and spliced into MoveAnims + MoveFx, place saved v451 (F15). Build step 3 (registry/config/server/client) not started.
+
+## Route so far
+1. samurai/: docs, interview D1-D8, design P1 approved (D9).
+2. samurai-2/: katana built (F8, F9), approved and exported (D10), uploaded and repaired in Studio (D11, F10).
+3. samurai-3/: clip pipeline read (F11).
+4. samurai-4/: clip script written and run (F12); solver fixed (F13).
+5. samurai-5/: slash goals tuned (F14); owner approved round 3; clips spliced and saved (F15).
+
+## Next action
+Build step 3: add Samurai to the power Registry and CombatConfig, write the server (validated slash/lunge hits, damage, cycle R-L / L-R / overhead, lunge when the target is just out of slash range) and the client (weld katana to RightHand with C0 = CFrame.Angles(0,0,rad(90)), saya to the hip from samurai-layout.json, SamuraiDraw on first equip only, SamuraiIdle loop standing, SamuraiRun loop moving, one-shots via MoveFx). Copy the patterns from an existing equipped-prop power (LucilleClient, methods 9). Check in Edit with execute_luau, then ask the owner to playtest vs dummies.
+
+## Read first
+1. This file. 2. findings.md Design P1 (D9), F10, F15. 3. methods.md Clip pipeline item 9 (MoveFx calls, LucilleClient prop weld). 4. docs/design-philosophy.md and docs/power-standards.md (CLAUDE.md rule before scripting a power).
+
+## Leads to re-check
+None.
+
+## Results to reuse
+- Asset ids (never re-upload): Katana 119915140171019, Saya 100626623337769 (F10).
+- ReplicatedStorage.SamuraiKatana / SamuraiSaya: pivot = grip point, blade -Z, edge -X; saya in the same frame = sheathed. Weld to RightHand with C0 = CFrame.Angles(0,0,rad(90)) (methods 11).
+- All clip assets stay in jobs/2026-12-06-samurai-4/assets/: build-samurai-clips.py, samurai-clips.luau, samurai-priority.json, samurai-layout.json, samurai-clips.blend, renders/.
+- Clip names in MoveAnims: SamuraiDraw, SamuraiIdle (loop), SamuraiRun (loop), SamuraiSlashRL, SamuraiSlashLR, SamuraiOverhead, SamuraiLunge (F15).
+- Saya weld frame: jobs/2026-12-06-samurai-4/assets/samurai-layout.json.
+
+## Waiting on me
+None.
+
+## Don't redo
+Everything in samurai to samurai-5: docs, interview, P1, katana build and upload (F10), clips (F12-F14), the splice (F15). Do not re-read samurai-clips.luau (53 KB) or re-splice: MoveAnims already has the Samurai clips.
+
+## Gotchas
+- Clips are baked in Blender into ReplicatedStorage.MoveAnims (x,y,z only, w >= 0, RootPos flat); every one-shot needs a MoveFx PRIORITY entry.
+- Block rig reach: two hands only meet near the chest centre; twist the Waist for side positions (methods 11).
+- Writing a script Source of 200,000+ chars needs ScriptEditorService:UpdateSourceAsync (lessons).
+- Studio MCP id changes per Studio restart: run list_roblox_studios first.
+- Blender execute_blender_code needs `result` to be a dict (a list is rejected).
+- No `python` on PATH in Git Bash; the stay-in-project hook blocks regex-escaped args and reads outside the project: use Read/Edit/Write on project files.
+
+## Studio/Blender state
+- Place saved in Studio: yes, version 451 (clips + PRIORITY spliced)
+- Rojo in sync: not used
+- .blend files: samurai-4/assets/samurai-clips.blend and samurai-2/assets/katana.blend saved, untouched since
+- Only in Studio (not in this folder): the colour/yaw repairs on the two package copies (recipe in F10); the spliced MoveAnims/MoveFx (rebuildable from samurai-clips.luau + samurai-priority.json)
+
+## Queue
+None
+
+## Chain so far
+- Started by session 49d5241c-b3c3-434d-b783-f0d1193eac94 at 2026-12-06 22:56 (continues jobs/2026-12-06-samurai-5/, closed at hand-off #3)
+- Hand-off #1 saved 2026-12-06 22:57 by session 49d5241c-b3c3-434d-b783-f0d1193eac94

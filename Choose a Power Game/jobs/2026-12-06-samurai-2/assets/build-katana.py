@@ -11,7 +11,7 @@ from mathutils import Vector, Matrix
 
 HERE = r"C:\Users\Abdul\OneDrive\Documents\RobloxProjects\Choose a Power Game\jobs\2026-12-06-samurai-2\assets"
 ROUND = "round1"
-EXPORT = False          # True once the owner approves the renders
+EXPORT = True           # owner approved round 1 (D10)
 
 STEEL, EDGE_C = "C9CFD6", "EEF3F7"      # blade flats, polished cutting edge
 GOLD, BRONZE = "D4A637", "5A4632"       # habaki/seppa/menuki, tsuba

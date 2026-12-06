@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Build step 1 done in Blender (F9): katana + saya round 1 built, saved and rendered; renders checked by eye but not yet shown to the owner. Nothing changed in Studio.
+Build step 1 done in Blender (F9): katana + saya round 1 built, saved and rendered; owner approved the renders and the FBX is exported (D10); not yet imported into Studio. Nothing changed in Studio.
 
 ## Route so far
 1. Part 1 (jobs/2026-12-06-samurai/): docs read (F1-F7), owner interview D1-D8, design P1.
@@ -22,7 +22,7 @@ Build step 1 done in Blender (F9): katana + saya round 1 built, saved and render
 3. Build template found (F8); assets/build-katana.py written and run; round 1 renders (F9, methods 0-3).
 
 ## Next action
-Send the owner the round-1 renders (assets/renders/round1-34.png, round1-hilt.png, round1-tip.png, round1-figure.png, via SendUserFile) and ask for approval or changes. On approval: set EXPORT = True in build-katana.py, rerun it (methods step 0 run line), then build step 2 (clips, F3).
+Renders approved and FBX exported (D10). Get the meshes into Studio: ask the owner whether they import assets/export/Katana.fbx and Saya.fbx with Studio's 3D Importer themselves or want an Open Cloud upload (lessons: ask before any upload, record ids once). Then build step 2: the clips (F3, design P1 clip list).
 
 ## Read first
 1. This file. 2. findings.md (F3, F6, F9, design P1). 3. methods.md. 4. assets/build-katana.py only if the owner asks for changes.
@@ -36,7 +36,7 @@ None.
 - Style references in Studio: ReplicatedStorage.Guardian.Sword_* (F4).
 
 ## Waiting on me
-Owner's verdict on the round-1 renders (34, hilt, figure were sent at 20:50 at the end of hand-off #2; skip re-sending those three).
+None (renders approved, D10). Next owner question: how to import the FBX into Studio.
 
 ## Don't redo
 Reading the docs (F1-F8). The owner interview (D1-D8). P1 approval (D9). The round-1 build (F9): rerun or tweak the script, don't rewrite it.
@@ -50,7 +50,7 @@ Reading the docs (F1-F8). The owner interview (D1-D8). P1 approval (D9). The rou
 ## Studio/Blender state
 - Place saved in Studio: not touched this job
 - Rojo in sync: not used
-- .blend files: jobs/2026-12-06-samurai-2/assets/katana.blend saved (round 1); no FBX exported yet (EXPORT = False)
+- .blend files: jobs/2026-12-06-samurai-2/assets/katana.blend saved (round 1); FBX + layout exported to assets/export/ (EXPORT = True, D10); not yet in Studio
 - Only in Studio (not in this folder): None from this job
 
 ## Queue

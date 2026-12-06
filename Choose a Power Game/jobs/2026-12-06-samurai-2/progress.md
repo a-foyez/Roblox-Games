@@ -11,3 +11,4 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-06 20:47 — Wrote assets/build-katana.py from the axe template; ran it in Blender: 15 meshes, 1264 tris, katana 4.45 studs, saya 3.44, 0 smooth faces; saved katana.blend; 6 renders in assets/renders/round1-*.png (F9)
 - 2026-12-06 20:48 — Hand-off #2 started (60% checkpoint; chat opened at ~50%)
 - 2026-12-06 20:49 — Hand-off #2 saved
+- 2026-12-06 20:51 — Owner approved renders (D10); FBX + layout exported

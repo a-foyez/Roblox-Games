@@ -330,10 +330,19 @@ def bake():
                 r = (q.x, q.z, -q.y, q.w)
                 if r[3] < 0:
                     r = tuple(-v for v in r)
-                row += [num(v) for v in r[:3]]
-            frames.append("\t\t\t{" + ",".join(row) + "},")
+                row += list(r[:3])
+            frames.append(row)
             p = bpy.data.objects["Root"].location - HIP
-            roots += [num(p.x), num(p.z), num(-p.y)]
+            roots.append([p.x, p.z, -p.y])
+        if loop:  # MoveFx asserts last frame == first: ease the last 10 frames (and root) onto frame 1
+            for track in (frames, roots):
+                n, k = len(track), min(10, len(track) - 1)
+                d = [a - b for a, b in zip(track[0], track[-1])]
+                for i in range(n - k, n):
+                    w = (i - (n - 1 - k)) / k
+                    track[i] = [v + dv * w for v, dv in zip(track[i], d)]
+        frames = ["\t\t\t{" + ",".join(num(v) for v in row) + "}," for row in frames]
+        roots = [num(v) for t in roots for v in t]
         out.append("\t%s = {" % name)
         out.append("\t\tLength = %.4f," % (length / FPS))
         if loop:

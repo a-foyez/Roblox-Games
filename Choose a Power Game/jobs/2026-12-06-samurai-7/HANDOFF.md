@@ -14,7 +14,7 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Step 4 DONE: StarterPlayerScripts.SamuraiClient + PowerBar.COST, saved v454 (F18). Next: owner playtest vs dummies (step 5), then fix what they report.
+Closed at hand-off #3, continued in jobs/2026-12-06-samurai-8/
 
 ## Route so far
 1. samurai/: docs, interview D1-D8, design P1 approved (D9).
@@ -69,3 +69,5 @@ None
 - Resumed by session bd1a1a6f-1115-49fe-95f2-19d065eda852 at 2026-12-06 22:51
 - Hand-off #2 saved 2026-12-06 22:55 by session bd1a1a6f-1115-49fe-95f2-19d065eda852
 
+- Resumed by session 13871caf-26f6-46cc-b761-67e68c1de8a8 at 2026-12-06 23:00
+- Closed, continued in jobs/2026-12-06-samurai-8/

@@ -34,3 +34,6 @@ Source for D1-D8: owner reply "2. b / otherwise a for the rest", 2026-12-06 ~20:
 - Model: build-katana.py; katana 4.5 studs (blade 3.2, hilt 1.1) + saya, ~15-20 zones, gold habaki accent.
 - Feel: gold trail (white core, pale gold edge), star impact + dark smoke, shake 0.8, hit-stop 0.07, flash 0.25, lunge FOV kick.
 - Build order: 1 model in Blender (renders for approval) -> 2 clips -> 3 server/config/registry -> 4 client + FX -> 5 owner play-test.
+
+## Build results
+- F9 SETTLED: Round 1 katana built by assets/build-katana.py (EXPORT = False): 10 katana zones (Blade C9CFD6, Edge EEF3F7, Habaki/Seppa/Menuki D4A637, Tsuba 5A4632, Fuchi/Kashira 8B929C, Tsuka E8E2D0, Ito 1E2A4F) + 5 saya zones (Body 17171B, Kojiri/Koiguchi/Kurikata 3A3D44, Bands 1E2A4F); 1264 tris; katana 4.45 tall (blade 3.28 incl. habaki, hilt 1.1), saya 3.44; GRIP_AT 0.86 (right hand under the fuchi); saya shares the katana frame (same transform = sheathed). 9 colours, above the 3-5 guide, because the schematic names them. Renders checked by eye (34, hilt): curve, habaki, tsuba slots, diamond wrap and saya bands all read. Not yet shown to the owner. Source: Blender run 2026-12-06 20:47.

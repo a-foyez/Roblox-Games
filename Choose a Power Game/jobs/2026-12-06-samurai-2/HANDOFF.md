@@ -14,42 +14,43 @@ Source: proposed by session fca4f1c6 2026-12-06 20:33; confirmed by owner "Appro
 Source: user message 2026-12-06; power-standards 5
 
 ## Status
-Design P1 approved (D9). Build step 1 (katana model in Blender) not started; nothing changed in Studio or Blender.
+Build step 1 done in Blender (F9): katana + saya round 1 built, saved and rendered; renders checked by eye but not yet shown to the owner. Nothing changed in Studio.
 
 ## Route so far
-1. Part 1 (jobs/2026-12-06-samurai/): docs read (F1-F7), owner interview D1-D8, design P1 written.
+1. Part 1 (jobs/2026-12-06-samurai/): docs read (F1-F7), owner interview D1-D8, design P1.
 2. Owner approved P1 and Done when (D9).
-3. Found the battle-axe build script to copy as the katana build template (F8).
+3. Build template found (F8); assets/build-katana.py written and run; round 1 renders (F9, methods 0-3).
 
 ## Next action
-Build step 1: follow methods.md steps 0-1: copy the battle-axe script to assets/build-katana.py, replace build_axe() with the katana (blade 3.2 + hilt 1.1 = 4.5 studs, gold habaki, bronze tsuba with cut-outs, navy tsuka with white diamonds, grey caps/kashira) and the saya (near-black, curved, two navy bands), 15-20 zones, run it in Blender, render 3/4 front, side, close-up and the figure view, send the renders to the owner for approval.
+Send the owner the round-1 renders (assets/renders/round1-34.png, round1-hilt.png, round1-tip.png, round1-figure.png, via SendUserFile) and ask for approval or changes. On approval: set EXPORT = True in build-katana.py, rerun it (methods step 0 run line), then build step 2 (clips, F3).
 
 ## Read first
-1. This file. 2. findings.md (F6, F8, design P1). 3. methods.md. 4. reference/models/assets/battle-axe/build-battle-axe.py. 5. docs/design-philosophy.md lines 15-40 only if F6 isn't enough. 6. docs/power-standards.md section 6 is already summarised in F6/F8; sections 1-4 only when scripting.
+1. This file. 2. findings.md (F3, F6, F9, design P1). 3. methods.md. 4. assets/build-katana.py only if the owner asks for changes.
 
 ## Leads to re-check
 None.
 
 ## Results to reuse
-- Design P1 and D1-D9 in findings.md.
-- Build template F8. Style references in Studio: ReplicatedStorage.Guardian.Sword_* (F4).
+- Design P1, D1-D9 and F9 in findings.md.
+- assets/build-katana.py, assets/katana.blend, assets/renders/round1-*.png.
+- Style references in Studio: ReplicatedStorage.Guardian.Sword_* (F4).
 
 ## Waiting on me
-None (P1 approved). Next owner check: katana renders.
+None. Next owner check: the round-1 katana renders (not yet sent).
 
 ## Don't redo
-Reading the docs (summary in findings F1-F8). The owner interview (D1-D8). P1 approval (D9).
+Reading the docs (F1-F8). The owner interview (D1-D8). P1 approval (D9). The round-1 build (F9): rerun or tweak the script, don't rewrite it.
 
 ## Gotchas
 - Animations are not Animation assets: clips are baked in Blender (reference/animations/build_moves.py, pack_moves.js) into ReplicatedStorage.MoveAnims; procedural Transform writes in PreSimulation (lessons). Two-hand grip needs both arms posed every clip.
-- The battle-axe script's HERE path is another PC's: change it before running or the save/render fails.
+- A fresh chat starts near 50% context, so the checkpoint fires at once: finish a whole step before handing off (lessons).
+- The stay-in-project hook blocks `node -e` scripts containing regex escapes like `\\n`: use Write/Edit for file rewrites.
 - System clock on this PC reads earlier than some part-1 times; use `date` for log times.
-- Context fills fast: power-standards.md is 40 KB; read only the sections listed.
 
 ## Studio/Blender state
-- Place saved in Studio: not touched this chat
+- Place saved in Studio: not touched this job
 - Rojo in sync: not used
-- .blend files: none yet (Blender open with the default scene only)
+- .blend files: jobs/2026-12-06-samurai-2/assets/katana.blend saved (round 1); no FBX exported yet (EXPORT = False)
 - Only in Studio (not in this folder): None from this job
 
 ## Queue
@@ -58,3 +59,5 @@ None
 ## Chain so far
 - Started by session bbdc1891-9226-4e4c-943d-ae2fd633a786 at 2026-12-06 20:43 (continues jobs/2026-12-06-samurai/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-06 20:45 by session bbdc1891-9226-4e4c-943d-ae2fd633a786
+- Resumed by session d9f53a96-629c-4014-a61b-e6fd248db8f3 at 2026-12-06 20:44
+- Hand-off #2 saved 2026-12-06 20:49 by session d9f53a96-629c-4014-a61b-e6fd248db8f3

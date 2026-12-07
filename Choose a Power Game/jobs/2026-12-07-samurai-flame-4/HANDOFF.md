@@ -18,18 +18,19 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over; owner playtest 2026-12-07 16:05
 
 ## Status
-Flame mode works. Owner playtest 3: blade flames pointed at the player and read as particles. Rebuilt as rising flames with a tip taper and a still guard-to-tip core flame (F9), place v478. Waiting on the owner's fourth playtest.
+Flame mode works; burn level accepted ("decent for now"). Owner playtest 4: flames rise but "float at the tip"; wants flame bases along the blade edge and wider. Built F10 (sunk wider feet, row ends inside the blade), place v479. Waiting on the owner's fifth playtest.
 
 ## Route so far
 1. jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3.
 2. jobs/2026-12-07-samurai-flame-2/: server half F5, client half F6, rebuild with flame meshes F7.
 3. jobs/2026-12-07-samurai-flame-3/: continuity/burn pass F8, rising flames + tip taper F9.
+4. This job: flame feet on the blade + wider bases F10.
 
 ## Next action
-Read the owner's fourth playtest report. If the blade reads as one rising flame that ends sharp, tune the swing trail next (shed puffs, ribbons). If it still looks like particles, try fewer, wider tongues (e.g. 6 at 0.55 spacing, w x1.6) so they merge into one sheet. Numbers are in F9/F8.
+Read the owner's fifth playtest. If flames still hover above the blade, take a Play capture (meshes show in captures) to see whether the gap is the mesh's own foot shape (lower sink toward 0.3) or the blade tilt (the base frame's X axis is the blade's horizontal projection; consider X = back). If they sit on the edge, move on to the swing trail.
 
 ## Read first
-1. This file. 2. findings.md F9, then F8. 3. SamuraiClient: grep poseTongue / newTongue / "bigger toward the tip" / "core flame lies" rather than reading it whole.
+1. This file. 2. findings.md F10, then F9. 3. SamuraiClient: grep `sink`, `0.26)`, `back * 0.2` rather than reading it whole (poseTongue ~line 145, makeFlame ~171, flame on/off ~551).
 
 ## Leads to re-check
 - None (F9 just built; owner playtest is the check).
@@ -39,10 +40,10 @@ Read the owner's fourth playtest report. If the blade reads as one rising flame 
 - Samurai live pieces: ServerScriptService.Samurai, StarterPlayerScripts.SamuraiClient, CombatConfig.SAMURAI, Registry Samurai.
 
 ## Waiting on me
-Owner's fourth playtest: do the blade flames now rise as one fire and end sharp at the tip; does the long core flame sit on the blade; is the burning target a good toned-down Set Ablaze (unanswered from playtest 3).
+Owner's fifth playtest: do the flame bases now sit along the blade edge (no floating at the tip), are the bases wide enough, and does the long flame stay on the blade during swings.
 
 ## Don't redo
-The interview (D1-D4), the server half (F5), the mesh rebuild (F7), the continuity/burn pass (F8), the rising/taper pass (F9).
+The interview (D1-D4), the server half (F5), the mesh rebuild (F7), the continuity/burn pass (F8), the rising/taper pass (F9), the feet/width pass (F10). Burn level is accepted: don't retune it unasked.
 
 ## Gotchas
 - Flame meshes DO show in MCP screen captures (particles don't), so a capture can check the blade look in Play if needed.
@@ -51,7 +52,7 @@ The interview (D1-D4), the server half (F5), the mesh rebuild (F7), the continui
 - Burning bodies are found only through landed-hit broadcasts, so a burn set some other way won't show.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v478 (F9)
+- Place saved in Studio: yes, v479 (F10)
 - Rojo in sync: not used
 - .blend files: none for this job
 - Only in Studio (not in this folder): CombatConfig.SAMURAI flame/burn fields, ServerScriptService.Samurai flame code, SamuraiClient flame code, Registry Samurai Description
@@ -62,3 +63,5 @@ None
 ## Chain so far
 - Started by session 826d114c-5429-484a-af20-e0de70f530d2 at 2026-12-07 17:06 (continues jobs/2026-12-07-samurai-flame-3/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-07 17:08 by session 826d114c-5429-484a-af20-e0de70f530d2
+- Resumed by session 07d5948a-891f-4fd3-825d-09cdf914187c at 2026-12-07 17:15
+- Hand-off #2 saved 2026-12-07 17:28 by session 07d5948a-891f-4fd3-825d-09cdf914187c

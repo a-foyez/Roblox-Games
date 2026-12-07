@@ -18,7 +18,7 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over; owner playtest 2026-12-07 16:05
 
 ## Status
-Flame mode works; burn level accepted ("decent for now"). Owner playtest 4: flames rise but "float at the tip"; wants flame bases along the blade edge and wider. Built F10 (sunk wider feet, row ends inside the blade), place v479. Waiting on the owner's fifth playtest.
+Closed at hand-off #3, continued in jobs/2026-12-07-samurai-flame-5/
 
 ## Route so far
 1. jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3.
@@ -65,3 +65,5 @@ None
 - Hand-off #1 saved 2026-12-07 17:08 by session 826d114c-5429-484a-af20-e0de70f530d2
 - Resumed by session 07d5948a-891f-4fd3-825d-09cdf914187c at 2026-12-07 17:15
 - Hand-off #2 saved 2026-12-07 17:28 by session 07d5948a-891f-4fd3-825d-09cdf914187c
+- Resumed by session f81f0dd4-c01b-477b-9816-20d1409efa6c at 2026-12-07 17:31
+- Closed, continued in jobs/2026-12-07-samurai-flame-5/

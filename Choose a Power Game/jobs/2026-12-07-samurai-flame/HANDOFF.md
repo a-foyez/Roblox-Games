@@ -16,7 +16,7 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over
 
 ## Status
-Interview done (D1-D4), research done (F2), code mapped (F3), build plan written (F4). Nothing built in Studio yet.
+Closed at hand-off #3, continued in jobs/2026-12-07-samurai-flame-2/
 
 ## Route so far
 1. Read lessons, design-philosophy, samurai-8 HANDOFF + F17/F18 (F1).
@@ -60,3 +60,5 @@ None
 - Hand-off #1 saved 2026-12-07 15:16 by session 91c6d77c-a083-462f-abdb-2ffa0f411b62
 - Resumed by session 51a8ad8e-f382-4b2b-8a89-c7cbeb79e5c8 at 2026-12-07 15:16
 - Hand-off #2 saved 2026-12-07 15:17 by session 51a8ad8e-f382-4b2b-8a89-c7cbeb79e5c8
+- Resumed by session ae47a0e8-397b-4074-b43e-eda33a662406 at 2026-12-07 15:27
+- Closed, continued in jobs/2026-12-07-samurai-flame-2/

@@ -16,17 +16,18 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over
 
 ## Status
-Interview done (D1-D4). Nothing built in Studio yet.
+Interview done (D1-D4), research done (F2), code mapped (F3), build plan written (F4). Nothing built in Studio yet.
 
 ## Route so far
 1. Read lessons, design-philosophy, samurai-8 HANDOFF + F17/F18 (F1).
 2. Owner interview answered: E toggle, 20 s drain, +30%, 3 s burn, layered fire arc (D1-D4).
+3. Researched flung fire (F2), mapped Samurai/SetAblaze/WebClient code by line (F3), wrote the build plan (F4).
 
 ## Next action
-Research how flung fire looks (web search: flame trail spreading, torch swung through air) and write it as F2. Then list_roblox_studios, read ServerScriptService.Samurai, SamuraiClient and the SetAblaze burn code (script_grep "Ablaze"), and write a short build plan in findings (server: E toggle msg, drain via stamina attributes, damage x1.3, burn; client: blade flame emitters, layered trail, shed tongues). Build server first, check in Edit, then client.
+Build the server half of F4: CombatConfig.SAMURAI flame/burn numbers + asserts (grep the asserts first, lessons 40/97), then ServerScriptService.Samurai flame toggle, drain, x1.3 and burn loop (read SetAblaze lines 50-170 for the drain/stop pattern first). loadstring-check, require a clone in Edit to check numbers, save. Then the client half (E key, blade flame, layered trail, shed tongues, burning bodies), then ask the owner to playtest.
 
 ## Read first
-1. This file. 2. findings.md D1-D4. 3. jobs/2026-12-06-samurai-8/findings.md F17, F18 (server messages, client structure). 4. docs/power-standards.md sections 3-5 by line range (grep "^## ").
+1. This file. 2. findings.md F2-F4 and D1-D4. 3. docs/lessons.md lines 40, 42, 76, 81, 96-99. 4. docs/power-standards.md lines 57-66, 93-99, 142-151 (config, drain, use gate, toggles) and 201-257 (VFX).
 
 ## Leads to re-check
 None
@@ -57,3 +58,5 @@ None
 ## Chain so far
 - Started by session 91c6d77c-a083-462f-abdb-2ffa0f411b62 at 2026-12-07 15:10
 - Hand-off #1 saved 2026-12-07 15:16 by session 91c6d77c-a083-462f-abdb-2ffa0f411b62
+- Resumed by session 51a8ad8e-f382-4b2b-8a89-c7cbeb79e5c8 at 2026-12-07 15:16
+- Hand-off #2 saved 2026-12-07 15:17 by session 51a8ad8e-f382-4b2b-8a89-c7cbeb79e5c8

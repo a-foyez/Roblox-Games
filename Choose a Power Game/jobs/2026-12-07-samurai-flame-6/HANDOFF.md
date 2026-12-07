@@ -21,7 +21,7 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over; owner playtest 2026-12-07 16:05
 
 ## Status
-Owner playtest 7: flame floated off the tip and the white core ran diagonal to the edge. Built F13 (anchors follow the curved blade measured from katana.blend; each flame base lies along the blade; core flame aims at the real tip), place v484. Waiting on the owner's eighth playtest.
+Done 2026-12-07 17:27: owner playtest 8 of F13 (v484): fire reaches the tip (yes), bases parallel to the edge ("i think so"), diagonal white "mostly" gone. Owner: "it looks good enough for now, close the job". Place saved v484. Not done: swing-trail look pass; Done when not formally confirmed (owner closed it as good enough). Nerfs not added.
 
 ## Route so far
 1. jobs/2026-12-07-samurai-flame/: interview D1-D4, research F2, code map F3.
@@ -31,7 +31,7 @@ Owner playtest 7: flame floated off the tip and the white core ran diagonal to t
 5. jobs/2026-12-07-samurai-flame-5/: F11, F12, F13 (curved-blade anchors, bases along the blade).
 
 ## Next action
-Read the owner's eighth playtest. If flames sit on the wrong side of the blade (e.g. under the spine), offset spots toward the edge using the F13 Blender numbers. If the bases look right but the fire leans oddly, restore a small lean toward the guard by rotating about Z inside poseTongue. If it looks right, move on to the swing trail look, then ask the owner to confirm Done when.
+None (job closed). If reopened: the leftover diagonal white, offsetting flames toward the edge (F13 MID_X numbers), then the swing-trail look.
 
 ## Read first
 1. This file. 2. findings.md F13, then F12. 3. SamuraiClient: grep bladeMid, sheathEnd, rise rather than reading it whole.
@@ -44,7 +44,7 @@ Read the owner's eighth playtest. If flames sit on the wrong side of the blade (
 - Samurai live pieces: ServerScriptService.Samurai, StarterPlayerScripts.SamuraiClient, CombatConfig.SAMURAI, Registry Samurai.
 
 ## Waiting on me
-Owner's eighth playtest: is the fire on the blade all the way to the tip; are the flame bases parallel to the edge; is the diagonal white gone.
+None
 
 ## Don't redo
 The curved-blade measurement (F13; numbers are in the MID_X table). The interview (D1-D4), the server half (F5), the mesh rebuild (F7), the continuity/burn pass (F8), the rising/taper pass (F9), the feet pass (F10), the tip/width pass (F11), the tip-reach/glare/thin/extend pass (F12). Burn level is accepted and swings keep the flame on the blade: don't retune them unasked.
@@ -68,3 +68,4 @@ None
 ## Chain so far
 - Started by session 715fe1f7-0d51-4e5a-9213-cfce45752f46 at 2026-12-07 17:40 (continues jobs/2026-12-07-samurai-flame-5/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-07 17:42 by session 715fe1f7-0d51-4e5a-9213-cfce45752f46
+- Closed (done) 2026-12-07 17:27 by session f21769d6-e012-419c-8f21-9764391928da: owner "it looks good enough for now, close the job"

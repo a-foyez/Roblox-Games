@@ -16,7 +16,7 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over
 
 ## Status
-Server half (F5) and client half (F6) built and saved, place v475. Waiting on the owner's playtest.
+Closed at hand-off #3, continued in jobs/2026-12-07-samurai-flame-3/
 
 ## Route so far
 1. Previous job jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3, plan F4.
@@ -62,3 +62,5 @@ None
 - Hand-off #1 saved 2026-12-07 15:30 by session ae47a0e8-397b-4074-b43e-eda33a662406
 - Resumed by session 2f75e1dd-5456-474d-bf40-3b56d2458282 at 2026-12-07 15:59
 - Hand-off #2 saved 2026-12-07 16:12 by session 2f75e1dd-5456-474d-bf40-3b56d2458282
+- Resumed by session 310eca75-7632-4774-a510-9e52cf4a14d8 at 2026-12-07 16:04
+- Closed, continued in jobs/2026-12-07-samurai-flame-3/

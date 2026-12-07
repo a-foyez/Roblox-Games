@@ -17,17 +17,18 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over; owner playtest 2026-12-07 16:05
 
 ## Status
-Flame mode works (drain, damage, burn, E on/off confirmed by owner). Its look was rebuilt with Set Ablaze's cartoon flame meshes (F7), place v476. Waiting on the owner's second playtest.
+Flame mode works. Owner playtest 2 (F8): blade still read as separate flames, burn wanted like a toned-down Set Ablaze. Rebuilt both (F8), place v477. Waiting on the owner's third playtest.
 
 ## Route so far
 1. jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3.
 2. jobs/2026-12-07-samurai-flame-2/: server half F5, client half F6 (particles), owner playtest, rebuild with flame meshes F7.
+3. This folder: owner playtest 2, continuous blade fire + Set Ablaze-style burn F8.
 
 ## Next action
-Read the owner's second playtest report and tune the numbers in SamuraiClient (tongue sizes in the Heartbeat flame block, dir weights, shed rate/size, BODY table; all in F7). If the owner is happy, close the job.
+Read the owner's third playtest report. If the blade now reads as one flame, tune the swing trail next (shed puffs, ribbons; owner said it needs work once the blade is continuous). Numbers are all in F8/F7. If the owner is happy, close the job.
 
 ## Read first
-1. This file. 2. findings.md F7 (and D1-D4 only if needed). 3. SamuraiClient: grep poseTongue / shed / ignite / "bigger toward the tip" rather than reading it whole.
+1. This file. 2. findings.md F8, then F7 (D1-D4 only if needed). 3. SamuraiClient: grep poseTongue / shed / ignite / sheath / "bigger toward the tip" rather than reading it whole.
 
 ## Leads to re-check
 - None (F7 just built; owner playtest is the check).
@@ -37,10 +38,10 @@ Read the owner's second playtest report and tune the numbers in SamuraiClient (t
 - Samurai live pieces: ServerScriptService.Samurai, StarterPlayerScripts.SamuraiClient, CombatConfig.SAMURAI, Registry Samurai.
 
 ## Waiting on me
-Owner's second playtest (steps in the hand-off reply): blade flames vs the reference, swing trail and flame puffs, burning target.
+Owner's third playtest: does the blade fire read as one continuous flame; does the long sheath flame sit on the blade or wobble off it; is the burning target (big torso flame, limb flames, darkened body) a good toned-down Set Ablaze.
 
 ## Don't redo
-The interview (D1-D4), the server half (F5), the mesh rebuild (F7).
+The interview (D1-D4), the server half (F5), the mesh rebuild (F7), the continuity/burn pass (F8).
 
 ## Gotchas
 - Flame meshes DO show in MCP screen captures (particles don't), so a capture can check the blade look in Play if needed.
@@ -49,7 +50,7 @@ The interview (D1-D4), the server half (F5), the mesh rebuild (F7).
 - Burning bodies are found only through landed-hit broadcasts, so a burn set some other way won't show.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v476 (mesh flames)
+- Place saved in Studio: yes, v477 (F8)
 - Rojo in sync: not used
 - .blend files: none for this job
 - Only in Studio (not in this folder): CombatConfig.SAMURAI flame/burn fields, ServerScriptService.Samurai flame code, SamuraiClient flame code, Registry Samurai Description
@@ -60,3 +61,5 @@ None
 ## Chain so far
 - Started by session 310eca75-7632-4774-a510-9e52cf4a14d8 at 2026-12-07 16:31 (continues jobs/2026-12-07-samurai-flame-2/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-07 16:33 by session 310eca75-7632-4774-a510-9e52cf4a14d8
+- Resumed by session 8e3a7841-65f4-456e-a9a9-342ec2860bd7 at 2026-12-07 16:38
+- Hand-off #2 saved 2026-12-07 16:55 by session 8e3a7841-65f4-456e-a9a9-342ec2860bd7

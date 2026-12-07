@@ -12,3 +12,7 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-07 16:12 — Hand-off #2 saved
 - 2026-12-07 16:31 — Job continued from jobs/2026-12-07-samurai-flame-2/ (closed at hand-off #3); F7 rebuild done there, place v476
 - 2026-12-07 16:33 — Hand-off #1 saved
+- 2026-12-07 16:38 — Resumed by session 8e3a7841-65f4-456e-a9a9-342ec2860bd7; owner playtest 2 report received
+- 2026-12-07 16:52 — F8 built (continuous blade fire, Set Ablaze-style burn), compile OK, place saved v477
+- 2026-12-07 16:53 — Hand-off #2 started
+- 2026-12-07 16:55 — Hand-off #2 saved

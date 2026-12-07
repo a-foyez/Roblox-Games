@@ -9,3 +9,6 @@ Dated log, newest last. Format: `YYYY-MM-DD HH:MM — what happened`.
 - 2026-12-07 17:11 — Owner playtest 6 read; built F12 (tip reach, less Neon, thinner, extend/retract), saved v483
 - 2026-12-07 17:12 — Hand-off #2 started
 - 2026-12-07 17:13 — Hand-off #2 saved
+- 2026-12-07 17:18 — Resumed (session 715fe1f7). Owner playtest 7: floating at tip, diagonal white. Built F13 (curved-blade anchors, bases along the blade), saved v484.
+- 2026-12-07 17:40 — Hand-off #3 started (60% checkpoint): n=3, closing; continued in jobs/2026-12-07-samurai-flame-6/.
+- 2026-12-07 17:40 — Closed, continued in jobs/2026-12-07-samurai-flame-6/

@@ -20,7 +20,7 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over; owner playtest 2026-12-07 16:05
 
 ## Status
-Owner playtest 6: fire stopped short of the tip, white glare at the edge, cluttered, fat head-on, no extend/retract. Built F12 (core flame reaches the tip, Neon on the innermost layer only, thin across the blade, 0.3 s extend guard->tip and retract tip->guard), place v483. Waiting on the owner's seventh playtest.
+Closed at hand-off #3, continued in jobs/2026-12-07-samurai-flame-6/
 
 ## Route so far
 1. jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3.
@@ -69,3 +69,5 @@ None
 - Hand-off #1 saved 2026-12-07 17:43 by session f81f0dd4-c01b-477b-9816-20d1409efa6c
 - Resumed by session cd2834d3-3afc-4253-bb03-806101f262cd at 2026-12-07 17:05 (system clock; earlier than the save time above)
 - Hand-off #2 saved 2026-12-07 17:13 by session cd2834d3-3afc-4253-bb03-806101f262cd
+- Resumed by session 715fe1f7-0d51-4e5a-9213-cfce45752f46 at 2026-12-07 17:18
+- Closed, continued in jobs/2026-12-07-samurai-flame-6/

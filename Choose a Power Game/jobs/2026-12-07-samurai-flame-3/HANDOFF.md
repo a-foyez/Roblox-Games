@@ -17,7 +17,7 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over; owner playtest 2026-12-07 16:05
 
 ## Status
-Flame mode works. Owner playtest 2 (F8): blade still read as separate flames, burn wanted like a toned-down Set Ablaze. Rebuilt both (F8), place v477. Waiting on the owner's third playtest.
+Closed at hand-off #3, continued in jobs/2026-12-07-samurai-flame-4/
 
 ## Route so far
 1. jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3.
@@ -63,3 +63,5 @@ None
 - Hand-off #1 saved 2026-12-07 16:33 by session 310eca75-7632-4774-a510-9e52cf4a14d8
 - Resumed by session 8e3a7841-65f4-456e-a9a9-342ec2860bd7 at 2026-12-07 16:38
 - Hand-off #2 saved 2026-12-07 16:55 by session 8e3a7841-65f4-456e-a9a9-342ec2860bd7
+- Resumed by session 826d114c-5429-484a-af20-e0de70f530d2 at 2026-12-07 16:57
+- Closed, continued in jobs/2026-12-07-samurai-flame-4/

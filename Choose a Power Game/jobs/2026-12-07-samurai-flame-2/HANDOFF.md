@@ -16,42 +16,43 @@ Source: proposed by session 91c6d77c from the goal, 2026-12-07 15:10 (not yet co
 Source: samurai job Don'ts (user 2026-12-06), carried over
 
 ## Status
-Server half built and saved (F5, place v474). Client half (E key, blade flame, fire trail, burning bodies) not started. Not playtested.
+Server half (F5) and client half (F6) built and saved, place v475. Waiting on the owner's playtest.
 
 ## Route so far
 1. Previous job jobs/2026-12-07-samurai-flame/: interview D1-D4, flung-fire research F2, code map F3, plan F4.
 2. Built the server half: CombatConfig flame/burn numbers + asserts, Samurai toggle/drain/x1.3/burn loop (F5).
+3. Built the client half: E toggle, blade fire, flame trails + shed tongues, burning bodies, Registry text (F6).
 
 ## Next action
-Build the client half in StarterPlayerScripts.SamuraiClient per F4 (client plan) and D4: E key fires ("Samurai","flame") when Equipped == "Samurai" (pattern: WebClient 640-654); blade flame on any body with attr SamuraiFlame; layered fire trail + shed tongues on "slash"/"stab" while flaming; burning look on bodies with SamuraiBurnUntil > server time (reuse SetAblazeClient 225-330 pieces). loadstring-check, save, then ask the owner to playtest (particles don't show in MCP captures).
+Read the owner's playtest report (asked at the end of hand-off #2) and tune SamuraiClient numbers from it (all sizes/rates/colours are in makeFlame and ignite, F6). If they're happy, close the job.
 
 ## Read first
-1. This file. 2. findings.md F2-F5 and D4. 3. docs/lessons.md lines 96-99 (FaceCamera/LightEmission on trails). 4. docs/power-standards.md lines 201-257 (VFX). 5. SamuraiClient lines 38, 101-160, 240-330 only.
+1. This file. 2. findings.md F5, F6, D4. 3. docs/lessons.md lines 96-99. 4. SamuraiClient: grep makeFlame / ignite / "SamuraiFlame" rather than reading it whole.
 
 ## Leads to re-check
-- F5 line numbers in ServerScriptService.Samurai moved (code added); grep, don't trust F3 line numbers for that script.
+- None (F6 just built; owner playtest is the check).
 
 ## Results to reuse
 - Server messages unchanged ("slash"/"lunge"/"stab"); flame state is attributes only: SamuraiFlame (owner character), SamuraiBurnUntil (victim, server time).
 - Samurai live pieces: ServerScriptService.Samurai, StarterPlayerScripts.SamuraiClient, CombatConfig.SAMURAI, Registry Samurai.
 
 ## Waiting on me
-None
+Owner playtest of flame mode (steps in the hand-off #2 reply): blade flame look, flame trail, burning target, drain, damage.
 
 ## Don't redo
-The interview (D1-D4) and the server half (F5).
+The interview (D1-D4), the server half (F5), the client half (F6).
 
 ## Gotchas
 - Lessons 99: blade trails FaceCamera off, LightEmission well under 1.
 - Lessons 27: particles don't show in MCP captures; owner must judge in playtest.
 - Flame chain passes the 70 DPS cap on purpose (owner pick D2); don't "fix" it.
-- Registry Description doesn't mention flame yet: update it with the client half.
+- Burning bodies are found only through landed-hit broadcasts (no workspace scan), so a burn set some other way won't show.
 
 ## Studio/Blender state
-- Place saved in Studio: yes, v474 (server half of flame mode)
+- Place saved in Studio: yes, v475 (both halves of flame mode)
 - Rojo in sync: not used
 - .blend files: none for this job
-- Only in Studio (not in this folder): CombatConfig.SAMURAI flame/burn fields, ServerScriptService.Samurai flame code
+- Only in Studio (not in this folder): CombatConfig.SAMURAI flame/burn fields, ServerScriptService.Samurai flame code, SamuraiClient flame code, Registry Samurai Description
 
 ## Queue
 None
@@ -59,3 +60,5 @@ None
 ## Chain so far
 - Started by session ae47a0e8-397b-4074-b43e-eda33a662406 at 2026-12-07 15:28 (continues jobs/2026-12-07-samurai-flame/, closed at hand-off #3)
 - Hand-off #1 saved 2026-12-07 15:30 by session ae47a0e8-397b-4074-b43e-eda33a662406
+- Resumed by session 2f75e1dd-5456-474d-bf40-3b56d2458282 at 2026-12-07 15:59
+- Hand-off #2 saved 2026-12-07 16:12 by session 2f75e1dd-5456-474d-bf40-3b56d2458282
